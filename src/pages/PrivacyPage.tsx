@@ -1,0 +1,85 @@
+import { Reveal } from '@/components/Reveal';
+import { useSeo } from '@/lib/seo';
+import { BUSINESS, mailLink } from '@/lib/business';
+
+export default function PrivacyPage() {
+  useSeo({
+    title: 'Privacy Policy | Arhan Digital',
+    description: 'How Arhan Digital collects, uses and protects the information you share through our website and forms.',
+    path: '/privacy-policy',
+  });
+
+  return (
+    <div className="pt-28 pb-24 sm:pt-36">
+      <div className="container-shell max-w-3xl">
+        <Reveal>
+          <p className="eyebrow">Legal</p>
+          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white">Privacy Policy</h1>
+          <p className="mt-3 text-sm text-white/50">Last updated: December 2025</p>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <div className="mt-10 space-y-8 text-[15px] leading-relaxed text-white/70">
+            <section>
+              <h2 className="font-display text-xl font-bold text-white">1. Information We Collect</h2>
+              <p className="mt-3">
+                When you submit our contact form, we collect the details you provide: your name, business name,
+                WhatsApp number, email address, business industry, service required, optional budget estimate and your
+                project description. We do not collect any sensitive personal information, and we never ask for
+                medical, financial or identity documents through this website.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-bold text-white">2. How We Use Your Information</h2>
+              <p className="mt-3">
+                Your enquiry is used for one purpose only: to respond to you and schedule your free demonstration or
+                discuss your project. We may contact you on WhatsApp, by phone or by email regarding your enquiry. We
+                do not sell, rent or share your information with third parties for marketing purposes.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-bold text-white">3. Analytics</h2>
+              <p className="mt-3">
+                We use privacy-friendly analytics to understand which pages are visited and which buttons are clicked
+                (for example, WhatsApp clicks and demo requests). Personal form details — your name, phone number,
+                email or project description — are never sent to analytics tools.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-bold text-white">4. Data Storage and Security</h2>
+              <p className="mt-3">
+                Enquiries are stored in a secured database with access restricted to Arhan Digital. Only the founder
+                can view submitted enquiries through a private, password-protected dashboard. We apply industry
+                standard practices to keep your data safe.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-bold text-white">5. Interactive Demonstrations</h2>
+              <p className="mt-3">
+                The automation demonstrations on this website use clearly labelled sample data only. They do not send
+                real messages and do not collect any customer information.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-bold text-white">6. Your Rights</h2>
+              <p className="mt-3">
+                You may ask us at any time to share, correct or delete the enquiry details you submitted. Write to us
+                at the email below and we will action your request promptly.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-bold text-white">7. Contact</h2>
+              <p className="mt-3">
+                For any privacy questions, contact {BUSINESS.founder} at{' '}
+                <a href={mailLink} className="font-medium text-brand-300 underline-offset-2 hover:underline">
+                  {BUSINESS.email}
+                </a>{' '}
+                or WhatsApp {BUSINESS.phoneDisplay}. {BUSINESS.location}.
+              </p>
+            </section>
+          </div>
+        </Reveal>
+      </div>
+    </div>
+  );
+}

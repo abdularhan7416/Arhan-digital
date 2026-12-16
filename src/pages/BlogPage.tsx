@@ -1,0 +1,109 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, CalendarDays, Clock, User } from 'lucide-react';
+import { ARTICLES, BLOG_CATEGORIES, type Article } from '@/data/articles';
+import { Reveal } from '@/components/Reveal';
+import { useSeo, breadcrumbJsonLd } from '@/lib/seo';
+
+const CATEGORY_ACCENTS: Record<string, string> = {
+  'WhatsApp Automation': 'from-emerald-500 to-[#25D366]',
+  'Instagram Automation': 'from-pink-500 to-violet-500',
+  'AI Tools': 'from-brand-500 to-violet-500',
+  'Local SEO': 'from-amber-500 to-orange-500',
+  'Customer Feedback': 'from-sky-500 to-brand-500',
+};
+
+function ArticleCard({ article, index }: { article: Article; index: number }) {
+  const accent = CATEGORY_ACCENTS[article.category] ?? 'from-brand-500 to-violet-500';
+  return (
+    <Reveal delay={(index % 3) * 60}>
+      <Link
+        to={`/blog/${article.slug}`}
+        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy/50 transition hover:border-brand-400/50"
+      >
+        <div className={`relative flex h-32 items-center justify-center bg-gradient-to-br ${accent}`}>
+          <span className="px-6 text-center font-display text-lg font-bold text-white drop-shadow">
+            {article.title}
+          </span>
+        </div>
+        <div className="flex flex-1 flex-col p-5">
+          <span className="w-fit rounded-full bg-brand-500/15 px-3 py-1 text-[11px] font-semibold text-brand-300">
+            {article.category}
+          </span>
+          <p className="mt-3 flex-1 text-sm leading-relaxed text-white/60">{article.excerpt}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-[11px] text-white/45">
+            <span className="flex items-center gap-1">
+              <CalendarDays className="h-3 w-3" />
+              {new Date(article.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+            </span>
+            <span className="flex items-center gap-1">
+              <Clock className="h-3 w-3" />
+              {article.readingTime}
+            </span>
+          </div>
+        </div>
+      </Link>
+    </Reveal>
+  );
+}
+
+export default function BlogPage() {
+  const [category, setCategory] = useState('All');
+  const filtered = category === 'All' ? ARTICLES : ARTICLES.filter((a) => a.category === category);
+
+  useSeo({
+    title: 'Blog — Automation, Websites & Marketing Insights | Arhan Digital',
+    description:
+      'Practical guides on WhatsApp automation, Instagram DM automation, AI videos, local SEO, business websites and customer feedback for small businesses.',
+    path: '/blog',
+    jsonLd: breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+    ]),
+  });
+
+  return (
+    <div className="pt-28 pb-24 sm:pt-36">
+      <div className="container-shell">
+        <Reveal>
+          <p className="eyebrow">Blog</p>
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Ideas to make your business work smarter
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
+            Practical, honest guides on automation, websites, marketing and customer feedback — written from real
+            project experience, without invented statistics.
+          </p>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <div className="mt-10 flex flex-wrap gap-2">
+            {['All', ...BLOG_CATEGORIES].map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategory(cat)}
+                aria-pressed={category === cat}
+                className={`rounded-full border px-4 py-2 text-xs font-medium transition sm:text-sm ${
+                  category === cat
+                    ? 'border-brand-400 bg-brand-500/20 text-white'
+                    : 'border-white/15 text-white/60 hover:border-white/35 hover:text-white'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((article, i) => (
+            <ArticleCard key={article.slug} article={article} index={i} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export { ArticleCard };

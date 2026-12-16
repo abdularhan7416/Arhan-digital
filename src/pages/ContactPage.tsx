@@ -1,0 +1,379 @@
+import { useState, type FormEvent } from 'react';
+import { Mail, MapPin, MessageCircle, Phone, Send, ShieldCheck } from 'lucide-react';
+import { BUSINESS, mailLink, telLink, waLink } from '@/lib/business';
+import { Reveal } from '@/components/Reveal';
+import { useSeo, breadcrumbJsonLd } from '@/lib/seo';
+import { trackEvent } from '@/lib/analytics';
+import { submitEnquiry } from '@/lib/enquiries';
+
+const SERVICE_OPTIONS = [
+  'WhatsApp Automation',
+  'Instagram Automation',
+  'Gmail Automation',
+  'Website Development',
+  'SEO',
+  'Digital Marketing',
+  'AI Video Creation',
+  'Graphic Design',
+  'Business Automation',
+  'ReviewQR',
+  'Multiple Services',
+  'Other',
+];
+
+const BUDGET_OPTIONS = ['Not sure yet', 'Under ₹25,000', '₹25,000 – ₹50,000', '₹50,000 – ₹1,00,000', 'Above ₹1,00,000'];
+
+interface FormState {
+  fullName: string;
+  businessName: string;
+  whatsapp: string;
+  email: string;
+  industry: string;
+  service: string;
+  budget: string;
+  description: string;
+  consent: boolean;
+}
+
+const INITIAL: FormState = {
+  fullName: '',
+  businessName: '',
+  whatsapp: '',
+  email: '',
+  industry: '',
+  service: '',
+  budget: 'Not sure yet',
+  description: '',
+  consent: false,
+};
+
+type Status = 'idle' | 'submitting' | 'success' | 'error';
+
+export default function ContactPage() {
+  const [form, setForm] = useState<FormState>(INITIAL);
+  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
+  const [status, setStatus] = useState<Status>('idle');
+  const [serverError, setServerError] = useState('');
+
+  useSeo({
+    title: 'Contact Arhan Digital — Get a Free 5-Minute Demo | Hyderabad',
+    description:
+      "Tell us what your business needs — WhatsApp automation, website, SEO or AI videos — and get a free 5-minute demonstration from Arhan Digital, Hyderabad.",
+    path: '/contact',
+    jsonLd: breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Contact', path: '/contact' },
+    ]),
+  });
+
+  const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
+    setForm((f) => ({ ...f, [key]: value }));
+    setErrors((e) => ({ ...e, [key]: undefined }));
+  };
+
+  const validate = (): boolean => {
+    const next: Partial<Record<keyof FormState, string>> = {};
+    if (form.fullName.trim().length < 2) next.fullName = 'Please enter your full name.';
+    if (form.businessName.trim().length < 2) next.businessName = 'Please enter your business name.';
+    const digits = form.whatsapp.replace(/[^\d]/g, '');
+    if (digits.length < 10) next.whatsapp = 'Enter your WhatsApp number with country code (e.g. +91...).';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'Please enter a valid email address.';
+    if (!form.industry.trim()) next.industry = 'Please enter your business industry.';
+    if (!form.service) next.service = 'Please choose a service.';
+    if (form.description.trim().length < 10) next.description = 'Please describe your project in a few words.';
+    if (!form.consent) next.consent = 'Please allow us to contact you about your enquiry.';
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const whatsappFallback = () => {
+    const lines = [
+      `Hi Syed, I'm ${form.fullName} from ${form.businessName}.`,
+      `Industry: ${form.industry}`,
+      `Service needed: ${form.service}`,
+      form.budget && form.budget !== 'Not sure yet' ? `Budget: ${form.budget}` : '',
+      `Details: ${form.description}`,
+      `My WhatsApp: ${form.whatsapp}`,
+      `Email: ${form.email}`,
+    ].filter(Boolean);
+    return waLink(lines.join('\n'));
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+    setStatus('submitting');
+    setServerError('');
+
+    const result = await submitEnquiry({
+      full_name: form.fullName.trim(),
+      business_name: form.businessName.trim(),
+      whatsapp: form.whatsapp.trim(),
+      email: form.email.trim(),
+      industry: form.industry.trim(),
+      service: form.service,
+      budget: form.budget,
+      description: form.description.trim(),
+    });
+
+    if (result.ok) {
+      setStatus('success');
+      trackEvent('contact_form_submit', { service: form.service });
+      setForm(INITIAL);
+    } else {
+      setStatus('error');
+      setServerError(result.error ?? 'Something went wrong. Please try again or message us on WhatsApp.');
+    }
+  };
+
+  return (
+    <div className="pt-28 pb-24 sm:pt-36">
+      <div className="container-shell">
+        <Reveal>
+          <p className="eyebrow">Contact</p>
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Let&apos;s Build Something for Your Business
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
+            Tell us what you need and we&apos;ll show you how we can help with a free 5-minute demonstration.
+          </p>
+        </Reveal>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          {/* Contact info */}
+          <Reveal delay={60}>
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-white/10 bg-navy/50 p-6">
+                <p className="font-display text-base font-semibold text-white">{BUSINESS.founder}</p>
+                <p className="mt-0.5 text-xs text-brand-300">Founder, {BUSINESS.name}</p>
+                <ul className="mt-5 space-y-3.5 text-sm">
+                  <li>
+                    <a
+                      href={waLink()}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-3 text-white/70 transition hover:text-white"
+                      onClick={() => trackEvent('whatsapp_click', { location: 'contact_page' })}
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0 text-[#25D366]" />
+                      WhatsApp: {BUSINESS.phoneDisplay}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={telLink}
+                      className="flex items-center gap-3 text-white/70 transition hover:text-white"
+                      onClick={() => trackEvent('phone_call', { location: 'contact_page' })}
+                    >
+                      <Phone className="h-4 w-4 shrink-0 text-brand-400" />
+                      {BUSINESS.phoneDisplay}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={mailLink}
+                      className="flex items-center gap-3 break-all text-white/70 transition hover:text-white"
+                      onClick={() => trackEvent('email_click', { location: 'contact_page' })}
+                    >
+                      <Mail className="h-4 w-4 shrink-0 text-brand-400" />
+                      {BUSINESS.email}
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-3 text-white/70">
+                    <MapPin className="h-4 w-4 shrink-0 text-brand-400" />
+                    {BUSINESS.location}
+                  </li>
+                </ul>
+              </div>
+
+              <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-navy/50 p-6">
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                <p className="text-sm leading-relaxed text-white/60">
+                  Your enquiry is stored securely and used only to respond to you. We never share your information,
+                  and we never send spam.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Form */}
+          <Reveal delay={120}>
+            {status === 'success' ? (
+              <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-10 text-center">
+                <ShieldCheck className="h-10 w-10 text-emerald-400" />
+                <h2 className="mt-5 font-display text-2xl font-bold text-white">Enquiry received!</h2>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
+                  Thank you — your request was submitted successfully. Syed will get back to you shortly, usually on
+                  WhatsApp, to schedule your free 5-minute demo.
+                </p>
+                <a
+                  href={waLink()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-whatsapp mt-7"
+                  onClick={() => trackEvent('whatsapp_click', { location: 'form_success' })}
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Start Chat Now
+                </a>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="rounded-2xl border border-white/10 bg-navy/50 p-6 sm:p-8">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="Full Name *" error={errors.fullName}>
+                    <input
+                      type="text"
+                      value={form.fullName}
+                      onChange={(e) => set('fullName', e.target.value)}
+                      className="input-dark"
+                      placeholder="Your name"
+                      autoComplete="name"
+                    />
+                  </Field>
+                  <Field label="Business Name *" error={errors.businessName}>
+                    <input
+                      type="text"
+                      value={form.businessName}
+                      onChange={(e) => set('businessName', e.target.value)}
+                      className="input-dark"
+                      placeholder="Your business name"
+                      autoComplete="organization"
+                    />
+                  </Field>
+                  <Field label="WhatsApp Number (with country code) *" error={errors.whatsapp}>
+                    <input
+                      type="tel"
+                      value={form.whatsapp}
+                      onChange={(e) => set('whatsapp', e.target.value)}
+                      className="input-dark"
+                      placeholder="+91 98765 43210"
+                      autoComplete="tel"
+                    />
+                  </Field>
+                  <Field label="Email Address *" error={errors.email}>
+                    <input
+                      type="email"
+                      value={form.email}
+                      onChange={(e) => set('email', e.target.value)}
+                      className="input-dark"
+                      placeholder="you@example.com"
+                      autoComplete="email"
+                    />
+                  </Field>
+                  <Field label="Business Industry *" error={errors.industry}>
+                    <input
+                      type="text"
+                      value={form.industry}
+                      onChange={(e) => set('industry', e.target.value)}
+                      className="input-dark"
+                      placeholder="e.g. Restaurant, Hotel, Gym"
+                    />
+                  </Field>
+                  <Field label="Service Required *" error={errors.service}>
+                    <select
+                      value={form.service}
+                      onChange={(e) => set('service', e.target.value)}
+                      className="input-dark appearance-none"
+                    >
+                      <option value="">Select a service</option>
+                      {SERVICE_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt} className="bg-navy">
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                </div>
+
+                <div className="mt-4">
+                  <Field label="Estimated Budget (Optional)">
+                    <select
+                      value={form.budget}
+                      onChange={(e) => set('budget', e.target.value)}
+                      className="input-dark appearance-none"
+                    >
+                      {BUDGET_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt} className="bg-navy">
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                </div>
+
+                <div className="mt-4">
+                  <Field label="Project Description *" error={errors.description}>
+                    <textarea
+                      value={form.description}
+                      onChange={(e) => set('description', e.target.value)}
+                      className="input-dark min-h-28 resize-y"
+                      placeholder="Tell us about your business and what you'd like to build or automate."
+                    />
+                  </Field>
+                </div>
+
+                <div className="mt-5">
+                  <label className="flex items-start gap-3 text-sm text-white/65">
+                    <input
+                      type="checkbox"
+                      checked={form.consent}
+                      onChange={(e) => set('consent', e.target.checked)}
+                      className="mt-1 h-4 w-4 rounded border-white/30 bg-white/5 accent-brand-500"
+                    />
+                    <span>
+                      I agree to be contacted by Arhan Digital about my enquiry. {errors.consent && (
+                        <span className="block text-xs text-red-400">{errors.consent}</span>
+                      )}
+                    </span>
+                  </label>
+                </div>
+
+                {status === 'error' && (
+                  <div className="mt-5 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                    {serverError}
+                  </div>
+                )}
+
+                <button type="submit" disabled={status === 'submitting'} className="btn-primary mt-7 w-full sm:w-auto">
+                  {status === 'submitting' ? (
+                    <>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      Request My Free Demo
+                    </>
+                  )}
+                </button>
+
+                <p className="mt-4 text-xs leading-relaxed text-white/45">
+                  Form having trouble? <a href={whatsappFallback()} target="_blank" rel="noreferrer" className="font-semibold text-[#25D366] underline-offset-2 hover:underline">Send the same details on WhatsApp</a> — it works every time.
+                </p>
+              </form>
+            )}
+          </Reveal>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Field({
+  label,
+  error,
+  children,
+}: {
+  label: string;
+  error?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-xs font-semibold text-white/70">{label}</span>
+      {children}
+      {error && <span className="mt-1 block text-xs text-red-400">{error}</span>}
+    </label>
+  );
+}
