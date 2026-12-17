@@ -1,3 +1,4 @@
+import { isSupabaseConfigured } from '@/lib/supabaseClient';
 import { useState, type FormEvent } from 'react';
 import { Mail, MapPin, MessageCircle, Phone, Send, ShieldCheck } from 'lucide-react';
 import { BUSINESS, mailLink, telLink, waLink } from '@/lib/business';
@@ -102,6 +103,10 @@ export default function ContactPage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+    if (!isSupabaseConfigured || status === 'error') {
+      window.open(whatsappFallback(), '_blank', 'noopener,noreferrer');
+      return;
+    }
     setStatus('submitting');
     setServerError('');
 
@@ -114,7 +119,7 @@ export default function ContactPage() {
       service: form.service,
       budget: form.budget,
       description: form.description.trim(),
-    });
+    }).catch(() => ({ok: false as const, error: 'We could not confirm receipt. Please contact Syed on WhatsApp.'}));
 
     if (result.ok) {
       setStatus('success');
@@ -189,8 +194,7 @@ export default function ContactPage() {
               <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-navy/50 p-6">
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
                 <p className="text-sm leading-relaxed text-white/60">
-                  Your enquiry is stored securely and used only to respond to you. We never share your information,
-                  and we never send spam.
+                  We use your details to respond to your enquiry. If you choose WhatsApp, review the message there and tap Send.
                 </p>
               </div>
             </div>
@@ -343,13 +347,15 @@ export default function ContactPage() {
                   ) : (
                     <>
                       <Send className="h-4 w-4" />
-                      Request My Free Demo
+                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : 'Request My Free Demo'}
                     </>
                   )}
                 </button>
 
                 <p className="mt-4 text-xs leading-relaxed text-white/45">
-                  Form having trouble? <a href={whatsappFallback()} target="_blank" rel="noreferrer" className="font-semibold text-[#25D366] underline-offset-2 hover:underline">Send the same details on WhatsApp</a> — it works every time.
+                  {!isSupabaseConfigured || status === 'error' ? (
+                    <>Review your details in WhatsApp and tap Send to reach Syed. This form won’t save a copy. Prefer email? <a href={mailLink} className="underline">{BUSINESS.email}</a></>
+                  ) : <a href={whatsappFallback()} target="_blank" rel="noreferrer" className="font-semibold text-[#25D366]">Send the same details on WhatsApp</a>}
                 </p>
               </form>
             )}
