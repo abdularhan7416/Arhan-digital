@@ -1,0 +1,5 @@
+# Supabase Edge Functions configuration
+
+[functions.enquiry-notification]
+entrypoint = "./functions/enquiry-notification/index.ts"
+verify_jwt = false
