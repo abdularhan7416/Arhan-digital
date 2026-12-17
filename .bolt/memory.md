@@ -16,24 +16,25 @@
 
 - Dark theme: deep black/navy backgrounds, electric blue→purple gradient accents, glass cards, subtle gradients, smooth scrolling.
 - Typography: Space Grotesk (headings), Inter (body). "AD" monogram logo until real assets provided.
-- Interactions: interactive WhatsApp automation demo (phone mockup, 7 business types, typing indicators, quick-reply buttons, reset), scrolling tools strip (no partnership claims), six-step "How We Work" timeline, FAQ accordion, industries grid, three service packages with prefilled WhatsApp CTAs.
+- Interactions: interactive WhatsApp automation demo (phone mockup, 7 business types: Café, Restaurant, Hotel, Clinic, Salon, Gym, Real Estate; typing indicators, quick-reply buttons, reset), scrolling tools strip (no partnership claims), animated message-journey hero graphic (Customer Message → Automation → Lead → Sheets → Email → Owner), six-step "How We Work" timeline, FAQ accordion, industries grid, three service packages with prefilled WhatsApp CTAs.
 - Mobile: compact sticky bottom bar (WhatsApp / Call Now / Free Demo) that must not cover content; floating WhatsApp button on all pages.
 - Accessibility/perf: reduced-motion support, keyboard-friendly nav, lazy-loaded images (WebP/AVIF), Lighthouse 90+ target.
-- Site structure: home, services overview + 9 service landing pages, AI video gallery (9:16 shell, empty until real uploads), portfolio (10 real projects, filters: Websites/Automation/SaaS/Creative), ReviewQR page, blog (8 categories, 5 original starter articles), contact, FAQ, final CTA, footer, Privacy/Terms, custom 404.
+- Site structure: home, services overview + 9 service landing pages, AI video gallery (9:16 shell, empty until real uploads), portfolio (10 real projects, filters: Websites/Automation/SaaS/Creative), ReviewQR page, about/founder page, blog (8 categories, 5 original starter articles with TOC, related articles, Article structured data), contact, FAQ, final CTA, footer, Privacy/Terms, custom 404.
 
 ## Decisions, constraints & rationale
 
 - Stack: Vite + React (not Next.js as brief preferred) — SEO handled SPA-style: per-page titles/metas, structured data (Organization, Service, Article, Breadcrumb), canonical URLs via configurable site URL variable, sitemap, robots.txt, OG tags; GA4 + Search Console hookup points.
-- Backend: Supabase for enquiries (public insert, owner-only read via RLS); email notification via background function optional; WhatsApp fallback for form submissions.
-- Admin dashboard at `/admin`: email/password auth, no public admin signup, lead statuses (New/Contacted/Demo Scheduled/Proposal Sent/Converted/Closed), CSV export, portfolio/blog/video/package/testimonial/SEO/contact management.
+- Backend: Supabase for enquiries (public insert, owner-only read via RLS); form failures show visible error + "send on WhatsApp instead" fallback — success only shown when truly saved. Email notification via background function optional; n8n webhook hook wired and activates when the n8n URL is supplied.
+- Admin dashboard at `/admin`: one-time claim system — first account created at /admin becomes owner, then admin creation locks permanently (no public admin signup). Features: sign-in, stats, lead list with statuses (New/Contacted/Demo Scheduled/Proposal Sent/Converted/Closed), CSV export, management of portfolio/blog/video/package/testimonial/SEO/contact. Credentials live only in secure Supabase auth, never in code or memory.
 - Centralized editable business info module; social links hidden until real URLs supplied; founder photo placeholder (AD monogram).
 - Analytics events tracked (WhatsApp clicks, calls, email clicks, demo requests, form submissions, portfolio visits, ReviewQR demo clicks, service enquiries) — never send personal form data.
-- No secrets in frontend code; keep auth credentials in secure storage only (no credentials stored in memory).
+- No secrets in frontend code.
+- Build verified: typecheck and production build both pass; a stale type-error report from mid-write was resolved.
 
 ## Open questions & assumptions
 
-- Final production domain unknown — site URL kept as a single configurable setting.
+- Final production domain unknown — site URL kept as a single configurable setting (update in settings file and sitemap when known).
 - Founder photo not yet provided — AD monogram placeholder in use.
-- Admin account email (abdularhan7416@gmail.com) assumed; password set by owner at first sign-in.
-- Assumed user will supply real video files, portfolio live URLs, and social profile URLs later; upload/placeholder points built accordingly.
+- Admin owner account: email assumed abdularhan7416@gmail.com; owner must claim it at /admin soon via first-time setup (open claim window is a security risk until done). Password chosen by owner, never stored in memory.
+- Awaiting from user: real video files, portfolio live URLs (already linked to 10 real projects), social profile URLs, n8n webhook URL; upload/placeholder points built accordingly.
 - Global instructions in `.bolt/prompt` govern design quality, stack conventions (JSX, Tailwind, lucide-react, `@/` alias, no extra UI packages) and are not restated here.

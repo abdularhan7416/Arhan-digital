@@ -20,7 +20,7 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
   el.setAttribute('content', content);
 }
 
-function setJsonLd(id: string, data: Record<string, unknown> | null) {
+function setJsonLd(id: string, data: Record<string, unknown> | Record<string, unknown>[] | null) {
   const existing = document.getElementById(id);
   if (existing) existing.remove();
   if (!data) return;

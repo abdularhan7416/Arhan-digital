@@ -25,16 +25,9 @@ export const SOCIAL_LINKS: { label: string; url: string | null }[] = [
   { label: 'YouTube', url: null },
 ];
 
-type WhatsAppTemplate = {
-  demo?: string;
-  general?: string;
-  website?: string;
-  automation?: string;
-};
+type WhatsAppKind = 'demo' | 'general' | 'website' | 'automation';
 
-const WHATSAPP_MESSAGES: Record<string, WhatsAppTemplate> = {};
-
-export const waMessage = (kind: keyof WhatsAppTemplate = 'general', extra?: string) => {
+export const waMessage = (kind: WhatsAppKind = 'general', extra?: string) => {
   const base =
     kind === 'demo'
       ? "Hi Syed, I visited Arhan Digital and I'm interested in your services. Can we schedule a free 5-minute demo for my business?"
@@ -49,8 +42,6 @@ export const waMessage = (kind: keyof WhatsAppTemplate = 'general', extra?: stri
 
 export const telLink = `tel:${BUSINESS.phoneRaw}`;
 export const mailLink = `mailto:${BUSINESS.email}`;
-
-WHATSAPP_MESSAGES.demo = waMessage('demo');
 
 export const waLink = (message?: string) =>
   message

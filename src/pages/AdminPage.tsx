@@ -4,6 +4,7 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabaseClient';
 import type { Enquiry } from '@/pages/admin/types';
 import { LEAD_STATUSES } from '@/pages/admin/types';
 import { AdminLogin, AdminHeader } from '@/pages/admin/AdminLogin';
+import { FirstTimeSetup } from '@/pages/admin/FirstTimeSetup';
 import { EnquiriesTable } from '@/pages/admin/EnquiriesTable';
 import { Reveal } from '@/components/Reveal';
 
@@ -14,6 +15,8 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  const [adminClaimed, setAdminClaimed] = useState<boolean | null>(null);
+
   useEffect(() => {
     if (!supabase) {
       setChecking(false);
@@ -21,6 +24,11 @@ export default function AdminPage() {
     }
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session ? { email: data.session.user.email } : null);
+      if (!data.session) {
+        supabase!
+          .rpc('is_admin_claimed')
+          .then(({ data: claimed }) => setAdminClaimed(claimed === true));
+      }
       setChecking(false);
     });
     const {
@@ -86,7 +94,11 @@ export default function AdminPage() {
   }
 
   if (!session) {
-    return <AdminLogin onSignedIn={() => setSession((s) => s)} />;
+    return adminClaimed === false ? (
+      <FirstTimeSetup onClaimed={() => setSession((s) => s)} />
+    ) : (
+      <AdminLogin onSignedIn={() => setSession((s) => s)} />
+    );
   }
 
   const counts = {
