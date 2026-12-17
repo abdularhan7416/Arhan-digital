@@ -7,13 +7,13 @@ const OWNER_EMAIL = 'abdularhan7416@gmail.com';
 
 type Mode = 'signin' | 'forgot' | 'reset';
 
-export function AdminLogin({ onSignedIn }: { onSignedIn: () => void }) {
+export function AdminLogin({ onSignedIn, recovery = false }: { recovery?: boolean; onSignedIn: () => void }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
-  const [mode, setMode] = useState<Mode>('signin');
+  const [mode, setMode] = useState<Mode>(recovery ? 'reset' : 'signin');
   const [newPassword, setNewPassword] = useState('');
 
   useSeoAdmin();
@@ -67,7 +67,7 @@ export function AdminLogin({ onSignedIn }: { onSignedIn: () => void }) {
       setError('Could not update the password. Open the reset link again and retry.');
       return;
     }
-    setNotice('Password updated. You can now sign in with your new password.');
+    onSignedIn();
     setMode('signin');
   };
 

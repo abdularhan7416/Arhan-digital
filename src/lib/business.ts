@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://arhandigital.com';
+export const SITE_URL = 'https://arhan-digital.vercel.app';
 
 export const BUSINESS = {
   name: 'Arhan Digital',

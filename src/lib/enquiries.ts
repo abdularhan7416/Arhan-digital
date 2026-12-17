@@ -1,4 +1,4 @@
-import { N8N_WEBHOOK_URL, supabase } from '@/lib/supabaseClient';
+import { supabase } from '@/lib/supabaseClient';
 
 export interface EnquiryInput {
   full_name: string;
@@ -13,11 +13,7 @@ export interface EnquiryInput {
 
 export type SubmitResult = { ok: true } | { ok: false; error: string };
 
-/**
- * Submits an enquiry to the enquiries table.
- * The Supabase insert is the source of truth; the n8n webhook (if configured)
- * is a best-effort notification and never blocks the submission.
- */
+// Database persistence determines success. Notifications are best effort.
 export async function submitEnquiry(input: EnquiryInput): Promise<SubmitResult> {
   if (!supabase) {
     return {
@@ -37,17 +33,10 @@ export async function submitEnquiry(input: EnquiryInput): Promise<SubmitResult> 
     return { ok: false, error: 'Your enquiry could not be submitted. Please use the WhatsApp option below.' };
   }
 
-  if (N8N_WEBHOOK_URL) {
-    try {
-      await fetch(N8N_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'enquiry.created', enquiry: input }),
-      });
-    } catch {
-      // Notification failure must not fail the enquiry itself.
-    }
-  }
-
+  void supabase.functions.invoke('enquiry-notification', {
+    body: { type: 'enquiry.created', enquiry: input },
+  }).then(({ error, data }) => {
+    if (error || !data?.delivered) console.warn('Enquiry saved. Email delivery unconfirmed.');
+  }).catch(() => console.warn('Enquiry saved. Notification unavailable.'));
   return { ok: true };
 }

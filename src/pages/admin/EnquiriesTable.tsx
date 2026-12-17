@@ -38,7 +38,7 @@ export function EnquiriesTable({
         e.description.replace(/\n/g, ' '),
       ]);
       const csv = [header, ...rows]
-        .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .map((row) => row.map((cell) => `"${String(cell ?? '').replace(/^([\s]*[=+@-])/, "'$1").replace(/"/g, '""')}"`).join(','))
         .join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(blob);

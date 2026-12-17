@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arhandigital.com/sitemap.xml
+Sitemap: https://arhan-digital.vercel.app/sitemap.xml

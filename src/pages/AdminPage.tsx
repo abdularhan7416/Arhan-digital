@@ -4,7 +4,6 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabaseClient';
 import type { Enquiry } from '@/pages/admin/types';
 import { LEAD_STATUSES } from '@/pages/admin/types';
 import { AdminLogin, AdminHeader } from '@/pages/admin/AdminLogin';
-import { FirstTimeSetup } from '@/pages/admin/FirstTimeSetup';
 import { EnquiriesTable } from '@/pages/admin/EnquiriesTable';
 import { Reveal } from '@/components/Reveal';
 
@@ -15,32 +14,49 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const [adminClaimed, setAdminClaimed] = useState<boolean | null>(null);
-
+  const [recovery, setRecovery] = useState(false);
   useEffect(() => {
-    if (!supabase) {
-      setChecking(false);
-      return;
-    }
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session ? { email: data.session.user.email } : null);
-      if (!data.session) {
-        supabase!
-          .rpc('is_admin_claimed')
-          .then(({ data: claimed }) => setAdminClaimed(claimed === true));
+    const client = supabase;
+    if (!client) { setChecking(false); return; }
+    let version = 0;
+    const { data: { subscription } } = client.auth.onAuthStateChange((event, next) => {
+      const current = ++version;
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true);
+      if (!next) {
+        setSession(null);
+        setRecovery(false);
+        setEnquiries([]);
+        setChecking(false);
+        return;
       }
-      setChecking(false);
+      setChecking(true);
+      setTimeout(async () => {
+        try {
+          const { data: { user } } = await client.auth.getUser();
+          const { data: allowed } = await client.rpc('is_admin');
+          if (current !== version) return;
+          if (allowed === true && user?.email_confirmed_at && user.email === 'abdularhan7416@gmail.com') {
+            setSession({ email: user.email });
+          } else {
+            setSession(null);
+            setEnquiries([]);
+            setError('Verified owner access required. Check your email and project settings.');
+          }
+        } catch {
+          if (current === version) {
+            setSession(null);
+            setError('Unable to verify access. Please try again.');
+          }
+        } finally {
+          if (current === version) setChecking(false);
+        }
+      }, 0);
     });
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession ? { email: nextSession.user.email } : null);
-    });
-    return () => subscription.unsubscribe();
+    return () => { version++; subscription.unsubscribe(); };
   }, []);
 
   useEffect(() => {
-    if (!session) return;
+    if (!session || recovery) return;
     setLoading(true);
     setError('');
     supabase!
@@ -56,14 +72,16 @@ export default function AdminPage() {
         }
         setLoading(false);
       });
-  }, [session]);
+  }, [session, recovery]);
 
   const updateStatus = async (id: string, status: string) => {
-    setEnquiries((prev) => prev.map((e) => (e.id === id ? { ...e, status } : e)));
-    const { error: err } = await supabase!.from('enquiries').update({ status }).eq('id', id);
+    const { error: err } = await supabase!.from('enquiries').update({ status }).eq('id', id).select('id').single();
     if (err) {
       setError('Could not update the lead status. Please try again.');
+      return;
     }
+    setError('');
+    setEnquiries(prev => prev.map(e => e.id === id ? { ...e, status } : e));
   };
 
   const signOut = async () => {
@@ -93,12 +111,12 @@ export default function AdminPage() {
     );
   }
 
-  if (!session) {
-    return adminClaimed === false ? (
-      <FirstTimeSetup onClaimed={() => setSession((s) => s)} />
-    ) : (
-      <AdminLogin onSignedIn={() => setSession((s) => s)} />
-    );
+  if (!session || recovery) {
+    return <>
+      {error && <p role="alert" className="pt-28 text-center text-white">{error}</p>}
+      <AdminLogin key={recovery ? 'reset' : 'login'} recovery={recovery && !!session}
+        onSignedIn={() => { setRecovery(false); setError(''); }} />
+    </>;
   }
 
   const counts = {
