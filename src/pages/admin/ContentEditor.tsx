@@ -129,23 +129,24 @@ export function ContentEditor({ table }: { table: Table }) {
           .map((s) => s.trim())
           .filter(Boolean);
       else if (key === "content") {
-        values.content = raw
-          .split(/^## +/m)
-          .filter((s) => s.trim())
-          .map((s, i) => {
-            const [heading, ...lines] = s.trim().split("\n");
-            return {
-              heading,
-              id: "section-" + (i + 1),
-              body: lines.map((s) => s.trim()).filter(Boolean),
-            };
-          });
+        const headings = form.getAll("section-title");
+        const bodies = form.getAll("section-body");
+        values.content = headings.map((heading, i) => ({
+          id: "section-" + (i + 1),
+          heading: String(heading).trim(),
+          body: String(bodies[i])
+            .split("\n")
+            .map((x) => x.trim())
+            .filter(Boolean),
+        }));
         if (
-          !raw.startsWith("## ") ||
-          !(values.content as { body: string[] }[]).every((s) => s.body.length)
+          !headings.length ||
+          headings.some(
+            (h, i) => !String(h).trim() || !String(bodies[i]).trim(),
+          )
         )
           return setNotice(
-            "Start each section with ## Heading followed by the text on a new line.",
+            "Please add a heading and paragraph to every section.",
           );
       } else if (["rating", "display_order"].includes(key))
         values[key] = Number(raw);
@@ -329,6 +330,14 @@ export function ContentEditor({ table }: { table: Table }) {
           )}
           {collections[table].map((k) => {
             const value = row[k];
+            if (k === "content")
+              return (
+                <ArticleSections
+                  key={k}
+                  original={Array.isArray(value) ? value : []}
+                  mark={() => mark(true)}
+                />
+              );
             const initial =
               k === "content" && Array.isArray(value)
                 ? value
@@ -482,5 +491,130 @@ export function ContentEditor({ table }: { table: Table }) {
         </form>
       )}
     </div>
+  );
+}
+
+function ArticleSections({
+  original,
+  mark,
+}: {
+  original: { heading: string; body: string[] }[];
+  mark: () => void;
+}) {
+  const [parts, setParts] = useState(() =>
+    original.length
+      ? original.map((s, i) => ({
+          key: String(i),
+          heading: s.heading,
+          body: s.body.join("\n\n"),
+        }))
+      : [{ key: "first", heading: "", body: "" }],
+  );
+  const [preview, show] = useState(false);
+  function update(next: typeof parts) {
+    mark();
+    setParts(next);
+  }
+  return (
+    <section className="space-y-4">
+      <div className="flex flex-wrap justify-between gap-3">
+        <h2>Article sections</h2>
+        <button
+          className="text-indigo-200"
+          type="button"
+          onClick={() => show(!preview)}
+        >
+          {preview ? "Back to editing" : "Preview article body"}
+        </button>
+      </div>
+      {parts.map((part, i) => (
+        <div className="panel space-y-3" key={part.key}>
+          <div hidden={preview} className="space-y-3">
+            <label className="block">
+              Heading {i + 1}
+              <input
+                className={box}
+                name="section-title"
+                value={part.heading}
+                required={!preview}
+                onChange={(e) =>
+                  update(
+                    parts.map((p) =>
+                      p === part ? { ...p, heading: e.target.value } : p,
+                    ),
+                  )
+                }
+              />
+            </label>
+            <label className="block">
+              Paragraphs
+              <textarea
+                name="section-body"
+                className={box}
+                rows={7}
+                value={part.body}
+                required={!preview}
+                placeholder="Start each paragraph on a new line."
+                onChange={(e) =>
+                  update(
+                    parts.map((p) =>
+                      p === part ? { ...p, body: e.target.value } : p,
+                    ),
+                  )
+                }
+              />
+            </label>
+            <div className="flex justify-between text-sm">
+              <button
+                type="button"
+                disabled={!i}
+                onClick={() => {
+                  const copy = [...parts];
+                  copy.splice(i, 1);
+                  copy.splice(i - 1, 0, part);
+                  update(copy);
+                }}
+              >
+                ↑ Move up
+              </button>
+              {parts.length > 1 && (
+                <button
+                  type="button"
+                  className="text-rose-300"
+                  onClick={() => {
+                    if (confirm("Remove this section from your draft?"))
+                      update(parts.filter((p) => p !== part));
+                  }}
+                >
+                  Remove section
+                </button>
+              )}
+            </div>
+          </div>
+          {preview && (
+            <>
+              <h3 className="text-xl font-semibold">{part.heading}</h3>
+              <p className="whitespace-pre-line leading-8 text-slate-300">
+                {part.body}
+              </p>
+            </>
+          )}
+        </div>
+      ))}
+      {!preview && (
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={() =>
+            update([
+              ...parts,
+              { key: crypto.randomUUID(), heading: "", body: "" },
+            ])
+          }
+        >
+          + Add section
+        </button>
+      )}
+    </section>
   );
 }
