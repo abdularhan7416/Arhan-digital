@@ -1,16 +1,52 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { PORTFOLIO_FILTERS, PROJECTS } from '@/data/projects';
+import { useCmsData } from '@/lib/useCmsData';
 import { Reveal } from '@/components/Reveal';
 import { useSeo, breadcrumbJsonLd } from '@/lib/seo';
 import { trackEvent } from '@/lib/analytics';
 
+interface CmsProject {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  industry: string;
+  description: string;
+  features: string[];
+  url: string;
+  image: string | null;
+  display_order: number;
+}
+
+function usePortfolioProjects() {
+  const { data: cmsProjects } = useCmsData<CmsProject>('portfolio_projects', [], {
+    orderBy: 'display_order',
+    ascending: true,
+  });
+  if (cmsProjects.length > 0) {
+    return cmsProjects.map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      category: p.category,
+      industry: p.industry,
+      description: p.description,
+      features: p.features ?? [],
+      url: p.url,
+      image: p.image,
+      kind: p.slug === 'reviewqr' ? 'Own product' : 'Client-style demo project',
+    }));
+  }
+  return PROJECTS.map((p) => ({ ...p, image: null, accent: p.accent }));
+}
+
 export default function PortfolioPage() {
   const [filter, setFilter] = useState('All Projects');
+  const projects = usePortfolioProjects();
 
   const filtered = useMemo(
-    () => (filter === 'All Projects' ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
-    [filter]
+    () => (filter === 'All Projects' ? projects : projects.filter((p) => p.category === filter)),
+    [filter, projects]
   );
 
   useSeo({
@@ -63,17 +99,23 @@ export default function PortfolioPage() {
           {filtered.map((project, i) => (
             <Reveal key={project.slug} delay={(i % 2) * 60}>
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy/50 transition hover:border-brand-400/50">
-                <div className={`relative h-44 bg-gradient-to-br ${project.accent}`}>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-                    <span className="font-display text-2xl font-bold text-white drop-shadow sm:text-3xl">
-                      {project.name}
-                    </span>
-                    <span className="mt-1 text-xs font-medium text-white/80">{project.industry}</span>
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={`${project.name} website screenshot`}
+                    loading="lazy"
+                    className="h-44 w-full object-cover"
+                  />
+                ) : (
+                  <div className={`relative h-44 bg-gradient-to-br ${project.accent ?? 'from-brand-500 to-violet-500'}`}>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+                      <span className="font-display text-2xl font-bold text-white drop-shadow sm:text-3xl">
+                        {project.name}
+                      </span>
+                      <span className="mt-1 text-xs font-medium text-white/80">{project.industry}</span>
+                    </div>
                   </div>
-                  <span className="absolute right-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
-                    {project.kind}
-                  </span>
-                </div>
+                )}
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-sm leading-relaxed text-white/65">{project.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">

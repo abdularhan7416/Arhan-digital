@@ -1,40 +1,108 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CalendarDays, Clock, MessageCircle, User } from 'lucide-react';
-import { ARTICLES } from '@/data/articles';
+import { ARTICLES, type Article } from '@/data/articles';
+import { supabase } from '@/lib/supabaseClient';
 import { Reveal } from '@/components/Reveal';
 import { useSeo, breadcrumbJsonLd } from '@/lib/seo';
 import { waLink } from '@/lib/business';
 import { trackEvent } from '@/lib/analytics';
-import { ArticleCard } from '@/pages/BlogPage';
+
+interface CmsSection {
+  id: string;
+  heading: string;
+  body: string[];
+}
+
+interface CmsPost {
+  id: string;
+  slug: string;
+  title: string;
+  meta_description: string;
+  category: string;
+  excerpt: string;
+  content: CmsSection[];
+  author: string;
+  reading_time: string;
+  published_at: string | null;
+}
+
+function cmsToArticle(post: CmsPost): Article {
+  return {
+    slug: post.slug,
+    title: post.title,
+    metaDescription: post.meta_description,
+    category: post.category,
+    date: (post.published_at ?? '').slice(0, 10) || new Date().toISOString().slice(0, 10),
+    readingTime: post.reading_time,
+    author: post.author,
+    excerpt: post.excerpt,
+    sections: post.content ?? [],
+    related: [],
+  };
+}
+
+async function loadArticle(slug: string): Promise<Article | null> {
+  if (supabase) {
+    const { data } = await supabase
+      .from('blog_posts')
+      .select('*')
+      .eq('slug', slug)
+      .eq('published', true)
+      .maybeSingle();
+    if (data) return cmsToArticle(data as CmsPost);
+  }
+  return ARTICLES.find((a) => a.slug === slug) ?? null;
+}
 
 export default function ArticlePage() {
   const { slug } = useParams<{ slug: string }>();
-  const article = ARTICLES.find((a) => a.slug === slug);
+  const [article, setArticle] = useState<Article | null | 'loading'>('loading');
+
+  useEffect(() => {
+    let active = true;
+    setArticle('loading');
+    loadArticle(slug ?? '').then((result) => {
+      if (active) setArticle(result);
+    });
+    return () => {
+      active = false;
+    };
+  }, [slug]);
 
   useSeo({
-    title: article ? `${article.title} | Arhan Digital Blog` : 'Article Not Found | Arhan Digital',
-    description: article?.metaDescription ?? 'Arhan Digital blog',
+    title: article && article !== 'loading' ? `${article.title} | Arhan Digital Blog` : 'Article | Arhan Digital',
+    description: article && article !== 'loading' ? article.metaDescription : 'Arhan Digital blog',
     path: `/blog/${slug ?? ''}`,
     type: 'article',
-    jsonLd: article
-      ? [
-          breadcrumbJsonLd([
-            { name: 'Home', path: '/' },
-            { name: 'Blog', path: '/blog' },
-            { name: article.title, path: `/blog/${article.slug}` },
-          ]),
-          {
-            '@context': 'https://schema.org',
-            '@type': 'Article',
-            headline: article.title,
-            description: article.metaDescription,
-            datePublished: article.date,
-            author: { '@type': 'Person', name: article.author },
-            publisher: { '@type': 'Organization', name: 'Arhan Digital' },
-          },
-        ]
-      : undefined,
+    jsonLd:
+      article && article !== 'loading'
+        ? [
+            breadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Blog', path: '/blog' },
+              { name: article.title, path: `/blog/${article.slug}` },
+            ]),
+            {
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: article.title,
+              description: article.metaDescription,
+              datePublished: article.date,
+              author: { '@type': 'Person', name: article.author },
+              publisher: { '@type': 'Organization', name: 'Arhan Digital' },
+            },
+          ]
+        : undefined,
   });
+
+  if (article === 'loading') {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-brand-400" />
+      </div>
+    );
+  }
 
   if (!article) {
     return (
@@ -47,7 +115,7 @@ export default function ArticlePage() {
     );
   }
 
-  const related = ARTICLES.filter((a) => article.related.includes(a.slug));
+  const relatedArticles = ARTICLES.filter((a) => article.related.includes(a.slug) && a.slug !== article.slug);
 
   return (
     <div className="pt-28 pb-24 sm:pt-36">
@@ -139,19 +207,21 @@ export default function ArticlePage() {
               </ul>
             </nav>
 
-            <div className="mt-5 rounded-2xl border border-white/10 bg-navy/50 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-white/50">Related Articles</p>
-              <ul className="mt-3 space-y-3">
-                {related.map((rel) => (
-                  <li key={rel.slug}>
-                    <Link to={`/blog/${rel.slug}`} className="group block">
-                      <span className="text-sm font-medium text-white/75 group-hover:text-white">{rel.title}</span>
-                      <span className="mt-0.5 block text-[11px] text-white/40">{rel.category}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {relatedArticles.length > 0 && (
+              <div className="mt-5 rounded-2xl border border-white/10 bg-navy/50 p-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-white/50">Related Articles</p>
+                <ul className="mt-3 space-y-3">
+                  {relatedArticles.map((rel) => (
+                    <li key={rel.slug}>
+                      <Link to={`/blog/${rel.slug}`} className="group block">
+                        <span className="text-sm font-medium text-white/75 group-hover:text-white">{rel.title}</span>
+                        <span className="mt-0.5 block text-[11px] text-white/40">{rel.category}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </aside>
         </div>
       </article>

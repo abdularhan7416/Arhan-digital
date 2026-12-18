@@ -1,9 +1,49 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays, Clock, User } from 'lucide-react';
+import { CalendarDays, Clock } from 'lucide-react';
 import { ARTICLES, BLOG_CATEGORIES, type Article } from '@/data/articles';
+import { useCmsData } from '@/lib/useCmsData';
 import { Reveal } from '@/components/Reveal';
 import { useSeo, breadcrumbJsonLd } from '@/lib/seo';
+
+interface CmsPost {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  excerpt: string;
+  reading_time: string;
+  published_at: string | null;
+  cover_image: string | null;
+}
+
+function usePublishedArticles(): { articles: Article[]; loading: boolean } {
+  const { data: posts, loading } = useCmsData<CmsPost>('blog_posts', [], {
+    orderBy: 'published_at',
+    ascending: false,
+    filter: { published: true },
+  });
+
+  if (posts.length > 0) {
+    return {
+      articles: posts.map((post) => ({
+        slug: post.slug,
+        title: post.title,
+        metaDescription: '',
+        category: post.category,
+        date: (post.published_at ?? '').slice(0, 10) || new Date().toISOString().slice(0, 10),
+        readingTime: post.reading_time,
+        author: 'Syed Abdul Rahman',
+        excerpt: post.excerpt,
+        coverImage: post.cover_image,
+        sections: [],
+        related: [],
+      })),
+      loading,
+    };
+  }
+  return { articles: ARTICLES, loading };
+}
 
 const CATEGORY_ACCENTS: Record<string, string> = {
   'WhatsApp Automation': 'from-emerald-500 to-[#25D366]',
@@ -21,11 +61,15 @@ function ArticleCard({ article, index }: { article: Article; index: number }) {
         to={`/blog/${article.slug}`}
         className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy/50 transition hover:border-brand-400/50"
       >
-        <div className={`relative flex h-32 items-center justify-center bg-gradient-to-br ${accent}`}>
-          <span className="px-6 text-center font-display text-lg font-bold text-white drop-shadow">
-            {article.title}
-          </span>
-        </div>
+        {article.coverImage ? (
+          <img src={article.coverImage} alt={article.title} loading="lazy" className="h-32 w-full object-cover" />
+        ) : (
+          <div className={`relative flex h-32 items-center justify-center bg-gradient-to-br ${accent}`}>
+            <span className="px-6 text-center font-display text-lg font-bold text-white drop-shadow">
+              {article.title}
+            </span>
+          </div>
+        )}
         <div className="flex flex-1 flex-col p-5">
           <span className="w-fit rounded-full bg-brand-500/15 px-3 py-1 text-[11px] font-semibold text-brand-300">
             {article.category}
@@ -49,7 +93,8 @@ function ArticleCard({ article, index }: { article: Article; index: number }) {
 
 export default function BlogPage() {
   const [category, setCategory] = useState('All');
-  const filtered = category === 'All' ? ARTICLES : ARTICLES.filter((a) => a.category === category);
+  const { articles, loading } = usePublishedArticles();
+  const filtered = category === 'All' ? articles : articles.filter((a) => a.category === category);
 
   useSeo({
     title: 'Blog — Automation, Websites & Marketing Insights | Arhan Digital',
@@ -96,11 +141,17 @@ export default function BlogPage() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((article, i) => (
-            <ArticleCard key={article.slug} article={article} index={i} />
-          ))}
-        </div>
+        {loading ? (
+          <p className="mt-10 text-center text-sm text-white/50">Loading articles…</p>
+        ) : filtered.length === 0 ? (
+          <p className="mt-10 text-center text-sm text-white/50">No articles in this category yet.</p>
+        ) : (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((article, i) => (
+              <ArticleCard key={article.slug} article={article} index={i} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

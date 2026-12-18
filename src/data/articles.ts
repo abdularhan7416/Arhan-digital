@@ -13,6 +13,7 @@ export interface Article {
   readingTime: string;
   author: string;
   excerpt: string;
+  coverImage?: string | null;
   sections: ArticleSection[];
   related: string[];
 }
