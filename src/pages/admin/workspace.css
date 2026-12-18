@@ -1,0 +1,101 @@
+.studio {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  background: #090d19;
+  color: #f4f6ff;
+}
+.studio aside {
+  padding: 30px 20px;
+  background: #101626;
+  border-right: 1px solid #202941;
+}
+.studio nav {
+  margin: 36px 0;
+  display: grid;
+  gap: 6px;
+}
+.studio nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  color: #bfcae3;
+  font-size: 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.studio nav button:hover,
+.studio nav [aria-pressed="true"] {
+  background: #273263;
+  color: white;
+}
+.studio main {
+  min-width: 0;
+  width: 100%;
+  max-width: 1440px;
+  margin: auto;
+  margin-top: 0;
+  padding: clamp(18px, 4vw, 56px);
+}
+.studio .panel {
+  background: linear-gradient(135deg, #171f37, #101625);
+  border: 1px solid #293450;
+  border-radius: 18px;
+  padding: clamp(15px, 2vw, 26px);
+  min-width: 0;
+}
+.studio h2 {
+  font-weight: 650;
+  font-size: 18px;
+}
+.studio input:not([type="checkbox"]),
+.studio select,
+.studio textarea {
+  max-width: 100%;
+  background: #11192d;
+  color: white;
+  padding: 12px;
+  border: 1px solid #35405c;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.studio button:disabled {
+  opacity: 0.5;
+}
+.studio textarea {
+  line-height: 1.7;
+}
+.studio form small {
+  color: #aabbde;
+}
+.studio input[type="checkbox"] {
+  accent-color: #657eff;
+}
+@media (max-width: 850px) {
+  .studio {
+    display: block;
+  }
+  .studio aside {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 14px;
+  }
+  .studio nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: flex;
+    overflow: auto;
+    margin: 16px 0 0;
+    padding-bottom: 4px;
+  }
+  .studio nav button {
+    padding: 10px;
+  }
+  .studio main {
+    padding: 18px 14px;
+  }
+  .studio input[type="search"] {
+    flex-basis: 100%;
+  }
+}
