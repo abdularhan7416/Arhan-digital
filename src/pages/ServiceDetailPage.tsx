@@ -12,13 +12,14 @@ import { useServices } from "@/lib/useServices";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/Reveal";
 import { useSeo, breadcrumbJsonLd } from "@/lib/seo";
-import { waLink } from "@/lib/business";
+import { SITE_URL, waLink } from "@/lib/business";
 import { trackEvent } from "@/lib/analytics";
 
 export default function ServiceDetailPage() {
   const SERVICES = useServices();
   const { slug } = useParams<{ slug: string }>();
   const service = SERVICES.find((s) => s.slug === slug);
+  const isWhatsApp = service?.slug === "whatsapp-automation";
   const [showFaqs, setShowFaqs] = useState(false);
 
   useEffect(() => {
@@ -27,9 +28,14 @@ export default function ServiceDetailPage() {
 
   useSeo({
     title: service
-      ? `${service.name} in Hyderabad | Arhan Digital`
+      ? isWhatsApp
+        ? "WhatsApp Automation in Hyderabad | Arhan Digital"
+        : `${service.name} in Hyderabad | Arhan Digital`
       : "Service Not Found | Arhan Digital",
-    description: service?.description ?? "Arhan Digital services",
+    description: isWhatsApp
+      ? "Set up WhatsApp replies and booking enquiries for Hyderabad cafés, restaurants and hotels. Try Arhan Digital’s interactive demo."
+      : service?.description ?? "Arhan Digital services",
+    noIndex: !service,
     path: `/services/${slug ?? ""}`,
     jsonLd: service
       ? [
@@ -46,9 +52,9 @@ export default function ServiceDetailPage() {
             provider: {
               "@type": "Organization",
               name: "Arhan Digital",
-              url: "https://arhandigital.com",
+              url: SITE_URL,
             },
-            areaServed: ["IN", "AE", "US", "GB"],
+            areaServed: isWhatsApp ? "Hyderabad, Telangana" : ["IN", "AE", "US", "GB"],
           },
         ]
       : undefined,
@@ -102,7 +108,7 @@ export default function ServiceDetailPage() {
             SERVICE {service.number}
           </p>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            {service.name}
+            {isWhatsApp ? "WhatsApp Automation in Hyderabad" : service.name}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             {service.longDescription}
@@ -129,6 +135,25 @@ export default function ServiceDetailPage() {
           </div>
         </Reveal>
       </div>
+
+      {isWhatsApp && (
+        <section className="container-shell mt-16" aria-labelledby="hospitality-title">
+          <div className="rounded-2xl border border-white/10 bg-navy/50 p-7">
+            <h2 id="hospitality-title" className="font-display text-2xl font-bold text-white">
+              WhatsApp booking enquiries for cafés, restaurants and hotels
+            </h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-white/70">
+              For a café or restaurant, WhatsApp can share your menu and opening hours,
+              then ask for the party size and preferred time. For a hotel, it can collect
+              check-in and check-out dates and the number of guests. Your team confirms
+              availability and pricing before any booking is made.
+            </p>
+            <Link to="/blog/whatsapp-automation-restaurants" className="btn-secondary mt-6">
+              Read the restaurant WhatsApp automation guide
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Benefits */}
       <div className="container-shell mt-20">
