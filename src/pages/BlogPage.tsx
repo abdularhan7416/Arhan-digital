@@ -1,3 +1,4 @@
+import { restaurantGuide } from "@/data/restaurantGuide";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, Clock } from "lucide-react";
@@ -26,7 +27,7 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
 
   if (posts.length > 0) {
     return {
-      articles: posts.map((post) => ({
+      articles: [restaurantGuide, ...posts.filter(post => post.slug !== restaurantGuide.slug).map((post) => ({
         slug: post.slug,
         title: post.title,
         metaDescription: "",
@@ -40,11 +41,11 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
         coverImage: post.cover_image,
         sections: [],
         related: [],
-      })),
+      }))],
       loading,
     };
   }
-  return { articles: [], loading };
+  return { articles: [restaurantGuide], loading };
 }
 
 const CATEGORY_ACCENTS: Record<string, string> = {
@@ -161,7 +162,7 @@ export default function BlogPage() {
           </div>
         </Reveal>
 
-        {loading ? (
+        {loading && filtered.length === 0 ? (
           <p className="mt-10 text-center text-sm text-white/50">
             Loading articles…
           </p>

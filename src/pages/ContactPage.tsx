@@ -87,18 +87,7 @@ export default function ContactPage() {
     return Object.keys(next).length === 0;
   };
 
-  const whatsappFallback = () => {
-    const lines = [
-      `Hi Syed, I'm ${form.fullName} from ${form.businessName}.`,
-      `Industry: ${form.industry}`,
-      `Service needed: ${form.service}`,
-      form.budget && form.budget !== 'Not sure yet' ? `Budget: ${form.budget}` : '',
-      `Details: ${form.description}`,
-      `My WhatsApp: ${form.whatsapp}`,
-      `Email: ${form.email}`,
-    ].filter(Boolean);
-    return waLink(lines.join('\n'));
-  };
+  const whatsappFallback = () => waLink("Hi Syed, I’d like a free demo for my business.");
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -331,7 +320,7 @@ export default function ContactPage() {
                       className="mt-1 h-4 w-4 rounded border-white/30 bg-white/5 accent-brand-500"
                     />
                     <span>
-                      I agree to be contacted by Arhan Digital about my enquiry. {errors.consent && (
+                      I agree to be contacted by Arhan Digital about my enquiry. See our <a className="underline" href="/privacy-policy" target="_blank" rel="noreferrer">Privacy Policy</a>. {errors.consent && (
                         <span className="block text-xs text-red-400">{errors.consent}</span>
                       )}
                     </span>
@@ -360,8 +349,8 @@ export default function ContactPage() {
 
                 <p className="mt-4 text-xs leading-relaxed text-white/45">
                   {!isSupabaseConfigured || status === 'error' ? (
-                    <>Review your details in WhatsApp and tap Send to reach Syed. This form won’t save a copy. Prefer email? <a href={mailLink} className="underline">{BUSINESS.email}</a></>
-                  ) : <a href={whatsappFallback()} target="_blank" rel="noreferrer" className="font-semibold text-[#25D366]">Send the same details on WhatsApp</a>}
+                    <>Only a greeting opens in WhatsApp. Add your request there and tap Send. Prefer email? <a href={mailLink} className="underline">{BUSINESS.email}</a></>
+                  ) : <a href={whatsappFallback()} target="_blank" rel="noreferrer" className="font-semibold text-[#25D366]">Start a separate WhatsApp chat</a>}
                 </p>
               </form>
             )}

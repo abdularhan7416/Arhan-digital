@@ -1,3 +1,4 @@
+import { restaurantGuide } from "@/data/restaurantGuide";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -54,6 +55,7 @@ function cmsToArticle(post: CmsPost): Article {
 }
 
 async function loadArticle(slug: string): Promise<Article | null> {
+  if (slug === restaurantGuide.slug) return restaurantGuide;
   if (supabase) {
     const { data } = await supabase
       .from("blog_posts")

@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <Reveal>
           <p className="eyebrow">Legal</p>
           <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white">Privacy Policy</h1>
-          <p className="mt-3 text-sm text-white/50">Last updated: December 2025</p>
+          <p className="mt-3 text-sm text-white/50">Last updated: December 2026</p>
         </Reveal>
 
         <Reveal delay={80}>
@@ -48,9 +48,10 @@ export default function PrivacyPage() {
             <section>
               <h2 className="font-display text-xl font-bold text-white">4. Data Storage and Security</h2>
               <p className="mt-3">
-                Enquiries are stored in a secured database with access restricted to Arhan Digital. Only the founder
-                can view submitted enquiries through a private, password-protected dashboard. We apply industry
-                standard practices to keep your data safe.
+                When the form saves an enquiry, we use Supabase for storage and request an email notification with
+                the submitted details. If you choose WhatsApp, a separate chat opens with a greeting. You decide
+                what to add and send. WhatsApp processes messages under its own privacy policy. Please leave
+                passwords, payment details and identity documents out of your enquiry.
               </p>
             </section>
             <section>
