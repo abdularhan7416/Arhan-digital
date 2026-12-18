@@ -1,19 +1,13 @@
+import { useCmsData } from '@/lib/useCmsData';
 import { MessageCircle } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import { PACKAGES } from '@/data/content';
 import { waLink } from '@/lib/business';
 import { trackEvent } from '@/lib/analytics';
 
-const PACKAGE_MESSAGES: Record<string, string> = {
-  'digital-starter':
-    "Hi Syed, I visited Arhan Digital and I'm interested in the Digital Starter package for my business. Could you share more details and pricing?",
-  'business-growth':
-    "Hi Syed, I visited Arhan Digital and I'm interested in the Business Growth package for my business. Could you share more details and pricing?",
-  'complete-automation':
-    "Hi Syed, I visited Arhan Digital and I'm interested in the Complete Automation package for my business. Could you share more details and pricing?",
-};
-
 export function PackagesSection() {
+  const {data: rows} = useCmsData<{id:string;name:string;ideal:string;featured:boolean;features:string[]}>('packages',[],{orderBy:'display_order'});
+  const packages = rows.length ? rows : PACKAGES;
   return (
     <section className="section-light py-20 sm:py-28" aria-label="Service packages">
       <div className="container-shell">
@@ -29,7 +23,7 @@ export function PackagesSection() {
         </Reveal>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {PACKAGES.map((pkg, i) => (
+          {packages.map((pkg, i) => (
             <Reveal key={pkg.id} delay={i * 70}>
               <div
                 className={`flex h-full flex-col rounded-2xl border p-7 ${
@@ -58,7 +52,7 @@ export function PackagesSection() {
                   ))}
                 </ul>
                 <a
-                  href={waLink(PACKAGE_MESSAGES[pkg.id])}
+                  href={waLink(`Hi Syed, could you share details and pricing for the ${pkg.name} package?`)}
                   target="_blank"
                   rel="noreferrer"
                   className={`mt-8 ${

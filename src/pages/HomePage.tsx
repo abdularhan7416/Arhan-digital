@@ -1,3 +1,4 @@
+import { useCmsData } from '@/lib/useCmsData';
 import { SITE_URL } from '@/lib/business';
 import { Hero } from '@/components/home/Hero';
 import { ToolsStrip } from '@/components/home/ToolsStrip';
@@ -46,8 +47,18 @@ export default function HomePage() {
       <IndustriesSection />
       <ProcessSection />
       <PackagesSection />
+      <Testimonials />
       <FaqSection />
       <FinalCta />
     </>
   );
+}
+
+function Testimonials(){
+  const {data} = useCmsData<{id:string;name:string;role:string;company:string;quote:string}>('testimonials',[],{filter:{approved:true}});
+  if (!data.length) return null;
+  return <section className="container-shell py-16 text-white"><h2 className="font-display text-3xl font-bold">What clients say</h2>
+    <div className="mt-8 grid gap-5 md:grid-cols-2">{data.map(t=><figure key={t.id} className="rounded-2xl border border-white/10 p-7">
+      <blockquote className="text-lg">“{t.quote}”</blockquote><figcaption className="mt-5 text-brand-300">{[t.name,t.role,t.company].filter(Boolean).join(' · ')}</figcaption>
+    </figure>)}</div></section>
 }

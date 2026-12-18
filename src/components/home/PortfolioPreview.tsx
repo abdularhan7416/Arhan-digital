@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import { PROJECTS } from '@/data/projects';
+import { usePortfolioProjects } from '@/lib/usePortfolioProjects';
 import { Reveal } from '@/components/Reveal';
 import { trackEvent } from '@/lib/analytics';
 
 export function PortfolioPreview() {
-  const featured = PROJECTS.slice(0, 6);
+  const featured = usePortfolioProjects().slice(0, 6);
 
   return (
     <section className="py-20 sm:py-28" aria-label="Our portfolio">
@@ -26,6 +26,7 @@ export function PortfolioPreview() {
             <Reveal key={project.slug} delay={(i % 3) * 60}>
               <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy/50 transition hover:border-brand-400/50">
                 <div className={`relative h-36 bg-gradient-to-br ${project.accent}`}>
+                  {project.image && <img src={project.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50"/>}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="font-display text-2xl font-bold text-white/95 drop-shadow">{project.name}</span>
                   </div>

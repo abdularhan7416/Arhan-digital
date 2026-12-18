@@ -1,3 +1,4 @@
+import { ContentEditor } from './admin/ContentEditor';
 import { useEffect, useState } from 'react';
 import { Inbox, Clock3, CheckCircle2, TrendingUp } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '@/lib/supabaseClient';
@@ -8,6 +9,7 @@ import { EnquiriesTable } from '@/pages/admin/EnquiriesTable';
 import { Reveal } from '@/components/Reveal';
 
 export default function AdminPage() {
+  const [editing, setEditing] = useState(false);
   const [session, setSession] = useState<{ email: string | undefined } | null>(null);
   const [checking, setChecking] = useState(true);
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
@@ -137,6 +139,11 @@ export default function AdminPage() {
     <div className="pt-28 pb-24 sm:pt-32">
       <div className="container-shell">
         <AdminHeader email={session.email ?? 'admin'} onSignOut={signOut} />
+        <div className="my-6 flex flex-wrap gap-3">
+          <button className={editing?'btn-secondary':'btn-primary'} onClick={()=>setEditing(false)}>Enquiries</button>
+          <button className={editing?'btn-primary':'btn-secondary'} onClick={()=>setEditing(true)}>Manage content</button>
+        </div>
+        {editing ? <ContentEditor/> : <>
 
         {error && (
           <p className="mt-6 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
@@ -177,6 +184,7 @@ export default function AdminPage() {
             Manage each lead through the pipeline: {LEAD_STATUSES.join(' → ')}. Status changes save instantly.
           </p>
         </div>
+        </>}
       </div>
     </div>
   );

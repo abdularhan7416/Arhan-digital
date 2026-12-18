@@ -26,7 +26,7 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
 
   if (posts.length > 0) {
     return {
-      articles: posts.map((post) => ({
+      articles: [...posts.map((post) => ({
         slug: post.slug,
         title: post.title,
         metaDescription: '',
@@ -38,7 +38,7 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
         coverImage: post.cover_image,
         sections: [],
         related: [],
-      })),
+      })), ...ARTICLES.filter(a=>!posts.some(p=>p.slug===a.slug))],
       loading,
     };
   }

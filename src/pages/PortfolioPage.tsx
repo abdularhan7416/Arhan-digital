@@ -1,44 +1,10 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import { PORTFOLIO_FILTERS, PROJECTS } from '@/data/projects';
-import { useCmsData } from '@/lib/useCmsData';
+import { PORTFOLIO_FILTERS } from '@/data/projects';
+import { usePortfolioProjects } from '@/lib/usePortfolioProjects';
 import { Reveal } from '@/components/Reveal';
 import { useSeo, breadcrumbJsonLd } from '@/lib/seo';
 import { trackEvent } from '@/lib/analytics';
-
-interface CmsProject {
-  id: string;
-  slug: string;
-  name: string;
-  category: string;
-  industry: string;
-  description: string;
-  features: string[];
-  url: string;
-  image: string | null;
-  display_order: number;
-}
-
-function usePortfolioProjects() {
-  const { data: cmsProjects } = useCmsData<CmsProject>('portfolio_projects', [], {
-    orderBy: 'display_order',
-    ascending: true,
-  });
-  if (cmsProjects.length > 0) {
-    return cmsProjects.map((p) => ({
-      slug: p.slug,
-      name: p.name,
-      category: p.category,
-      industry: p.industry,
-      description: p.description,
-      features: p.features ?? [],
-      url: p.url,
-      image: p.image,
-      kind: p.slug === 'reviewqr' ? 'Own product' : 'Client-style demo project',
-    }));
-  }
-  return PROJECTS.map((p) => ({ ...p, image: null, accent: p.accent }));
-}
 
 export default function PortfolioPage() {
   const [filter, setFilter] = useState('All Projects');

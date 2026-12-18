@@ -24,6 +24,7 @@ interface CmsPost {
   content: CmsSection[];
   author: string;
   reading_time: string;
+  cover_image: string | null;
   published_at: string | null;
 }
 
@@ -37,6 +38,7 @@ function cmsToArticle(post: CmsPost): Article {
     readingTime: post.reading_time,
     author: post.author,
     excerpt: post.excerpt,
+    coverImage: post.cover_image,
     sections: post.content ?? [],
     related: [],
   };
@@ -133,6 +135,7 @@ export default function ArticlePage() {
             <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
               {article.title}
             </h1>
+            {article.coverImage && <img className="mt-6 w-full rounded-2xl" src={article.coverImage} alt={article.title}/>} 
             <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-white/50">
               <span className="flex items-center gap-1.5">
                 <User className="h-3.5 w-3.5" />
