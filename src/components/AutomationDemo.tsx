@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { RotateCcw, Send } from 'lucide-react';
+import { useState } from 'react';
+import { RotateCcw } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 
 type BusinessType = 'Café' | 'Restaurant' | 'Hotel' | 'Clinic' | 'Salon' | 'Gym' | 'Real Estate';
@@ -18,65 +18,65 @@ interface DemoScenario {
 const SCENARIOS: Record<BusinessType, DemoScenario> = {
   Café: {
     customerMessage: 'Hi! Are you open today?',
-    autoReply: 'Welcome to our café! How can we help you today?',
+    autoReply: "Yes, we’re open until 10 pm today. What would you like to do?",
     buttons: [
-      { label: 'View Menu', reply: ['Here is today\'s menu with prices and new arrivals.', '(Sample menu link — replaced with your real menu in your setup.)'] },
-      { label: 'Book a Table', reply: ['Great! For how many people and what time would you like to visit?', 'Please share your name and preferred time — your table request is noted. (Sample data)'] },
-      { label: 'Get Directions', reply: ['We are located at MG Road, Hyderabad. Here is the map link:', '(Sample location link — your real Google Maps link goes here.)'] },
+      { label: 'View Menu', reply: ["Cappuccino ₹160 · Cold coffee ₹180 · Pesto sandwich ₹240. Would you like to reserve a table?"] },
+      { label: 'Book a Table', reply: ["How many guests are coming, and what time would you like? We’ll check available tables."] },
+      { label: 'Get Directions', reply: ["Find us on MG Road, Hyderabad, beside the metro entrance. Parking is behind the café."] },
     ],
   },
   Restaurant: {
     customerMessage: 'Hi, can I reserve a table for tonight?',
-    autoReply: 'Welcome! Thank you for reaching out. How can we help you today?',
+    autoReply: "Of course. Choose an option to plan your evening.",
     buttons: [
-      { label: 'View Menu', reply: ['Here is our full menu — starters, mains, desserts and today\'s specials.', '(Sample menu link — replaced with your real menu in your setup.)'] },
-      { label: 'Reserve a Table', reply: ['Wonderful! Please tell us the date, time and number of guests.', 'Your reservation request has been recorded. (Sample data — the real setup notifies your team instantly.)'] },
-      { label: 'Contact Restaurant', reply: ['Connecting you to our team. If all staff are busy, your message is saved and we will reply shortly.', '(In your real setup, this hands the chat to a staff member.)'] },
+      { label: 'View Menu', reply: ["Paneer tikka ₹280 · Chicken biryani ₹350 · Double ka meetha ₹140. Any dietary preferences?"] },
+      { label: 'Reserve a Table', reply: ["What time tonight and how many guests? We’ll check the dining room and terrace."] },
+      { label: 'Contact Restaurant', reply: ["Would you like a call from our host? Tell us a convenient time."] },
     ],
   },
   Hotel: {
     customerMessage: 'Hello, I want to enquire about rooms.',
-    autoReply: 'Welcome to our hotel! We are happy to help you.',
+    autoReply: "Welcome! Check our rooms and rates or ask about your dates.",
     buttons: [
-      { label: 'Explore Rooms', reply: ['Here are our room categories: Deluxe, Executive and Suite — with photos, facilities and sample rates.', '(Sample room details — your real room information appears here.)'] },
-      { label: 'Check Availability', reply: ['Please share your check-in and check-out dates.', 'Noted! Our front desk will confirm availability shortly. (Sample data)'] },
-      { label: 'Contact Reception', reply: ['You can also call our front desk directly, or leave your number here and we will call you back.', '(Sample response — your reception contact details appear here.)'] },
+      { label: 'Explore Rooms', reply: ["Deluxe ₹2,400 or Suite ₹4,200 per night. Both include breakfast for two."] },
+      { label: 'Check Availability', reply: ["What are your check-in and check-out dates, and how many rooms do you need?"] },
+      { label: 'Contact Reception', reply: ["Our front desk is open 24 hours. Would you prefer a call back or a reply here?"] },
     ],
   },
   Clinic: {
     customerMessage: 'Hi, I want to book a consultation.',
-    autoReply: 'Welcome to our clinic. How can we assist you today?',
+    autoReply: "We can help with that. Choose an option below.",
     buttons: [
-      { label: 'View Services', reply: ['We offer consultations, health check-ups, diagnostics and follow-up care. Here is the full list with timings.', '(Sample service list — your real services appear here.)'] },
-      { label: 'Request Appointment', reply: ['Please share your preferred date and time along with your name.', 'Your appointment request has been recorded. Our staff will confirm shortly. (Sample data)'] },
-      { label: 'Clinic Timings', reply: ['Our timings: Monday–Saturday 9:00 AM – 8:00 PM, Sunday 10:00 AM – 1:00 PM.', '(Sample timings — replaced with your real schedule.)'] },
+      { label: 'View Services', reply: ["General consultations run from 9 am to 1 pm. Follow-ups run from 4 to 6 pm."] },
+      { label: 'Request Appointment', reply: ["Would you prefer a morning or afternoon consultation? Reception will confirm your slot."] },
+      { label: 'Clinic Timings', reply: ["Monday to Saturday, 9 am to 8 pm. Sunday, 10 am to 1 pm."] },
     ],
   },
   Salon: {
     customerMessage: 'Hi, how much is a haircut?',
-    autoReply: 'Welcome! Thank you for messaging us. How can we help?',
+    autoReply: "Haircuts start at ₹450. Would you like to see prices or book?",
     buttons: [
-      { label: 'View Services', reply: ['Here is our services list — hair, skin, bridal and grooming services with details.', '(Sample services — your real price list appears here.)'] },
-      { label: 'Check Prices', reply: ['Here is our latest price list for all services.', '(Sample price list — your real prices appear here.)'] },
-      { label: 'Request Appointment', reply: ['Please share your preferred date, time and service.', 'Your appointment request has been recorded. (Sample data)'] },
+      { label: 'View Services', reply: ["Choose a cut, colour or spa treatment. A wash and cut takes around 45 minutes."] },
+      { label: 'Check Prices', reply: ["Haircut ₹450 · Wash and cut ₹650 · Hair spa from ₹1,200."] },
+      { label: 'Request Appointment', reply: ["Which service and day would you like? We’ll check stylist availability."] },
     ],
   },
   Gym: {
     customerMessage: 'Hi, I want to join a gym. What are your plans?',
-    autoReply: 'Welcome to the gym family! Let\'s help you get started.',
+    autoReply: "We offer monthly, quarterly and annual plans. Try a session first if you like.",
     buttons: [
-      { label: 'Membership Plans', reply: ['Here are our plans: monthly, quarterly and annual — with training options included.', '(Sample plans — your real membership details appear here.)'] },
-      { label: 'Free Trial Enquiry', reply: ['Great! Please share your name and number to book your free trial session.', 'Your free trial request has been recorded. (Sample data)'] },
-      { label: 'Gym Location', reply: ['We are located in Jubilee Hills, Hyderabad — here is the map link and timings.', '(Sample location — your real address and map link appear here.)'] },
+      { label: 'Membership Plans', reply: ["One month ₹1,500 · Three months ₹3,900 · One year ₹12,000. All include a trainer introduction."] },
+      { label: 'Free Trial Enquiry', reply: ["Try a free 45-minute session. Would 7 am or 6 pm suit you better?"] },
+      { label: 'Gym Location', reply: ["We’re on Road No. 36, Jubilee Hills. Open daily from 5 am to 10 pm."] },
     ],
   },
   'Real Estate': {
     customerMessage: 'Hi, I am looking for a 2BHK apartment.',
-    autoReply: 'Welcome! Thank you for your interest. How can we help you today?',
+    autoReply: "We have 2BHK homes in west Hyderabad. What would you like to see?",
     buttons: [
-      { label: 'Explore Properties', reply: ['Here are our current listings — 2BHK and 3BHK apartments with photos, sizes and locations.', '(Sample listings — your real property details appear here.)'] },
-      { label: 'View Brochure', reply: ['Here is the complete brochure with floor plans and pricing.', '(Sample brochure link — your real brochure appears here.)'] },
-      { label: 'Schedule Site Visit', reply: ['Please share your preferred day and time along with your name and number.', 'Your site visit request has been recorded. Our team will confirm shortly. (Sample data)'] },
+      { label: 'Explore Properties', reply: ["We have a 1,150 sq ft 2BHK in Manikonda and a 1,280 sq ft 2BHK in Kokapet. Which area suits you?"] },
+      { label: 'View Brochure', reply: ["Our 2BHK has two bathrooms, a balcony and covered parking. Which floor plan would you like to see?"] },
+      { label: 'Schedule Site Visit', reply: ["Would you prefer Saturday at 11 am or Sunday at 4 pm? Our advisor will confirm the visit."] },
     ],
   },
 };
@@ -92,86 +92,33 @@ interface Message {
 const nowTime = () =>
   new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
 
-export function AutomationDemo() {
+export function AutomationDemo({ compact = false }: { compact?: boolean }) {
   const [business, setBusiness] = useState<BusinessType>('Café');
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [showButtons, setShowButtons] = useState(false);
-  const [typing, setTyping] = useState(false);
-  const timers = useRef<number[]>([]);
-
-  const clearTimers = () => {
-    timers.current.forEach((t) => window.clearTimeout(t));
-    timers.current = [];
-  };
-
-  useEffect(() => clearTimers, []);
-
-  const pushMessages = (msgs: Message[], delays: number[]) => {
-    clearTimers();
-    setMessages([]);
-    setShowButtons(false);
-    setTyping(false);
-    delays.forEach((delay, i) => {
-      const isLast = i === delays.length - 1;
-      if (!isLast) {
-        timers.current.push(
-          window.setTimeout(() => setTyping(true), i === 0 ? delay : delay - 700)
-        );
-      }
-      timers.current.push(
-        window.setTimeout(() => {
-          setTyping(false);
-          setMessages((prev) => [...prev, msgs[i]]);
-          if (isLast && msgs[0].from === 'business') setShowButtons(true);
-        }, delay)
-      );
-    });
-  };
-
-  const startDemo = (type: BusinessType) => {
-    const scenario = SCENARIOS[type];
-    const time = nowTime();
-    pushMessages(
-      [
-        { from: 'customer', text: scenario.customerMessage, time },
-        { from: 'business', text: scenario.autoReply, time },
-      ],
-      [500, 2100]
-    );
-  };
-
-  useEffect(() => {
-    startDemo(business);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [business]);
-
-  const handleButton = (btn: DemoButton) => {
-    trackEvent('demo_request', { demo_type: business, action: btn.label });
-    const time = nowTime();
-    setMessages((prev) => [
-      ...prev,
-      { from: 'customer', text: btn.label, time },
-      ...btn.reply.map((text): Message => ({ from: 'business', text, time })),
-    ]);
-    setShowButtons(false);
-  };
-
+  const [choice, setChoice] = useState<DemoButton | null>(null);
   const scenario = SCENARIOS[business];
-
+  const time = nowTime();
+  const messages: Message[] = [
+    { from: 'customer', text: scenario.customerMessage, time },
+    { from: 'business', text: scenario.autoReply, time },
+  ];
+  if (choice) {
+    messages.push({ from: 'customer', text: choice.label, time });
+    choice.reply.forEach(text => messages.push({ from: 'business', text, time }));
+  }
   return (
-    <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,340px)_1fr] lg:items-start">
+    <div className={compact ? 'mx-auto grid max-w-md gap-5' : 'mx-auto grid max-w-5xl gap-8 lg:grid-cols-[340px_1fr]'}>
       {/* Business type selector */}
       <div>
-        <h3 className="font-display text-lg font-semibold text-white">Choose a business type</h3>
-        <p className="mt-1 text-sm text-white/55">The conversation changes for each type.</p>
-        <div className="mt-5 flex flex-wrap gap-2 lg:flex-col lg:flex-nowrap">
+        <h3 className="font-display text-lg font-semibold text-white">Try the WhatsApp demo</h3>
+        <p className="mt-1 text-sm text-white/55">Pick a business, then tap a reply in the chat.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
           {BUSINESS_TYPES.map((type) => (
             <button
               key={type}
               type="button"
-              onClick={() => setBusiness(type)}
+              onClick={() => { setBusiness(type); setChoice(null); }}
               aria-pressed={business === type}
-              className={`rounded-full border px-4 py-2.5 text-sm font-medium transition lg:w-full lg:text-left ${
+              className={`rounded-full border px-3 py-2 text-sm font-medium transition ${
                 business === type
                   ? 'border-brand-400 bg-brand-500/20 text-white'
                   : 'border-white/15 text-white/65 hover:border-white/35 hover:text-white'
@@ -194,13 +141,13 @@ export function AutomationDemo() {
                   {business.slice(0, 1)}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">{business} Business</p>
+                  <p className="text-sm font-semibold text-white">{business} · Demo</p>
                   <p className="text-[10px] text-[#25D366]">online · automated</p>
                 </div>
               </div>
               <button
                 type="button"
-                onClick={() => startDemo(business)}
+                onClick={() => setChoice(null)}
                 aria-label="Reset demonstration"
                 title="Reset demonstration"
                 className="rounded-full p-2 text-white/60 transition hover:bg-white/10 hover:text-white"
@@ -210,7 +157,7 @@ export function AutomationDemo() {
             </div>
 
             {/* Messages */}
-            <div className="flex h-[380px] flex-col gap-2.5 overflow-y-auto bg-[#0B141A] p-4" aria-live="polite">
+            <div className="flex min-h-[360px] flex-col gap-2.5  bg-[#0B141A] p-4" aria-live="polite">
               {messages.map((msg, i) => (
                 <div
                   key={`${i}-${msg.text.slice(0, 12)}`}
@@ -224,20 +171,13 @@ export function AutomationDemo() {
                   <span className="mt-1 block text-right text-[10px] text-white/45">{msg.time}</span>
                 </div>
               ))}
-              {typing && (
-                <div className="flex w-16 items-center justify-center gap-1 self-start rounded-2xl rounded-bl-sm bg-[#1F2C34] px-4 py-3">
-                  <span className="h-1.5 w-1.5 animate-pulseSoft rounded-full bg-white/60" />
-                  <span className="h-1.5 w-1.5 animate-pulseSoft rounded-full bg-white/60 [animation-delay:0.2s]" />
-                  <span className="h-1.5 w-1.5 animate-pulseSoft rounded-full bg-white/60 [animation-delay:0.4s]" />
-                </div>
-              )}
-              {showButtons && (
+              {!choice && (
                 <div className="mt-auto flex flex-col gap-2 pt-2">
                   {scenario.buttons.map((btn) => (
                     <button
                       key={btn.label}
                       type="button"
-                      onClick={() => handleButton(btn)}
+                      onClick={() => { setChoice(btn); trackEvent('demo_request', { demo_type: business, action: btn.label }); }}
                       className="rounded-full border border-[#25D366]/60 bg-[#25D366]/10 px-4 py-2.5 text-sm font-medium text-[#4AE381] transition hover:bg-[#25D366]/20"
                     >
                       {btn.label}
@@ -247,21 +187,13 @@ export function AutomationDemo() {
               )}
             </div>
 
-            {/* Input bar (decorative) */}
-            <div className="flex items-center gap-2 bg-[#1F2C34] px-3 py-2.5">
-              <div className="flex-1 rounded-full bg-[#2A3942] px-4 py-2 text-xs text-white/40">
-                Type a message..
-              </div>
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/20">
-                <Send className="h-3.5 w-3.5 text-[#25D366]" />
-              </div>
-            </div>
+            <button type="button" onClick={() => setChoice(null)} disabled={!choice}
+              className="w-full bg-[#1F2C34] py-3 text-sm font-semibold text-emerald-300 disabled:text-white/65">
+              {choice ? '← Try another reply' : 'Choose a reply above'}
+            </button>
           </div>
         </div>
-        <p className="mt-3 text-center text-[11px] text-white/40">
-          Interactive demonstration with sample data only — no real messages are sent and no customer information is
-          collected.
-        </p>
+        <p className="mt-3 text-center text-xs text-white/60">Sample conversation only. No messages are sent.</p>
       </div>
     </div>
   );

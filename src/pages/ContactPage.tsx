@@ -102,7 +102,13 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (!validate()) {
+      const target = e.currentTarget as HTMLFormElement;
+      requestAnimationFrame(() => {
+        target.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      });
+      return;
+    }
     if (!isSupabaseConfigured || status === 'error') {
       window.open(whatsappFallback(), '_blank', 'noopener,noreferrer');
       return;
@@ -226,7 +232,7 @@ export default function ContactPage() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Full Name *" error={errors.fullName}>
                     <input
-                      type="text"
+                      aria-invalid={!!errors.fullName} type="text"
                       value={form.fullName}
                       onChange={(e) => set('fullName', e.target.value)}
                       className="input-dark"
@@ -236,7 +242,7 @@ export default function ContactPage() {
                   </Field>
                   <Field label="Business Name *" error={errors.businessName}>
                     <input
-                      type="text"
+                      aria-invalid={!!errors.businessName} type="text"
                       value={form.businessName}
                       onChange={(e) => set('businessName', e.target.value)}
                       className="input-dark"
@@ -246,7 +252,7 @@ export default function ContactPage() {
                   </Field>
                   <Field label="WhatsApp Number (with country code) *" error={errors.whatsapp}>
                     <input
-                      type="tel"
+                      aria-invalid={!!errors.whatsapp} type="tel"
                       value={form.whatsapp}
                       onChange={(e) => set('whatsapp', e.target.value)}
                       className="input-dark"
@@ -256,7 +262,7 @@ export default function ContactPage() {
                   </Field>
                   <Field label="Email Address *" error={errors.email}>
                     <input
-                      type="email"
+                      aria-invalid={!!errors.email} type="email"
                       value={form.email}
                       onChange={(e) => set('email', e.target.value)}
                       className="input-dark"
@@ -266,7 +272,7 @@ export default function ContactPage() {
                   </Field>
                   <Field label="Business Industry *" error={errors.industry}>
                     <input
-                      type="text"
+                      aria-invalid={!!errors.industry} type="text"
                       value={form.industry}
                       onChange={(e) => set('industry', e.target.value)}
                       className="input-dark"
@@ -275,7 +281,7 @@ export default function ContactPage() {
                   </Field>
                   <Field label="Service Required *" error={errors.service}>
                     <select
-                      value={form.service}
+                      aria-invalid={!!errors.service} value={form.service}
                       onChange={(e) => set('service', e.target.value)}
                       className="input-dark appearance-none"
                     >
@@ -292,7 +298,7 @@ export default function ContactPage() {
                 <div className="mt-4">
                   <Field label="Estimated Budget (Optional)">
                     <select
-                      value={form.budget}
+                      aria-invalid={!!errors.budget} value={form.budget}
                       onChange={(e) => set('budget', e.target.value)}
                       className="input-dark appearance-none"
                     >
@@ -308,7 +314,7 @@ export default function ContactPage() {
                 <div className="mt-4">
                   <Field label="Project Description *" error={errors.description}>
                     <textarea
-                      value={form.description}
+                      aria-invalid={!!errors.description} value={form.description}
                       onChange={(e) => set('description', e.target.value)}
                       className="input-dark min-h-28 resize-y"
                       placeholder="Tell us about your business and what you'd like to build or automate."
@@ -319,7 +325,7 @@ export default function ContactPage() {
                 <div className="mt-5">
                   <label className="flex items-start gap-3 text-sm text-white/65">
                     <input
-                      type="checkbox"
+                      type="checkbox" aria-invalid={!!errors.consent}
                       checked={form.consent}
                       onChange={(e) => set('consent', e.target.checked)}
                       className="mt-1 h-4 w-4 rounded border-white/30 bg-white/5 accent-brand-500"
@@ -379,7 +385,7 @@ function Field({
     <label className="block">
       <span className="mb-1.5 block text-xs font-semibold text-white/70">{label}</span>
       {children}
-      {error && <span className="mt-1 block text-xs text-red-400">{error}</span>}
+      {error && <span role="alert" className="mt-1 block text-xs text-red-400">{error}</span>}
     </label>
   );
 }

@@ -33,6 +33,14 @@ export function Navbar() {
     setServicesOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === 'Escape') { setOpen(false); setServicesOpen(false); }
+    }
+    document.addEventListener('keydown', dismiss);
+    return () => document.removeEventListener('keydown', dismiss);
+  }, []);
+
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `rounded-full px-3.5 py-2 text-sm font-medium transition ${
       isActive ? 'text-white' : 'text-white/70 hover:text-white'
@@ -66,7 +74,7 @@ export function Navbar() {
               }`}
               aria-expanded={servicesOpen}
               aria-haspopup="true"
-              onClick={() => setServicesOpen((v) => !v)}
+              onClick={(event) => setServicesOpen(event.detail > 0 && window.matchMedia("(hover: hover)").matches ? true : !servicesOpen)}
             >
               Services
               <ChevronDown className={`h-3.5 w-3.5 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
@@ -130,7 +138,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-white/10 bg-ink/95 backdrop-blur-xl lg:hidden">
+        <div onClick={(e) => { if ((e.target as Element).closest("a")) { setOpen(false); setServicesOpen(false); } }} className="border-t border-white/10 bg-ink/95 backdrop-blur-xl lg:hidden">
           <div className="container-shell flex max-h-[calc(100vh-4rem)] flex-col gap-1 overflow-y-auto py-4">
             <Link to="/" className="rounded-xl px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/5">
               Home
@@ -146,6 +154,7 @@ export function Navbar() {
             </button>
             {servicesOpen && (
               <div className="ml-3 flex flex-col gap-0.5 border-l border-white/10 pl-3">
+                <Link to="/services" className="px-3 py-3 text-sm text-brand-300">All services</Link>
                 {SERVICES.map((service) => (
                   <Link
                     key={service.slug}

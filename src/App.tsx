@@ -7,7 +7,7 @@ import HomePage from '@/pages/HomePage';
 import ServicesPage from '@/pages/ServicesPage';
 import ServiceDetailPage from '@/pages/ServiceDetailPage';
 import PortfolioPage from '@/pages/PortfolioPage';
-import ReviewQrPage from '@/pages/ReviewQrPage';
+
 import AboutPage from '@/pages/AboutPage';
 import BlogPage from '@/pages/BlogPage';
 import ArticlePage from '@/pages/ArticlePage';
@@ -15,8 +15,10 @@ import ContactPage from '@/pages/ContactPage';
 import PrivacyPage from '@/pages/PrivacyPage';
 import TermsPage from '@/pages/TermsPage';
 import NotFoundPage from '@/pages/NotFoundPage';
-import AdminPage from '@/pages/AdminPage';
+import { lazy, Suspense } from 'react';
 import VideoGalleryPage from '@/pages/VideoGalleryPage';
+
+const AdminPage = lazy(() => import('@/pages/AdminPage'));
 
 export default function App() {
   return (
@@ -37,7 +39,7 @@ export default function App() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy-policy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
-              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/admin" element={<Suspense fallback={<p className="pt-32 text-center">Loading dashboard…</p>}><AdminPage /></Suspense>} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </PageWrapper>
