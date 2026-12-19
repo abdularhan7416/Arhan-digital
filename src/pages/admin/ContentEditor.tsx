@@ -47,7 +47,7 @@ type Table = keyof typeof collections;
 type Row = Record<string, unknown> & { id?: string };
 const box =
   "block w-full rounded-xl border border-white/20 bg-[#101522] p-3 text-white";
-const label = (s: string) => s.replaceAll("_", " ");
+const label = (s: string) => s.split("_").join(" ");
 export function ContentEditor({ table }: { table: Table }) {
   const [dirty, mark] = useState(false);
   const [search, find] = useState("");
@@ -177,7 +177,25 @@ export function ContentEditor({ table }: { table: Table }) {
         kind: "video",
         storage_path: row.storage_path || String(values.url),
       });
-    if (values.published && !row.published_at)
+    if (table === "blog_posts") {
+      if (
+        !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(String(values.slug)) ||
+        values.slug === "hyderabad-restaurant-local-seo-whatsapp-bookings"
+      )
+        return setNotice(
+          "Choose a unique lowercase slug with words separated by hyphens.",
+        );
+      if (form.has("seo_title")) {
+        values.seo_title = String(form.get("seo_title") || "").trim() || null;
+        const when = String(form.get("publish_time") || "");
+        values.published_at = when
+          ? new Date(when).toISOString()
+          : values.published
+            ? new Date().toISOString()
+            : null;
+      }
+    }
+    if (values.published && !values.published_at && !row.published_at)
       values.published_at = new Date().toISOString();
     setBusy(true);
     const query = supabase!.from(table);
@@ -283,11 +301,14 @@ export function ContentEditor({ table }: { table: Table }) {
               >
                 <span>
                   {String(r.title || r.name)}{" "}
-                  {r.published === false
-                    ? " · Draft"
-                    : r.approved === false
-                      ? " · Hidden"
-                      : ""}
+                  {r.published &&
+                  Date.parse(String(r.published_at)) > Date.now()
+                    ? " · Scheduled"
+                    : r.published === false
+                      ? " · Draft"
+                      : r.approved === false
+                        ? " · Hidden"
+                        : ""}
                 </span>
                 {(table === "portfolio_projects" || table === "media_assets") &&
                   String(r.url).startsWith("https://") && (
@@ -329,6 +350,46 @@ export function ContentEditor({ table }: { table: Table }) {
             </p>
           )}
           {collections[table].map((k) => {
+            if (k === "published" && rows.some((r) => "seo_title" in r)) {
+              const d = row.published_at
+                ? new Date(String(row.published_at))
+                : null;
+              return (
+                <div key={k} className="grid gap-3">
+                  <label>
+                    SEO title (optional)
+                    <input
+                      name="seo_title"
+                      defaultValue={String(row.seo_title || "")}
+                    />
+                  </label>
+                  <label>
+                    Publish time (local, blank for now)
+                    <input
+                      type="datetime-local"
+                      name="publish_time"
+                      defaultValue={
+                        d
+                          ? new Date(
+                              d.getTime() - d.getTimezoneOffset() * 60000,
+                            )
+                              .toISOString()
+                              .slice(0, 16)
+                          : ""
+                      }
+                    />
+                  </label>
+                  <label>
+                    <input
+                      type="checkbox"
+                      name="published"
+                      defaultChecked={!!row.published}
+                    />{" "}
+                    Publish at the selected time. Leave unchecked for a draft.
+                  </label>
+                </div>
+              );
+            }
             const value = row[k];
             if (k === "content")
               return (

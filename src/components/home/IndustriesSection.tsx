@@ -1,3 +1,4 @@
+import guides from "@/data/industries.json";
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/Reveal';
 import { INDUSTRIES } from '@/data/content';
@@ -18,6 +19,7 @@ export function IndustriesSection() {
               <div className="h-full rounded-2xl border border-white/10 bg-navy/50 p-6 transition hover:border-brand-400/40">
                 <h3 className="font-display text-base font-semibold text-white">{industry.name}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-white/60">{industry.useCase}</p>
+                {guides.filter(g=>g[0]===["restaurants","hotels","clinics","salons","gyms","real-estate"][i]||(i===0&&g[0]==="cafes")).map(([slug,name])=><Link key={slug} className="mt-4 mr-4 inline-block text-sm text-emerald-300 underline" to={"/industries/"+slug}>{name} guide →</Link>)}
               </div>
             </Reveal>
           ))}

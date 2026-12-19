@@ -32,7 +32,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="font-display text-xl font-bold text-white">2. How We Use Your Information</h2>
               <p className="mt-3">
-                Your enquiry is used for one purpose only: to respond to you and schedule your free demonstration or
+                We use your contact details to respond to you and schedule your free demonstration or
                 discuss your project. We may contact you on WhatsApp, by phone or by email regarding your enquiry. We
                 do not sell, rent or share your information with third parties for marketing purposes.
               </p>
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="font-display text-xl font-bold text-white">4. Data Storage and Security</h2>
               <p className="mt-3">
-                When the form saves an enquiry, we use Supabase for storage and request an email notification with
+                We may record a broad referral category such as Google Ads or Instagram with your enquiry. We use it to measure how visitors find us. When the form saves an enquiry, we use Supabase for storage and request an email notification with
                 the submitted details. If you choose WhatsApp, a separate chat opens with a greeting. You decide
                 what to add and send. WhatsApp processes messages under its own privacy policy. Please leave
                 passwords, payment details and identity documents out of your enquiry.

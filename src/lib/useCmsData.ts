@@ -33,6 +33,7 @@ export function useCmsData<T extends { id?: string }>(
           ? "seo_title,seo_description,social_links"
           : "*",
       );
+    if(table==="blog_posts") query=query.or("published_at.is.null,published_at.lte."+new Date().toISOString());
     if (options.filter) {
       for (const [key, value] of Object.entries(options.filter)) {
         query = query.eq(key, value);

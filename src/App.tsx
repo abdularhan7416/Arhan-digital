@@ -1,3 +1,4 @@
+import IndustryPage from "@/pages/IndustryPage";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -57,6 +58,7 @@ export default function App() {
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/blog" element={<BlogPage />} />
                     <Route path="/blog/:slug" element={<ArticlePage />} />
+                    <Route path="/industries/:slug" element={<IndustryPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/privacy-policy" element={<PrivacyPage />} />
                     <Route path="/terms" element={<TermsPage />} />

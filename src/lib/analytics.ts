@@ -25,8 +25,15 @@ export function trackEvent(event: AnalyticsEvent, payload: EventPayload = {}) {
   try {
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
       window.gtag('event', event, payload);
+      reportConversion(event);
     }
   } catch {
     // Analytics must never break the UI.
   }
+}
+
+// Optional destinations from the owner's existing Google tag configuration.
+export function reportConversion(event:AnalyticsEvent){
+ const target=event==='contact_form_submit'?import.meta.env.VITE_ADS_FORM_TARGET:event==='whatsapp_click'?import.meta.env.VITE_ADS_WHATSAPP_TARGET:null
+ if(typeof target==='string'&&/^AW-\d+\/[\w-]+$/.test(target)) window.gtag?.('event','conversion',{send_to:target})
 }

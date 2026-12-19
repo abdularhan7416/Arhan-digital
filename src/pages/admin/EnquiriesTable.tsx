@@ -1,3 +1,4 @@
+import { LeadDetails } from "./LeadDetails";
 import { useState } from "react";
 import { Download } from "lucide-react";
 import type { Enquiry } from "@/pages/admin/types";
@@ -14,8 +15,10 @@ const STATUS_STYLES: Record<string, string> = {
 
 export function EnquiriesTable({
   enquiries,
+  onRefresh,
   onStatusChange,
 }: {
+  onRefresh: () => void;
   enquiries: Enquiry[];
   onStatusChange: (id: string, status: string) => void;
 }) {
@@ -34,6 +37,9 @@ export function EnquiriesTable({
         "Service",
         "Budget",
         "Status",
+        "Source",
+        "Follow up",
+        "Received INR",
         "Description",
       ];
       const rows = enquiries.map((e) => [
@@ -46,6 +52,9 @@ export function EnquiriesTable({
         e.service,
         e.budget,
         e.status,
+        e.channel || e.source,
+        e.follow_up_at || "",
+        String(e.confirmed_inr ?? ""),
         e.description.replace(/\n/g, " "),
       ]);
       const csv = [header, ...rows]
@@ -134,6 +143,7 @@ export function EnquiriesTable({
                     <option key={s}>{s}</option>
                   ))}
                 </select>
+                <LeadDetails lead={e} onRefresh={onRefresh} />
               </article>
             ))}
           </div>
@@ -226,6 +236,7 @@ export function EnquiriesTable({
                           </option>
                         ))}
                       </select>
+                      <LeadDetails lead={enquiry} onRefresh={onRefresh} />
                     </td>
                   </tr>
                 ))}

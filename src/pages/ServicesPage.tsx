@@ -7,7 +7,7 @@ import { useSeo, breadcrumbJsonLd } from "@/lib/seo";
 export default function ServicesPage() {
   const SERVICES = useServices();
   useSeo({
-    title: "Services | Arhan Digital — Automation, Websites, SEO & AI Videos",
+    title: "Digital Marketing Services in Hyderabad | Arhan Digital",
     description:
       "WhatsApp and Instagram automation, website development, SEO, digital marketing, AI video creation, workflow automation and ReviewQR — explore all Arhan Digital services.",
     path: "/services",

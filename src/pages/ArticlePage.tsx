@@ -26,7 +26,7 @@ interface CmsPost {
   id: string;
   slug: string;
   title: string;
-  meta_description: string;
+  seo_title?:string; meta_description: string;
   category: string;
   excerpt: string;
   content: CmsSection[];
@@ -39,7 +39,7 @@ interface CmsPost {
 function cmsToArticle(post: CmsPost): Article {
   return {
     slug: post.slug,
-    title: post.title,
+    title: post.title, seoTitle:post.seo_title,
     metaDescription: post.meta_description,
     category: post.category,
     date:
@@ -62,6 +62,7 @@ async function loadArticle(slug: string): Promise<Article | null> {
       .select("*")
       .eq("slug", slug)
       .eq("published", true)
+      .or("published_at.is.null,published_at.lte."+new Date().toISOString())
       .maybeSingle();
     if (data) return cmsToArticle(data as CmsPost);
   }
@@ -86,7 +87,7 @@ export default function ArticlePage() {
   useSeo({
     title:
       article && article !== "loading"
-        ? `${article.title} | Arhan Digital Blog`
+        ? article.seoTitle || `${article.title} | Arhan Digital Blog`
         : "Article | Arhan Digital",
     description:
       article && article !== "loading"

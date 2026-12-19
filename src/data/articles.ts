@@ -7,7 +7,7 @@ export interface ArticleSection {
 export interface Article {
   slug: string;
   title: string;
-  metaDescription: string;
+  seoTitle?: string; metaDescription: string;
   category: string;
   date: string;
   readingTime: string;

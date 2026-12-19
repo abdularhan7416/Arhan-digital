@@ -96,11 +96,11 @@ export default function AdminPage() {
   }, [session, recovery, refresh]);
 
   const updateStatus = async (id: string, status: string) => {
-    const { error: err } = await supabase!
+    const { data: saved, error: err } = await supabase!
       .from("enquiries")
       .update({ status })
       .eq("id", id)
-      .select("id")
+      .select("id,updated_at")
       .single();
     if (err) {
       setError("Could not update the lead status. Please try again.");
@@ -108,7 +108,7 @@ export default function AdminPage() {
     }
     setError("");
     setEnquiries((prev) =>
-      prev.map((e) => (e.id === id ? { ...e, status } : e)),
+      prev.map((e) => (e.id === id ? { ...e, status, updated_at:saved.updated_at } : e)),
     );
   };
 

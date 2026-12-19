@@ -1,3 +1,4 @@
+import { due } from "./LeadDetails";
 import { useState } from "react";
 import {
   LayoutDashboard,
@@ -60,6 +61,8 @@ export function Workspace({
         l.whatsapp,
         l.service,
         l.description,
+        l.channel,
+        l.lead_notes,
       ]
         .join(" ")
         .toLowerCase()
@@ -151,6 +154,40 @@ export function Workspace({
                 ),
               )}
             </div>
+            {leads.some((l) => "lead_notes" in l) && (
+              <section className="panel mt-4">
+                <h2>
+                  Confirmed receipts · ₹
+                  {leads
+                    .reduce(
+                      (total, l) => total + Number(l.confirmed_inr || 0),
+                      0,
+                    )
+                    .toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                </h2>
+                <p>{leads.filter(due).length} overdue follow-ups</p>
+                {leads
+                  .filter(due)
+                  .sort((a, b) =>
+                    String(a.follow_up_at).localeCompare(
+                      String(b.follow_up_at),
+                    ),
+                  )
+                  .map((l) => (
+                    <button
+                      className="block mt-2 text-amber-200"
+                      key={l.id}
+                      onClick={() => {
+                        open(1);
+                        search(l.business_name);
+                      }}
+                    >
+                      {l.business_name} ·{" "}
+                      {new Date(l.follow_up_at!).toLocaleString("en-IN")}
+                    </button>
+                  ))}
+              </section>
+            )}
             <div className="mt-5 grid gap-5 xl:grid-cols-[1.6fr_1fr]">
               <section className="panel">
                 <div className="flex justify-between">
@@ -269,7 +306,11 @@ export function Workspace({
                   leads.length +
                   " enquiries · CSV includes these results"}
             </p>
-            <EnquiriesTable enquiries={visible} onStatusChange={update} />
+            <EnquiriesTable
+              onRefresh={onRefresh}
+              enquiries={visible}
+              onStatusChange={update}
+            />
           </>
         ) : tab.length === 3 ? (
           <ContentEditor key={tab[2]} table={tab[2]} />

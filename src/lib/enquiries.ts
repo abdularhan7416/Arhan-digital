@@ -1,3 +1,4 @@
+import { channel } from './channel';
 import { supabase } from '@/lib/supabaseClient';
 
 export interface EnquiryInput {
@@ -23,11 +24,11 @@ export async function submitEnquiry(input: EnquiryInput): Promise<SubmitResult> 
     };
   }
 
-  const { error } = await supabase.from('enquiries').insert({
-    ...input,
-    status: 'New',
-    source: 'website_contact_form',
-  });
+  let { error } = await supabase.from('enquiries').insert({...input,channel});
+  // Only retry a rejected schema lookup, never an ambiguous network failure.
+  if(error?.code==='PGRST204' && error.message.includes('channel')){
+    ({error}=await supabase.from('enquiries').insert(input));
+  }
 
   if (error) {
     return { ok: false, error: 'Your enquiry could not be submitted. Please use the WhatsApp option below.' };

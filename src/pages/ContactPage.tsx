@@ -79,7 +79,7 @@ export default function ContactPage() {
     const digits = form.whatsapp.replace(/[^\d]/g, '');
     if (digits.length < 10) next.whatsapp = 'Enter your WhatsApp number with country code (e.g. +91...).';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'Please enter a valid email address.';
-    if (!form.industry.trim()) next.industry = 'Please enter your business industry.';
+
     if (!form.service) next.service = 'Please choose a service.';
     if (form.description.trim().length < 10) next.description = 'Please describe your project in a few words.';
     if (!form.consent) next.consent = 'Please allow us to contact you about your enquiry.';
@@ -91,6 +91,7 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if(status==='submitting'||new FormData(e.currentTarget as HTMLFormElement).get('fax_number')) return;
     if (!validate()) {
       const target = e.currentTarget as HTMLFormElement;
       requestAnimationFrame(() => {
@@ -110,7 +111,7 @@ export default function ContactPage() {
       business_name: form.businessName.trim(),
       whatsapp: form.whatsapp.trim(),
       email: form.email.trim(),
-      industry: form.industry.trim(),
+      industry: form.industry.trim() || 'Unspecified',
       service: form.service,
       budget: form.budget,
       description: form.description.trim(),
@@ -259,7 +260,7 @@ export default function ContactPage() {
                       autoComplete="email"
                     />
                   </Field>
-                  <Field label="Business Industry *" error={errors.industry}>
+                  <input name="fax_number" aria-hidden="true" tabIndex={-1} autoComplete="off" className="absolute -left-[10000px]" /><Field label="Business Industry (optional)" error={errors.industry}>
                     <input
                       aria-invalid={!!errors.industry} type="text"
                       value={form.industry}
@@ -303,7 +304,7 @@ export default function ContactPage() {
                 <div className="mt-4">
                   <Field label="Project Description *" error={errors.description}>
                     <textarea
-                      aria-invalid={!!errors.description} value={form.description}
+                      maxLength={3000} aria-invalid={!!errors.description} value={form.description}
                       onChange={(e) => set('description', e.target.value)}
                       className="input-dark min-h-28 resize-y"
                       placeholder="Tell us about your business and what you'd like to build or automate."
