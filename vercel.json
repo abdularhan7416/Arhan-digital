@@ -26,7 +26,7 @@
   ],
   "functions": {
     "api/sitemap.js": {
-      "includeFiles": "public/sitemap.xml"
+      "includeFiles": "{public/sitemap.xml,.env.production}"
     }
   }
 }

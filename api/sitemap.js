@@ -1,21 +1,22 @@
 import { readFileSync } from "node:fs";
+import { parseEnv } from "node:util";
 export default async function handler(req, res) {
   const base = readFileSync(process.cwd() + "/public/sitemap.xml", "utf8");
   let xml = base;
   try {
-    const url = new URL("/rest/v1/blog_posts", process.env.VITE_SUPABASE_URL);
+    const config = parseEnv(readFileSync(process.cwd() + "/.env.production", "utf8"));
+    const url = new URL("/rest/v1/blog_posts", config.VITE_SUPABASE_URL);
+    const apikey = config.VITE_SUPABASE_PUBLISHABLE_KEY;
+    if (!apikey?.startsWith("sb_publishable_") || url.protocol !== "https:" || !url.hostname.endsWith(".supabase.co")) throw Error("Missing public CMS configuration");
     url.searchParams.set("select", "slug,published_at");
     url.searchParams.set("published", "eq.true");
     const response = await fetch(url, {
-      headers: {
-        apikey:
-          process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-          process.env.VITE_SUPABASE_ANON_KEY,
-      },
+      headers: { apikey },
       signal: AbortSignal.timeout(4500),
     });
     if (!response.ok) throw Error("CMS unavailable");
     const posts = await response.json();
+    res.setHeader("X-Sitemap-Source", "cms");
     const links = new Set(["hyderabad-restaurant-local-seo-whatsapp-bookings"]);
     for (const post of posts)
       if (
@@ -37,6 +38,7 @@ export default async function handler(req, res) {
           .join("\n") + "\n</urlset>",
       );
   } catch {
+    res.setHeader("X-Sitemap-Source", "fallback");
     console.warn("Serving deployment sitemap fallback");
   }
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
