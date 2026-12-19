@@ -22,7 +22,7 @@ export function LeadDetails({
   const [message, setMessage] = useState("");
   const f = lead.fields ?? {};
   const dateOnly =
-    f.date?.endsWith("_date") || lead.follow_up_at?.length === 10;
+    f.date === "follow_up_at" || f.date?.endsWith("_date") || lead.follow_up_at?.length === 10;
   const time = lead.follow_up_at ? new Date(lead.follow_up_at) : null;
   const original = time
     ? dateOnly
@@ -37,7 +37,7 @@ export function LeadDetails({
   const editable = f.notes || f.date || f.amount || f.source;
   return (
     <div className="mt-2 min-w-44 text-sm">
-      <small className="block text-slate-300">{source}</small>
+      <small className="block text-slate-300">{source === "Unknown" ? "Website form · source unknown" : source}</small>
       <details className="mt-2">
         <summary
           className={
