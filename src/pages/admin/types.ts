@@ -8,10 +8,17 @@ export interface Enquiry {
   service: string;
   budget: string;
   description: string;
-  lead_notes?:string;
-  follow_up_at?:string|null;
-  confirmed_inr?:number;
-  channel?:string;
+  fields?: {
+    notes?: string;
+    date?: string;
+    amount?: string;
+    flag?: string;
+    source?: string;
+  };
+  lead_notes?: string;
+  follow_up_at?: string | null;
+  confirmed_inr?: number;
+  channel?: string;
   status: string;
   source: string;
   created_at: string;
@@ -19,10 +26,12 @@ export interface Enquiry {
 }
 
 export const LEAD_STATUSES = [
-  'New',
-  'Contacted', 'Interested', 'Lost',
-  'Demo Scheduled',
-  'Proposal Sent',
-  'Converted',
-  'Closed',
+  "New",
+  "Contacted",
+  "Interested",
+  "Lost",
+  "Demo Scheduled",
+  "Proposal Sent",
+  "Converted",
+  "Closed",
 ] as const;

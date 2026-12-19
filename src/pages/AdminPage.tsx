@@ -1,3 +1,4 @@
+import { normaliseLead } from "./admin/crm";
 import { Workspace } from "./admin/Workspace";
 import { useEffect, useState } from "react";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
@@ -89,7 +90,7 @@ export default function AdminPage() {
           );
           setEnquiries([]);
         } else {
-          setEnquiries((data as Enquiry[]) ?? []);
+          setEnquiries((data ?? []).map(row => normaliseLead(row as Enquiry & Record<string, unknown>)));
         }
         setLoading(false);
       });

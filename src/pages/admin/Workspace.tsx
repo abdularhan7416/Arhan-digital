@@ -154,18 +154,22 @@ export function Workspace({
                 ),
               )}
             </div>
-            {leads.some((l) => "lead_notes" in l) && (
+            {leads.some((l) => l.fields?.date || l.fields?.amount) && (
               <section className="panel mt-4">
-                <h2>
-                  Confirmed receipts · ₹
-                  {leads
-                    .reduce(
-                      (total, l) => total + Number(l.confirmed_inr || 0),
-                      0,
-                    )
-                    .toLocaleString("en-IN", { maximumFractionDigits: 2 })}
-                </h2>
-                <p>{leads.filter(due).length} overdue follow-ups</p>
+                {leads.some((l) => l.fields?.amount) && (
+                  <h2>
+                    Confirmed receipts · ₹
+                    {leads
+                      .reduce(
+                        (total, l) => total + Number(l.confirmed_inr || 0),
+                        0,
+                      )
+                      .toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                  </h2>
+                )}
+                {leads.some((l) => l.fields?.date) && (
+                  <p>{leads.filter(due).length} overdue follow-ups</p>
+                )}
                 {leads
                   .filter(due)
                   .sort((a, b) =>
