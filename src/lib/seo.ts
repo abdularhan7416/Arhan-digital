@@ -70,8 +70,7 @@ export function useSeo({ title, description, path, type = 'website', jsonLd, noI
     };
 
     setJsonLd('ld-page', jsonLd ?? null);
-    if (!jsonLd) setJsonLd('ld-org', org);
-    else setJsonLd('ld-org', org);
+    setJsonLd('ld-org', org);
   }, [title, description, path, type, jsonLd, noIndex]);
 }
 

@@ -50,12 +50,15 @@ export default function HomePage() {
       <PortfolioPreview />
       <IndustriesSection />
       <PackagesSection />
-      <aside className="container-shell py-8 text-white/80">
-        Comparing quotes?{" "}
-        <a className="text-brand-300 underline underline-offset-4" href="/blog/choosing-digital-marketing-agency-india">
-          How to choose a digital marketing agency in India
-        </a>
-      </aside>
+      <section className="container-shell py-12">
+        <h2 className="max-w-3xl text-3xl font-bold tracking-tight">How do you choose the best digital marketing agency in Hyderabad?</h2>
+        <p className="my-5 max-w-3xl leading-7 text-white/80">Give each agency the same test. A guest searches for a hotel near HITEC City and asks about early check-in. Can they find the policy, send their dates and reach reception on a phone? Ask the agency to show each step and explain how it counts confirmed stays separately from WhatsApp clicks.</p>
+        <div className="flex flex-wrap gap-5 text-brand-300 underline underline-offset-4">
+          <Link to="/industries/hotels">Walk through the hotel example</Link>
+          <Link to="/blog/choosing-digital-marketing-agency-india">Compare agency quotes</Link>
+          <Link to="/digital-marketing-agency-india">India services and cost calculator</Link>
+        </div>
+      </section>
       <Testimonials />
       <FaqSection />
       <FinalCta />

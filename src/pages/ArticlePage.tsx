@@ -97,6 +97,7 @@ export default function ArticlePage() {
         : "Arhan Digital blog",
     path: `/blog/${slug ?? ""}`,
     type: "article",
+    noIndex: article === null,
     jsonLd:
       article && article !== "loading"
         ? [
@@ -111,7 +112,7 @@ export default function ArticlePage() {
               headline: article.title,
               description: article.metaDescription,
               datePublished: article.date,
-              author: { "@type": "Person", name: article.author },
+              author: { "@type": article.author === "Arhan Digital" ? "Organization" : "Person", name: article.author },
               publisher: { "@type": "Organization", name: "Arhan Digital" },
             },
           ]
@@ -218,8 +219,9 @@ export default function ArticlePage() {
 
             {article.slug === agencyGuide.slug && (
               <p className="text-brand-300 underline-offset-4">
-                <Link className="underline" to="/">Try the gym demo</Link> ·{" "}
+                <Link className="underline" to="/">Try the demo and select Gym</Link> ·{" "}
                 <Link className="underline" to="/services/seo-digital-marketing">Local SEO services</Link> ·{" "}
+                <Link className="underline" to="/digital-marketing-agency-india">Calculate cost per enquiry</Link> ·{" "}
                 <Link className="underline" to="/services/whatsapp-automation">WhatsApp automation</Link>
               </p>
             )}

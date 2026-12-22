@@ -1,17 +1,21 @@
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from "node:fs";
-import { createServer } from "vite";
+import { loadEnv, createServer } from "vite";
 const html = readFileSync("dist/index.html", "utf8");
 const escape = (s) =>
-  s
+  String(s ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+    .replaceAll('"', "&quot;").replaceAll("$", "&#36;");
+const generated = new Set();
 function page(path, title, description, body) {
+  if (generated.has(path)) throw Error("Duplicate page " + path);
+  generated.add(path);
   const dir = "dist/" + path;
   mkdirSync(dir, { recursive: true });
   const url = "https://arhan-digital.vercel.app/" + path;
   const out = html
+    .replace('property="og:type" content="website"', path.startsWith("blog/") ? 'property="og:type" content="article"' : 'property="og:type" content="website"')
     .replace(/<title>.*?<\/title>/, "<title>" + escape(title) + "</title>")
     .replace(
       /<meta\s+(name="description"|property="og:description")\s+content="[^"]*"\s*\/?>/g,
@@ -42,7 +46,7 @@ for (const [slug, name, title, q, flow, staff, metric] of JSON.parse(
 )) {
   page(
     "industries/" + slug,
-    name + " in Hyderabad | Digital Marketing & Automation | Arhan Digital",
+    "Digital Marketing for " + name + " in Hyderabad | Arhan Digital",
     title + ". " + flow,
     "<h1>" +
       escape(title) +
@@ -50,46 +54,46 @@ for (const [slug, name, title, q, flow, staff, metric] of JSON.parse(
       [q, flow, staff, metric].map((x) => "<p>" + escape(x) + "</p>").join(""),
   );
 }
-for (const file of ["restaurantGuide", "agencyGuide"]) {
-const guide = JSON.parse(readFileSync("src/data/" + file + ".json", "utf8"));
-page(
-  "blog/" + guide.slug,
-  guide.seoTitle || guide.title + " | Arhan Digital Blog",
-  guide.metaDescription,
-  "<h1>" +
-    escape(guide.title) +
-    "</h1>" +
-    guide.sections
-      .map(
-        (s) =>
-          "<h2>" +
-          escape(s.heading) +
-          "</h2>" +
-          s.body.map((p) => "<p>" + escape(p) + "</p>").join(""),
-      )
-      .join(""),
-);
+// Only include bundled guides and public CMS content available to the reader.
+const ARTICLES = ["agencyGuide", "restaurantGuide"].map(file =>
+  JSON.parse(readFileSync("src/data/" + file + ".json", "utf8")));
+const env = loadEnv("production", process.cwd(), "VITE_SUPABASE_");
+if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY) {
+  try {
+    const url = new URL("/rest/v1/blog_posts", env.VITE_SUPABASE_URL);
+    if (url.protocol !== "https:" || !url.hostname.endsWith(".supabase.co")) throw Error();
+    url.searchParams.set("select", "slug,title,seo_title,meta_description,content,published_at");
+    url.searchParams.set("published", "eq.true");
+    url.searchParams.set("order", "published_at.desc");
+    const response = await fetch(url, {headers: {apikey: env.VITE_SUPABASE_PUBLISHABLE_KEY}, signal: AbortSignal.timeout(5000)});
+    if (!response.ok) throw Error();
+    for (const post of await response.json()) {
+      if (!post.title || !post.slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug) ||
+          (post.published_at && !(Date.parse(post.published_at) <= Date.now())) ||
+          ARTICLES.some(a => a.slug === post.slug) || !Array.isArray(post.content) ||
+          !post.content.every(section => Array.isArray(section?.body))) continue;
+      ARTICLES.push({slug:post.slug, title:post.title, seoTitle:post.seo_title,
+        metaDescription:post.meta_description || post.title, sections:post.content});
+    }
+  } catch {
+    console.warn("CMS unavailable during build. Dynamic blog routes remain available.");
+  }
 }
-page("services/paid-advertising", "Google Ads & Meta Ads in Hyderabad | Arhan Digital",
-  "Reach customers with Google Search and click-to-WhatsApp ads on Facebook and Instagram. Track clicks, enquiries and cost per lead.",
-  "<h1>Google Ads & Meta Ads</h1><p>Want more room enquiries for quiet weekdays? We plan Google Search or Meta ads around your offer, write the ads and help you track enquiries. You approve the campaign and budget before launch. Ad spend is separate from our fee.</p><h2>What you receive</h2><ul><li>Campaign plan with audience, offer and proposed spend</li><li>Ad copy and a clear route to a call, form or chat</li><li>Report covering spend, clicks, click-through rate and measurable leads</li></ul>");
 // Prerender every other sitemap page so each has its own title, canonical and text.
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
 const { SERVICES } = await vite.ssrLoadModule("/src/data/services.ts");
-const { ARTICLES } = await vite.ssrLoadModule("/src/data/articles.ts");
 await vite.close();
 const p = (x) => "<p>" + escape(x) + "</p>";
 const list = (heading, items) =>
   items?.length ? "<h2>" + heading + "</h2><ul>" + items.map((x) => "<li>" + escape(x) + "</li>").join("") + "</ul>" : "";
 const link = (href, text) => '<li><a href="' + href + '">' + escape(text) + "</a></li>";
-const serviceLinks = "<ul>" + link("/services/paid-advertising", "Google Ads and Meta ads") +
+const serviceLinks = "<ul>" +
   SERVICES.map((s) => link("/services/" + s.slug, s.name)).join("") + "</ul>";
 const articleLinks = "<ul>" + ARTICLES.map((a) => link("/blog/" + a.slug, a.title)).join("") + "</ul>";
 // Keep these titles and descriptions the same as each page's useSeo() call.
 const seo = {
   "whatsapp-automation": ["WhatsApp Automation in Hyderabad | Arhan Digital", "Set up WhatsApp replies and booking enquiries for Hyderabad cafés, restaurants and hotels. Try Arhan Digital’s interactive demo."],
   "workflow-automation": ["Marketing Automation Agency in Hyderabad | Arhan Digital", "Connect website enquiries, WhatsApp and Google Sheets. Arhan Digital helps Hyderabad businesses assign leads and track follow-ups."],
-  "reviewqr": ["ReviewQR — QR Customer Feedback System | Arhan Digital", "Collect customer feedback with a QR code and understand customer experiences through a private business dashboard. Try the ReviewQR live demo with sample data."],
   "ai-video-creation": ["AI Video Creation — Reels, Shorts & Promotional Videos | Arhan Digital", "AI-assisted promotional videos, Instagram reels, YouTube shorts, avatar videos and voiceovers for businesses. See formats and request a sample concept."],
 };
 for (const s of SERVICES) {
@@ -112,12 +116,25 @@ for (const [path, title, description, extra] of [
   ["terms", "Terms and Conditions | Arhan Digital", "Terms of service for using the Arhan Digital website and engaging our digital services."],
 ])
   page(path, title, description, "<h1>" + escape(title.split(/ [|—] /)[0]) + "</h1>" + p(description) + (extra || ""));
- // Keep the shared SPA fallback route-neutral. Only the homepage gets this copy.
+const india = JSON.parse(readFileSync("src/data/india.json", "utf8"));
+page(india.path.slice(1), india.title, india.description,
+  "<h1>" + escape(india.heading) + "</h1>" + p(india.intro) +
+  india.choices.map(([goal, name, body, href]) => "<h2>" + escape(goal) + "</h2>" + p(body) +
+    '<a href="' + href + '">' + escape(name) + '</a>').join("") +
+  "<h2>Cost per enquiry and booking calculator</h2>" + p(india.example) +
+  "<h2>Working with us from another city</h2>" + p(india.handoff) +
+  '<a href="/blog/choosing-digital-marketing-agency-india">Compare agency proposals</a>');
+// Keep the shared SPA fallback route-neutral. Only the homepage gets this copy.
 page("", "Digital Marketing Agency in Hyderabad | Arhan Digital", "Arhan Digital helps hotels, resorts and local businesses get enquiries through Google Ads, Meta ads, local SEO, websites and WhatsApp automation in Hyderabad.",
   '<h1>Digital marketing agency in Hyderabad</h1><p>Arhan Digital helps hotels, resorts and local businesses get enquiries through Google Ads, Meta ads, local SEO, websites and WhatsApp automation in Hyderabad.</p>' +
   '<p><a href="/services/paid-advertising">Google Ads and Meta ads</a> · <a href="/services/seo-digital-marketing">Local SEO</a> · <a href="/services/whatsapp-automation">WhatsApp automation</a> · <a href="/services/workflow-automation">Workflow automation</a></p>' +
+  '<h2>How do you choose the best digital marketing agency in Hyderabad?</h2><p>Give each agency the same test. A guest searches for a hotel near HITEC City and asks about early check-in. Can they find the policy, send their dates and reach reception on a phone? Ask the agency to show each step and explain how it counts confirmed stays separately from WhatsApp clicks.</p>' +
+  '<p><a href="/industries/hotels">Hotel enquiry example</a> · <a href="/digital-marketing-agency-india">India services and cost calculator</a></p>' +
   '<p><a href="/blog/choosing-digital-marketing-agency-india">How to choose a digital marketing agency in India</a></p>' +
   '<p><a href="/services">All services</a> · <a href="/portfolio">Our work</a> · <a href="/about">About</a> · <a href="/blog">Blog</a></p>');
+for (const [, url] of readFileSync("public/sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  if (!generated.has(new URL(url).pathname.slice(1))) throw Error("Missing HTML for " + url);
+}
 writeFileSync("dist/spa.html", html);
 if (process.env.VERCEL === "1")
   renameSync("dist/sitemap.xml", "dist/sitemap-fallback.xml");

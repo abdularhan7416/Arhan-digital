@@ -28,7 +28,7 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
 
   if (posts.length > 0) {
     return {
-      articles: [agencyGuide, restaurantGuide, ...posts.filter(post => post.slug !== restaurantGuide.slug && post.slug !== agencyGuide.slug).map((post) => ({
+      articles: [agencyGuide, restaurantGuide, ...posts.filter(post => (!post.published_at || Date.parse(post.published_at) <= Date.now()) && post.slug !== restaurantGuide.slug && post.slug !== agencyGuide.slug).map((post) => ({
         slug: post.slug,
         title: post.title,
         metaDescription: "",

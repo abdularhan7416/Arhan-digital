@@ -1,0 +1,29 @@
+{
+  "path": "/digital-marketing-agency-india",
+  "title": "Digital Marketing Agency in India | Arhan Digital",
+  "description": "Compare local SEO, Google Ads and WhatsApp automation for your business in India. Estimate cost per enquiry and booking with our free calculator.",
+  "heading": "Digital marketing agency in India for service businesses",
+  "intro": "Arhan Digital works from Hyderabad with teams across India. We help hotels, restaurants and local businesses connect Google searches and social ads to enquiries their staff can follow up.",
+  "choices": [
+    [
+      "People can’t find your branch",
+      "Local SEO",
+      "We check the search results for your area, match branch details across your website and Google Business Profile, and make opening hours and directions easy to find.",
+      "/services/seo-digital-marketing"
+    ],
+    [
+      "You have rooms to fill this month",
+      "Google Ads and Meta ads",
+      "We plan a campaign for specific dates and locations, agree on a budget and send visitors to a relevant offer. Your team records which enquiries turn into stays.",
+      "/services/paid-advertising"
+    ],
+    [
+      "Your team misses evening enquiries",
+      "WhatsApp automation",
+      "We set up replies for routine questions and pass dates, guest counts and special requests to the right branch for confirmation.",
+      "/services/whatsapp-automation"
+    ]
+  ],
+  "example": "Imagine a resort spending ₹12,000 on ads and ₹3,000 on management in a month. If 60 genuine enquiries lead to 10 confirmed stays, each enquiry costs ₹250 and each booking costs ₹1,500. These are example figures. Replace them with your own for the same period.",
+  "handoff": "For a remote project, share your website, service area and one common customer question. We review the enquiry process together on a call and send a scope covering setup, recurring fees and ad spend. You keep access to your accounts and approve the work before launch."
+}

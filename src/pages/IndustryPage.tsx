@@ -14,7 +14,7 @@ function Guide({ item }: { item: string[] }) {
   const path = "/industries/" + slug;
   useSeo({
     title:
-      name + " in Hyderabad | Digital Marketing & Automation | Arhan Digital",
+      "Digital Marketing for " + name + " in Hyderabad | Arhan Digital",
     description: title + ". " + flow,
     path,
     jsonLd: breadcrumbJsonLd([
