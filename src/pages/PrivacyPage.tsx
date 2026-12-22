@@ -28,6 +28,8 @@ export default function PrivacyPage() {
                 project description. We do not collect any sensitive personal information, and we never ask for
                 medical, financial or identity documents through this website.
               </p>
+              <p className="mt-3">For billing, we store client and business names, services, amounts, dates, payment references and status. Razorpay processes payments on its hosted page. We share the invoice reference, amount, service description and expiry to create the link. Do not send us card details, PINs or OTPs.
+              </p>
             </section>
             <section>
               <h2 className="font-display text-xl font-bold text-white">2. How We Use Your Information</h2>

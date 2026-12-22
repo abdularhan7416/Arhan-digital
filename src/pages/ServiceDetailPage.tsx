@@ -1,3 +1,4 @@
+import { Rate } from "@/components/Rate";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
@@ -67,6 +68,7 @@ export default function ServiceDetailPage() {
         <h1 className="font-display text-3xl font-bold text-white">
           Service not found
         </h1>
+          <Rate slug={service.slug} detail />
         <p className="mt-3 text-white/60">
           The service you are looking for does not exist.
         </p>

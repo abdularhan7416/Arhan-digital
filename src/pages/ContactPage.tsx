@@ -19,11 +19,13 @@ const SERVICE_OPTIONS = [
   'Graphic Design',
   'Business Automation',
   'ReviewQR',
+  'Digital Starter', 'Business Growth', 'Complete Automation', 'Enterprise',
+  'Automation support', 'Google Ads management', 'Meta Ads management', 'Social media management',
   'Multiple Services',
   'Other',
 ];
 
-const BUDGET_OPTIONS = ['Not sure yet', 'Under ₹25,000', '₹25,000 – ₹50,000', '₹50,000 – ₹1,00,000', 'Above ₹1,00,000'];
+const BUDGET_OPTIONS = ['Not sure yet', 'Under ₹5,000', '₹5,000 – ₹9,999', '₹10,000 – ₹14,999', '₹15,000 – ₹24,999', '₹25,000 – ₹49,999', '₹50,000 – ₹1,00,000', 'Above ₹1,00,000'];
 
 interface FormState {
   fullName: string;

@@ -4,6 +4,8 @@ export interface Faq {
 }
 
 export const FAQS: Faq[] = [
+  {question:"How many AI videos do I get for ₹2,999?",answer:"One vertical promotional video up to 30 seconds, including a short script, captions, music and one round of edits. Additional versions are quoted separately."},
+  {question:"Do I pay for automation every month?",answer:"Setup is a one-time fee from ₹4,999 each for WhatsApp or Instagram, and ₹3,999 for Gmail. Optional support costs ₹1,999 a month per channel. Your platform or messaging provider may still charge you separately."},
   {
     question: 'What services does Arhan Digital provide?',
     answer:
@@ -42,7 +44,7 @@ export const FAQS: Faq[] = [
   {
     question: 'How much does a website cost?',
     answer:
-      'Pricing depends on what your project needs — the number of pages, features and integrations. We do not publish fixed prices because every business is different. Share your requirements and we will give you a clear, itemized quote after a free consultation.',
+      'Standalone websites start at ₹9,999. Digital Starter begins at ₹14,999 with basic SEO, WhatsApp and Google Maps integration. We confirm the final scope in writing.',
   },
   {
     question: 'How long does development take?',

@@ -1,3 +1,5 @@
+import { Rate } from "@/components/Rate";
+import { terms } from "@/data/pricing";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useServices } from "@/lib/useServices";
@@ -26,8 +28,9 @@ export default function ServicesPage() {
             Digital marketing and automation
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
-            Choose a service to see examples, what’s included and how to get a quote.
+            {terms}
           </p>
+          <p className="mt-4 max-w-2xl text-sm text-white/80">Automation setup is a one-time charge. Optional support is ₹1,999/month per channel for monitoring and minor edits. One AI video includes up to 30 seconds and one revision.</p>
         </Reveal>
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
@@ -43,6 +46,7 @@ export default function ServicesPage() {
                 <h2 className="mt-3 font-display text-lg font-semibold text-white">
                   {service.shortName}
                 </h2>
+                <Rate slug={service.slug} />
                 <p className="mt-2.5 flex-1 text-sm leading-relaxed text-white/60">
                   {service.description}
                 </p>

@@ -82,6 +82,7 @@ if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY) {
 // Prerender every other sitemap page so each has its own title, canonical and text.
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
 const { SERVICES } = await vite.ssrLoadModule("/src/data/services.ts");
+const { rates, price, terms, packages, inr } = await vite.ssrLoadModule("/src/data/pricing.ts");
 await vite.close();
 const p = (x) => "<p>" + escape(x) + "</p>";
 const list = (heading, items) =>
@@ -99,7 +100,7 @@ const seo = {
 for (const s of SERVICES) {
   const [title, description] = seo[s.slug] || [s.name + " in Hyderabad | Arhan Digital", s.description];
   page("services/" + s.slug, title, description,
-    "<h1>" + escape(s.name) + "</h1>" + p(s.longDescription) + list("Features", s.features) +
+    "<h1>" + escape(s.name) + "</h1>" + rates.filter(r=>r[0]===s.slug).map(([,name,amount,unit,scope])=>p(name+" from "+price(amount,unit)+". "+scope)).join("") + p(s.longDescription) + list("Features", s.features) +
     list("Benefits", s.benefits) + list("What you receive", s.deliverables) +
     (s.faqs || []).map((f) => "<h2>" + escape(f.question) + "</h2>" + p(f.answer)).join(""));
 }
@@ -107,7 +108,7 @@ for (const a of ARTICLES)
   page("blog/" + a.slug, a.seoTitle || a.title + " | Arhan Digital Blog", a.metaDescription,
     "<h1>" + escape(a.title) + "</h1>" + a.sections.map((x) => "<h2>" + escape(x.heading) + "</h2>" + x.body.map(p).join("")).join(""));
 for (const [path, title, description, extra] of [
-  ["services", "Digital Marketing Services in Hyderabad | Arhan Digital", "Google Ads, Meta ads, WhatsApp and Instagram automation, website development, SEO, digital marketing, AI video creation, workflow automation and ReviewQR — explore all Arhan Digital services.", serviceLinks],
+  ["services", "Digital Marketing Services in Hyderabad | Arhan Digital", "Google Ads, Meta ads, WhatsApp and Instagram automation, website development, SEO, digital marketing, AI video creation, workflow automation and ReviewQR — explore all Arhan Digital services.", serviceLinks + p(terms) + rates.map(([,name,amount,unit])=>p(name+" from "+price(amount,unit))).join("")],
   ["about", "About Arhan Digital — Founder Syed Abdul Rahman | Hyderabad", "Meet Syed Abdul Rahman, founder of Arhan Digital — a Hyderabad-based agency for website development, automation, SEO and AI-powered content for businesses worldwide."],
   ["contact", "Contact Arhan Digital — Get a Free 5-Minute Demo | Hyderabad", "Tell us what your business needs — WhatsApp automation, website, SEO or AI videos — and get a free 5-minute demonstration from Arhan Digital, Hyderabad.", p("Phone and WhatsApp: +91 63052 76876. Email: abdularhan7416@gmail.com. Hyderabad, Telangana.")],
   ["portfolio", "Our Work — Websites, Automation & SaaS Projects | Arhan Digital", "Explore real websites and products built by Arhan Digital: restaurant, hotel, gym, salon and legal websites plus ReviewQR, our own customer feedback SaaS."],
@@ -115,7 +116,7 @@ for (const [path, title, description, extra] of [
   ["privacy-policy", "Privacy Policy | Arhan Digital", "How Arhan Digital collects, uses and protects the information you share through our website and forms."],
   ["terms", "Terms and Conditions | Arhan Digital", "Terms of service for using the Arhan Digital website and engaging our digital services."],
 ])
-  page(path, title, description, "<h1>" + escape(title.split(/ [|—] /)[0]) + "</h1>" + p(description) + (extra || ""));
+  page(path, title, description, "<h1>" + escape(title.split(/ [|—] /)[0]) + "</h1>" + p(description) + (extra || "") + (path==="terms"?p(terms):""));
 const india = JSON.parse(readFileSync("src/data/india.json", "utf8"));
 page(india.path.slice(1), india.title, india.description,
   "<h1>" + escape(india.heading) + "</h1>" + p(india.intro) +
@@ -128,6 +129,7 @@ page(india.path.slice(1), india.title, india.description,
 page("", "Digital Marketing Agency in Hyderabad | Arhan Digital", "Arhan Digital helps hotels, resorts and local businesses get enquiries through Google Ads, Meta ads, local SEO, websites and WhatsApp automation in Hyderabad.",
   '<h1>Digital marketing agency in Hyderabad</h1><p>Arhan Digital helps hotels, resorts and local businesses get enquiries through Google Ads, Meta ads, local SEO, websites and WhatsApp automation in Hyderabad.</p>' +
   '<p><a href="/services/paid-advertising">Google Ads and Meta ads</a> · <a href="/services/seo-digital-marketing">Local SEO</a> · <a href="/services/whatsapp-automation">WhatsApp automation</a> · <a href="/services/workflow-automation">Workflow automation</a></p>' +
+  "<h2>Service packages</h2>" + Object.entries(packages).map(([name,fee])=>p(name+" from "+inr(fee*100))).join("") + p(terms) +
   '<h2>How do you choose the best digital marketing agency in Hyderabad?</h2><p>Give each agency the same test. A guest searches for a hotel near HITEC City and asks about early check-in. Can they find the policy, send their dates and reach reception on a phone? Ask the agency to show each step and explain how it counts confirmed stays separately from WhatsApp clicks.</p>' +
   '<p><a href="/industries/hotels">Hotel enquiry example</a> · <a href="/digital-marketing-agency-india">India services and cost calculator</a></p>' +
   '<p><a href="/blog/choosing-digital-marketing-agency-india">How to choose a digital marketing agency in India</a></p>' +

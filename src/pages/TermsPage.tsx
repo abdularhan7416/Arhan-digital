@@ -1,3 +1,4 @@
+import { terms } from "@/data/pricing";
 import { Reveal } from '@/components/Reveal';
 import { useSeo } from '@/lib/seo';
 import { BUSINESS, mailLink } from '@/lib/business';
@@ -15,7 +16,7 @@ export default function TermsPage() {
         <Reveal>
           <p className="eyebrow">Legal</p>
           <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white">Terms and Conditions</h1>
-          <p className="mt-3 text-sm text-white/50">Last updated: December 2025</p>
+          <p className="mt-3 text-sm text-white/50">Last updated: December 2026</p>
         </Reveal>
 
         <Reveal delay={80}>
@@ -36,6 +37,9 @@ export default function TermsPage() {
                 confirmed in writing before work starts. Third-party software subscriptions, platform fees, domains
                 and hosting are billed by their respective providers and are separate from our service charges.
               </p>
+              <h3 className="mt-5 font-semibold text-white">Payment, cancellation and refund requests</h3>
+              <p className="mt-3">{terms} Your written proposal specifies the exact amount and deadline. Use the private payment link issued for that invoice.</p>
+              <p className="mt-3">To cancel or request a refund, email {BUSINESS.email} with your invoice reference. We review the agreed scope, work already delivered and any approved third-party costs, then confirm the outcome and any refund timeline in writing. Please report duplicate payments with both transaction references.</p>
             </section>
             <section>
               <h2 className="font-display text-xl font-bold text-white">3. No Guaranteed Results</h2>

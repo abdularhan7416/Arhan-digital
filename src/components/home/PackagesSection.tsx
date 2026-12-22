@@ -1,3 +1,5 @@
+import { packages as fees, inr, terms } from "@/data/pricing";
+import { Link } from "react-router-dom";
 import { useCmsData } from '@/lib/useCmsData';
 import { MessageCircle } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
@@ -14,11 +16,10 @@ export function PackagesSection() {
         <Reveal>
           <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Service Packages</p>
           <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl font-bold tracking-tight text-[#101522] sm:text-4xl">
-            Customizable packages for every stage
+            Website and automation packages
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-[#101522]/65">
-            Every package is customizable and priced after understanding your requirements — request a custom quote.
-            You can also hire us for any single service without a package.
+            One-time starting prices. We agree on the scope and final quote before you pay.
           </p>
         </Reveal>
 
@@ -34,10 +35,12 @@ export function PackagesSection() {
               >
                 {pkg.featured && (
                   <span className="mb-3 w-fit rounded-full bg-brand-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
-                    Most Popular
+                    Website + automation
                   </span>
                 )}
                 <h3 className="font-display text-xl font-bold">{pkg.name}</h3>
+                <p className="my-3 text-2xl font-bold">{fees[pkg.name] ? "From " + inr(fees[pkg.name]*100) : "Custom quote"}</p>
+                {fees[pkg.name] && <p className="mb-2 text-sm">50% advance from {inr(fees[pkg.name]*50)}</p>}
                 <p className={`mt-1.5 text-sm ${pkg.featured ? 'text-white/60' : 'text-[#101522]/60'}`}>{pkg.ideal}</p>
                 <ul className="mt-6 flex-1 space-y-3">
                   {pkg.features.map((feature) => (
@@ -47,7 +50,7 @@ export function PackagesSection() {
                           pkg.featured ? 'bg-brand-400' : 'bg-brand-500'
                         }`}
                       />
-                      {feature}
+                      {feature === "AI promotional videos" ? "1 AI promotional video up to 30 seconds" : feature}
                     </li>
                   ))}
                 </ul>
@@ -68,6 +71,11 @@ export function PackagesSection() {
               </div>
             </Reveal>
           ))}
+        </div>
+        <div className="mt-8 text-center text-[#101522]">
+          <p className="font-semibold">Enterprise · Custom quote for larger projects</p>
+          <p className="mx-auto my-4 max-w-3xl text-sm leading-6">{terms}</p>
+          <Link className="font-semibold text-blue-800 underline" to="/services">Compare individual service prices →</Link>
         </div>
       </div>
     </section>

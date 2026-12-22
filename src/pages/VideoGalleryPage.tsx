@@ -1,3 +1,4 @@
+import { Rate } from "@/components/Rate";
 import { useCmsData } from "@/lib/useCmsData";
 import { useServices } from "@/lib/useServices";
 import { Play, Volume2, Maximize2, Video } from "lucide-react";
@@ -37,6 +38,7 @@ export default function VideoGalleryPage() {
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
             Promotional videos that fit the way people watch
           </h1>
+          <Rate slug={"ai-video-creation"} detail />
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
             {videoService?.description}
           </p>

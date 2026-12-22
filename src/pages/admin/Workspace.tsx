@@ -1,3 +1,4 @@
+import { Billing } from "./Billing";
 import { due } from "./LeadDetails";
 import { useState } from "react";
 import {
@@ -6,7 +7,7 @@ import {
   FileText,
   Globe,
   Layers,
-  Package,
+  Package, CreditCard,
   Quote,
   Video,
   Settings,
@@ -29,6 +30,7 @@ const tabs = [
   ["Testimonials", Quote, "testimonials"],
   ["Videos", Video, "media_assets"],
   ["Homepage", Settings, "site_settings"],
+  ["Invoices", CreditCard],
 ] as const;
 export function Workspace({
   leads,
@@ -316,7 +318,7 @@ export function Workspace({
               onStatusChange={update}
             />
           </>
-        ) : tab.length === 3 ? (
+        ) : tab[0] === "Invoices" ? <Billing /> : tab.length === 3 ? (
           <ContentEditor key={tab[2]} table={tab[2]} />
         ) : null}
       </main>

@@ -27,6 +27,9 @@
   "functions": {
     "api/sitemap.js": {
       "includeFiles": "{public/sitemap.xml,.env.production}"
+    },
+    "api/billing.js": {
+      "includeFiles": ".env.production"
     }
   }
 }

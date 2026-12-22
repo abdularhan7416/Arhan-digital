@@ -1,3 +1,4 @@
+import PayInvoice from "@/pages/PayInvoice";
 import IndiaPage from "@/pages/IndiaPage";
 import IndustryPage from "@/pages/IndustryPage";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -61,6 +62,7 @@ export default function App() {
                     <Route path="/blog" element={<BlogPage />} />
                     <Route path="/blog/:slug" element={<ArticlePage />} />
                     <Route path="/industries/:slug" element={<IndustryPage />} />
+                    <Route path="/pay-invoice" element={<PayInvoice />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/privacy-policy" element={<PrivacyPage />} />
                     <Route path="/terms" element={<TermsPage />} />

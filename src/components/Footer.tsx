@@ -5,6 +5,7 @@ import { SERVICES } from '@/data/services';
 import { BUSINESS, SOCIAL_LINKS, mailLink, telLink, waLink } from '@/lib/business';
 
 const QUICK_LINKS = [
+  { label: 'Pay Invoice', to: '/pay-invoice' },
   { label: 'Services across India', to: '/digital-marketing-agency-india' },
   { label: 'Home', to: '/' },
   { label: 'Our Work', to: '/portfolio' },
