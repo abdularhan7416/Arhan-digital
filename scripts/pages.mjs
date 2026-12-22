@@ -49,10 +49,11 @@ for (const [slug, name, title, q, flow, staff, metric] of JSON.parse(
       [q, flow, staff, metric].map((x) => "<p>" + escape(x) + "</p>").join(""),
   );
 }
-const guide = JSON.parse(readFileSync("src/data/restaurantGuide.json", "utf8"));
+for (const file of ["restaurantGuide", "agencyGuide"]) {
+const guide = JSON.parse(readFileSync("src/data/" + file + ".json", "utf8"));
 page(
   "blog/" + guide.slug,
-  guide.title + " | Arhan Digital Blog",
+  guide.seoTitle || guide.title + " | Arhan Digital Blog",
   guide.metaDescription,
   "<h1>" +
     escape(guide.title) +
@@ -67,5 +68,12 @@ page(
       )
       .join(""),
 );
+}
+// Keep the shared SPA fallback route-neutral. Only the homepage gets this copy.
+page("", "Digital Marketing Agency in Hyderabad | Arhan Digital", "Arhan Digital helps small businesses in Hyderabad and across India get enquiries with local SEO, web design and WhatsApp automation. Try a free demo.",
+  '<h1>Digital marketing agency in Hyderabad</h1><p>Arhan Digital helps small businesses in Hyderabad and across India get enquiries with local SEO, web design and WhatsApp automation. Try a free demo.</p>' +
+  '<p><a href="/services/seo-digital-marketing">Local SEO</a> · <a href="/services/whatsapp-automation">WhatsApp automation</a> · <a href="/services/workflow-automation">Workflow automation</a></p>' +
+  '<p><a href="/blog/choosing-digital-marketing-agency-india">How to choose a digital marketing agency in India</a></p>');
+writeFileSync("dist/spa.html", html);
 if (process.env.VERCEL === "1")
   renameSync("dist/sitemap.xml", "dist/sitemap-fallback.xml");

@@ -22,11 +22,12 @@ export default function HomePage() {
   const settings = data[0];
   useSeo({
     title:
-      settings?.seo_title ||
-      "Arhan Digital | AI Automation & Web Design Hyderabad",
+      settings?.seo_title === "Arhan Digital | AI Automation & Web Design Hyderabad" ?
+      "Digital Marketing Agency in Hyderabad | Arhan Digital" : settings?.seo_title ||
+      "Digital Marketing Agency in Hyderabad | Arhan Digital",
     description:
       settings?.seo_description ||
-      "Explore WhatsApp automation, website development, SEO, AI videos and digital marketing services in Hyderabad. Get a free business demo from Arhan Digital.",
+      "Arhan Digital helps small businesses in Hyderabad and across India get enquiries with local SEO, web design and WhatsApp automation. Try a free demo.",
     path: "/",
     jsonLd: {
       "@context": "https://schema.org",
@@ -58,6 +59,12 @@ export default function HomePage() {
       <IndustriesSection />
       <ProcessSection />
       <PackagesSection />
+      <aside className="container-shell py-8 text-white/80">
+        Comparing quotes?{" "}
+        <a className="text-brand-300 underline underline-offset-4" href="/blog/choosing-digital-marketing-agency-india">
+          How to choose a digital marketing agency in India
+        </a>
+      </aside>
       <Testimonials />
       <FaqSection />
       <FinalCta />
@@ -117,9 +124,9 @@ function Goals() {
   ];
   return (
     <section className="container-shell py-14">
-      <p className="eyebrow">Find your starting point</p>
+      <p className="eyebrow">Digital marketing and automation services</p>
       <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">
-        What would you like to improve?
+        How can we help your business?
       </h2>
       <div className="mt-8 grid gap-5 md:grid-cols-3">
         {options.map(([n, title, body, action, link]) => (

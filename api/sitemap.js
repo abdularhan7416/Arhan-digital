@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     if (!response.ok) throw Error("CMS unavailable");
     const posts = await response.json();
     res.setHeader("X-Sitemap-Source", "cms");
-    const links = new Set(["hyderabad-restaurant-local-seo-whatsapp-bookings"]);
+    const links = new Set(["choosing-digital-marketing-agency-india", "hyderabad-restaurant-local-seo-whatsapp-bookings"]);
     for (const post of posts)
       if (
         (!post.published_at || Date.parse(post.published_at) <= Date.now()) &&

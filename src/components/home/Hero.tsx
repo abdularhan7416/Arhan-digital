@@ -15,7 +15,7 @@ export function Hero({ copy }: { copy?: { headline: string; intro: string } }) {
         <div className="min-w-0">
           <p className="eyebrow flex items-center gap-3">
             <span className="h-px w-8 bg-brand-300" />
-            Arhan Digital · Hyderabad
+            Digital marketing agency in Hyderabad
           </p>
           <h1 className="mt-6 font-display text-[clamp(2.35rem,5vw,4.75rem)] font-bold leading-[1.07] tracking-[-0.045em] text-white">
             {copy?.headline || (
@@ -31,7 +31,7 @@ export function Hero({ copy }: { copy?: { headline: string; intro: string } }) {
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
             {copy?.intro ||
-              "Help customers find you on Google, see what you offer and request a booking on WhatsApp. We build websites, automate replies and create short videos for businesses in Hyderabad and beyond."}
+              "Arhan Digital builds websites and sets up local SEO and WhatsApp automation for small businesses across India. Try the demo to see how a guest can check a menu or request a room while your team is busy."}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

@@ -19,6 +19,7 @@ export default function ServiceDetailPage() {
   const SERVICES = useServices();
   const { slug } = useParams<{ slug: string }>();
   const service = SERVICES.find((s) => s.slug === slug);
+  const isWorkflow = slug === "workflow-automation";
   const isWhatsApp = service?.slug === "whatsapp-automation";
   const [showFaqs, setShowFaqs] = useState(false);
 
@@ -28,11 +29,11 @@ export default function ServiceDetailPage() {
 
   useSeo({
     title: service
-      ? isWhatsApp
+      ? isWorkflow ? "Marketing Automation Agency in Hyderabad | Arhan Digital" : isWhatsApp
         ? "WhatsApp Automation in Hyderabad | Arhan Digital"
         : `${service.name} in Hyderabad | Arhan Digital`
       : "Service Not Found | Arhan Digital",
-    description: isWhatsApp
+    description: isWorkflow ? "Connect website enquiries, WhatsApp and Google Sheets. Arhan Digital helps Hyderabad businesses assign leads and track follow-ups." : isWhatsApp
       ? "Set up WhatsApp replies and booking enquiries for Hyderabad cafés, restaurants and hotels. Try Arhan Digital’s interactive demo."
       : service?.description ?? "Arhan Digital services",
     noIndex: !service,
@@ -108,10 +109,11 @@ export default function ServiceDetailPage() {
             SERVICE {service.number}
           </p>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            {isWhatsApp ? "WhatsApp Automation in Hyderabad" : service.name}
+            {isWorkflow ? "Marketing automation for Hyderabad businesses" : isWhatsApp ? "WhatsApp Automation in Hyderabad" : service.name}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             {service.longDescription}
+            {isWorkflow && " For example, a hotel can send a room enquiry from its website to Google Sheets, alert reception and mark the request as confirmed only after staff check availability."}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

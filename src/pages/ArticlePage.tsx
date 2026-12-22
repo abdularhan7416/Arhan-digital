@@ -1,3 +1,4 @@
+import agencyGuide from "@/data/agencyGuide.json";
 import { restaurantGuide } from "@/data/restaurantGuide";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -55,6 +56,7 @@ function cmsToArticle(post: CmsPost): Article {
 }
 
 async function loadArticle(slug: string): Promise<Article | null> {
+  if (slug === agencyGuide.slug) return agencyGuide;
   if (slug === restaurantGuide.slug) return restaurantGuide;
   if (supabase) {
     const { data } = await supabase
@@ -137,7 +139,7 @@ export default function ArticlePage() {
     );
   }
 
-  const relatedArticles = ARTICLES.filter(
+  const relatedArticles = [restaurantGuide, ...ARTICLES].filter(
     (a) => article.related.includes(a.slug) && a.slug !== article.slug,
   );
 
@@ -214,6 +216,13 @@ export default function ArticlePage() {
               </section>
             ))}
 
+            {article.slug === agencyGuide.slug && (
+              <p className="text-brand-300 underline-offset-4">
+                <Link className="underline" to="/">Try the gym demo</Link> ·{" "}
+                <Link className="underline" to="/services/seo-digital-marketing">Local SEO services</Link> ·{" "}
+                <Link className="underline" to="/services/whatsapp-automation">WhatsApp automation</Link>
+              </p>
+            )}
             {/* Contact CTA */}
             <div className="rounded-2xl border border-brand-400/30 bg-gradient-to-br from-brand-500/15 to-violet-500/10 p-7">
               <h2 className="font-display text-xl font-bold text-white">

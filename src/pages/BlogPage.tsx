@@ -1,3 +1,4 @@
+import agencyGuide from "@/data/agencyGuide.json";
 import { restaurantGuide } from "@/data/restaurantGuide";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -27,7 +28,7 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
 
   if (posts.length > 0) {
     return {
-      articles: [restaurantGuide, ...posts.filter(post => post.slug !== restaurantGuide.slug).map((post) => ({
+      articles: [agencyGuide, restaurantGuide, ...posts.filter(post => post.slug !== restaurantGuide.slug && post.slug !== agencyGuide.slug).map((post) => ({
         slug: post.slug,
         title: post.title,
         metaDescription: "",
@@ -45,7 +46,7 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
       loading,
     };
   }
-  return { articles: [restaurantGuide], loading };
+  return { articles: [agencyGuide, restaurantGuide], loading };
 }
 
 const CATEGORY_ACCENTS: Record<string, string> = {
