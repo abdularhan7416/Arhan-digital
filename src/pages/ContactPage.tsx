@@ -13,6 +13,7 @@ const SERVICE_OPTIONS = [
   'Gmail Automation',
   'Website Development',
   'SEO',
+  'Paid Advertising',
   'Digital Marketing',
   'AI Video Creation',
   'Graphic Design',
@@ -51,7 +52,7 @@ const INITIAL: FormState = {
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function ContactPage() {
-  const [form, setForm] = useState<FormState>(INITIAL);
+  const [form, setForm] = useState<FormState>(() => new URLSearchParams(window.location.search).get('service') === 'paid-advertising' ? { ...INITIAL, service: 'Paid Advertising' } : INITIAL);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [serverError, setServerError] = useState('');
@@ -87,7 +88,7 @@ export default function ContactPage() {
     return Object.keys(next).length === 0;
   };
 
-  const whatsappFallback = () => waLink("Hi Syed, I’d like a free demo for my business.");
+  const whatsappFallback = () => waLink(form.service === 'Paid Advertising' ? 'Hi Syed, could you quote for Google or Meta ads?' : 'Hi Syed, I’d like a free demo for my business.');
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -204,7 +205,7 @@ export default function ContactPage() {
                 <h2 className="mt-5 font-display text-2xl font-bold text-white">Enquiry received!</h2>
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
                   Thank you — your request was submitted successfully. Syed will get back to you shortly, usually on
-                  WhatsApp, to schedule your free 5-minute demo.
+                  WhatsApp, to discuss your request.
                 </p>
                 <a
                   href={waLink()}
@@ -343,14 +344,14 @@ export default function ContactPage() {
                   ) : (
                     <>
                       <Send className="h-4 w-4" />
-                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : 'Request My Free Demo'}
+                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : form.service === 'Paid Advertising' ? 'Request an ad quote' : 'Request My Free Demo'}
                     </>
                   )}
                 </button>
 
                 <p className="mt-4 text-xs leading-relaxed text-white/45">
                   {!isSupabaseConfigured || status === 'error' ? (
-                    <>Only a greeting opens in WhatsApp. Add your request there and tap Send. Prefer email? <a href={mailLink} className="underline">{BUSINESS.email}</a></>
+                    <>WhatsApp opens with a short message. Add your request there and tap Send. Prefer email? <a href={mailLink} className="underline">{BUSINESS.email}</a></>
                   ) : <a href={whatsappFallback()} target="_blank" rel="noreferrer" className="font-semibold text-[#25D366]">Start a separate WhatsApp chat</a>}
                 </p>
               </form>

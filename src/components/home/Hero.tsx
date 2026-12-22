@@ -9,7 +9,7 @@ export function Hero({ copy }: { copy?: { headline: string; intro: string } }) {
     <section className="relative isolate overflow-hidden pb-14 pt-28 lg:pt-32">
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_74%_40%,#243374_0%,transparent_55%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_48%,#253149_0%,transparent_50%)]"
       />
       <div className="container-shell grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div className="min-w-0">
@@ -23,7 +23,7 @@ export function Hero({ copy }: { copy?: { headline: string; intro: string } }) {
                 Turn enquiries
                 <br />
                 into{" "}
-                <span className="bg-gradient-to-r from-blue-300 to-violet-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r text-[#F2C993]">
                   bookings.
                 </span>
               </>
@@ -31,7 +31,7 @@ export function Hero({ copy }: { copy?: { headline: string; intro: string } }) {
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
             {copy?.intro ||
-              "Arhan Digital builds websites and sets up local SEO and WhatsApp automation for small businesses across India. Try the demo to see how a guest can check a menu or request a room while your team is busy."}
+              "We help hotels, resorts and local businesses reach customers through Google and Meta ads, local SEO and websites. WhatsApp replies collect the details your team needs to confirm a booking."}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -43,7 +43,7 @@ export function Hero({ copy }: { copy?: { headline: string; intro: string } }) {
                 trackEvent("whatsapp_click", { location: "hero_link" })
               }
             >
-              <MessageCircle size={18} /> Get a free 5-minute demo
+              <MessageCircle size={18} /> Get a free demo on WhatsApp
             </a>
             <Link
               to="/portfolio"
@@ -55,15 +55,7 @@ export function Hero({ copy }: { copy?: { headline: string; intro: string } }) {
               See our work <ArrowUpRight size={16} />
             </Link>
           </div>
-          <p className="mt-5 text-sm text-white/65">
-            Have a brief ready?{" "}
-            <Link
-              className="underline underline-offset-4 hover:text-white"
-              to="/contact"
-            >
-              Tell Syed about your project
-            </Link>
-          </p>
+
         </div>
         <div className="min-w-0">
           <AutomationDemo compact />

@@ -93,7 +93,7 @@ const nowTime = () =>
   new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
 
 export function AutomationDemo({ compact = false }: { compact?: boolean }) {
-  const [business, setBusiness] = useState<BusinessType>('Café');
+  const [business, setBusiness] = useState<BusinessType>(compact ? 'Hotel' : 'Café');
   const [choice, setChoice] = useState<DemoButton | null>(null);
   const scenario = SCENARIOS[business];
   const time = nowTime();
@@ -106,11 +106,18 @@ export function AutomationDemo({ compact = false }: { compact?: boolean }) {
     choice.reply.forEach(text => messages.push({ from: 'business', text, time }));
   }
   return (
-    <div className={compact ? 'mx-auto grid max-w-md gap-5' : 'mx-auto grid max-w-5xl gap-8 lg:grid-cols-[340px_1fr]'}>
+    <div className={compact ? 'mx-auto grid max-w-sm gap-4' : 'mx-auto grid max-w-5xl gap-8 lg:grid-cols-[340px_1fr]'}>
       {/* Business type selector */}
       <div>
         <h3 className="font-display text-lg font-semibold text-white">Try the WhatsApp demo</h3>
-        <p className="mt-1 text-sm text-white/55">Pick a business, then tap a reply in the chat.</p>
+        <p className="mt-1 text-sm text-white/75">Pick a business, then tap a reply in the chat.</p>
+        {compact ? (
+          <select aria-label="Choose a business for the demo" value={business}
+            className="mt-3 rounded-xl border border-white/25 bg-ink px-4 py-2 text-base text-white"
+            onChange={event => { setBusiness(event.target.value as BusinessType); setChoice(null); }}>
+            {BUSINESS_TYPES.map(type => <option key={type}>{type}</option>)}
+          </select>
+        ) : (
         <div className="mt-3 flex flex-wrap gap-2">
           {BUSINESS_TYPES.map((type) => (
             <button
@@ -128,6 +135,7 @@ export function AutomationDemo({ compact = false }: { compact?: boolean }) {
             </button>
           ))}
         </div>
+        )}
       </div>
 
       {/* Phone mockup */}

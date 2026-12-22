@@ -421,7 +421,7 @@ export const SERVICES: Service[] = [
       {
         question: 'Do you run paid ad campaigns?',
         answer:
-          'Our core focus is organic marketing, content and creatives. For paid campaigns we can prepare creatives and landing pages, and coordinate with your ad manager.',
+          'Yes. We offer Google Search and Meta campaigns with a separately approved ad budget. See Paid Advertising for details.',
       },
       {
         question: 'Can you write content in my brand voice?',
@@ -538,6 +538,62 @@ export const SERVICES: Service[] = [
           'Yes — the live demo at reviewqr-five.vercel.app/demo works with sample data so you can experience the full flow as a customer and as the owner.',
       },
     ],
+  },
+  {
+    "slug": "paid-advertising",
+    "number": "10",
+    "name": "Google Ads & Meta Ads",
+    "shortName": "Paid Advertising",
+    "description": "Reach customers with Google Search and click-to-WhatsApp ads on Facebook and Instagram. Track clicks, enquiries and cost per lead.",
+    "longDescription": "Want more room enquiries for quiet weekdays? We plan Google Search or Meta ads around your offer, write the ads and help you track enquiries. You approve the campaign and budget before launch. Ad spend is separate from our fee.",
+    "features": [
+      "Google Search keyword research and exclusions",
+      "Facebook and Instagram ads that open WhatsApp",
+      "Landing page and enquiry tracking checks",
+      "Campaign review and recommendations"
+    ],
+    "tools": [
+      "Google Ads",
+      "Meta Ads Manager",
+      "WhatsApp Business",
+      "Google Analytics"
+    ],
+    "cta": "Discuss my ad budget",
+    "whatsappKind": "general",
+    "whatsappNote": "Google Ads or Meta ads",
+    "benefits": [
+      "Choose a location and audience that fit your offer",
+      "See which ads start conversations",
+      "Compare the cost of genuine enquiries across campaigns"
+    ],
+    "useCases": [
+      "Hotels can reach guests searching for rooms near a venue.",
+      "Resorts can promote a weekday stay with a WhatsApp enquiry button.",
+      "Restaurants can collect group dining requests for a specific date."
+    ],
+    "deliverables": [
+      "Campaign plan with audience, offer and proposed spend",
+      "Ad copy and a clear route to a call, form or chat",
+      "Report covering spend, clicks, click-through rate and measurable leads"
+    ],
+    "faqs": [
+      {
+        "question": "What is pay-per-click (PPC)?",
+        "answer": "With PPC you pay for each ad click. Other campaigns can charge for impressions. We explain the billing method before you approve a campaign."
+      },
+      {
+        "question": "How do you measure results?",
+        "answer": "Click-through rate (CTR) is the percentage of impressions that lead to clicks. For example, 20 clicks from 1,000 impressions is 2% CTR. We compare spend with genuine enquiries and ask your team which became bookings. A WhatsApp click alone does not count as a booking."
+      },
+      {
+        "question": "Who pays for the ads?",
+        "answer": "You pay Google or Meta directly through your own ad account. We quote setup and management separately. You approve the budget before launch."
+      },
+      {
+        "question": "Can you guarantee bookings?",
+        "answer": "No. Demand, availability, prices and response times all affect bookings. We review lead quality with you before recommending changes."
+      }
+    ]
   },
 ];
 

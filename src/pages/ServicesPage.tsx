@@ -9,7 +9,7 @@ export default function ServicesPage() {
   useSeo({
     title: "Digital Marketing Services in Hyderabad | Arhan Digital",
     description:
-      "WhatsApp and Instagram automation, website development, SEO, digital marketing, AI video creation, workflow automation and ReviewQR — explore all Arhan Digital services.",
+      "Google Ads, Meta ads, WhatsApp and Instagram automation, website development, SEO, digital marketing, AI video creation, workflow automation and ReviewQR — explore all Arhan Digital services.",
     path: "/services",
     jsonLd: breadcrumbJsonLd([
       { name: "Home", path: "/" },
@@ -23,16 +23,14 @@ export default function ServicesPage() {
         <Reveal>
           <p className="eyebrow">Our Services</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Practical digital services, delivered by the person who builds them
+            Digital marketing and automation
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
-            Every service below solves a specific business problem — missed
-            enquiries, slow websites, invisible search presence, repetitive
-            work. Choose one service or combine several.
+            Choose a service to see examples, what’s included and how to get a quote.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
           {SERVICES.map((service, i) => (
             <Reveal key={service.slug} delay={(i % 3) * 60}>
               <Link
@@ -49,7 +47,7 @@ export default function ServicesPage() {
                   {service.description}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 transition group-hover:gap-2.5">
-                  Learn More
+                  View service
                   <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>

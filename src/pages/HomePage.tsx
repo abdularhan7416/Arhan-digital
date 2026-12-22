@@ -1,13 +1,9 @@
+import { Link } from "react-router-dom";
 import { useCmsData } from "@/lib/useCmsData";
 import { SITE_URL } from "@/lib/business";
 import { Hero } from "@/components/home/Hero";
-import { ToolsStrip } from "@/components/home/ToolsStrip";
-import { ProblemSection } from "@/components/home/ProblemSection";
-import { ServicesSection } from "@/components/home/ServicesSection";
-import { ReviewQrSection } from "@/components/home/ReviewQrSection";
 import { PortfolioPreview } from "@/components/home/PortfolioPreview";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
-import { ProcessSection } from "@/components/home/ProcessSection";
 import { PackagesSection } from "@/components/home/PackagesSection";
 import { FaqSection, FinalCta } from "@/components/home/FaqAndCta";
 import { useSeo } from "@/lib/seo";
@@ -27,7 +23,7 @@ export default function HomePage() {
       "Digital Marketing Agency in Hyderabad | Arhan Digital",
     description:
       settings?.seo_description ||
-      "Arhan Digital helps small businesses in Hyderabad and across India get enquiries with local SEO, web design and WhatsApp automation. Try a free demo.",
+      "Arhan Digital helps hotels, resorts and local businesses get enquiries through Google Ads, Meta ads, local SEO, websites and WhatsApp automation in Hyderabad.",
     path: "/",
     jsonLd: {
       "@context": "https://schema.org",
@@ -52,12 +48,7 @@ export default function HomePage() {
       <Hero copy={settings?.social_links?.homepage} />
       <Goals />
       <PortfolioPreview />
-      <ServicesSection />
-      <ReviewQrSection />
-      <ProblemSection />
-      <ToolsStrip />
       <IndustriesSection />
-      <ProcessSection />
       <PackagesSection />
       <aside className="container-shell py-8 text-white/80">
         Comparing quotes?{" "}
@@ -100,51 +91,27 @@ function Testimonials() {
 
 function Goals() {
   const options = [
-    [
-      "01",
-      "Get found locally",
-      "Give people searching nearby a fast website with your services, location and a direct way to enquire.",
-      "Website development",
-      "website-development",
-    ],
-    [
-      "02",
-      "Reply while you’re busy",
-      "Let guests check timings, browse a menu or request a booking on WhatsApp. Your team confirms the details.",
-      "WhatsApp automation",
-      "whatsapp-automation",
-    ],
-    [
-      "03",
-      "Show what you offer",
-      "Turn a product launch, room tour or seasonal offer into a short video with captions and a clear invitation.",
-      "AI video creation",
-      "ai-video-creation",
-    ],
+    ["Paid advertising", "Reach people searching on Google or send guests from Instagram and Facebook ads straight to WhatsApp.", "paid-advertising"],
+    ["Web design & development", "Show rooms, menus and prices on a mobile-friendly site with a clear booking or enquiry button.", "website-development"],
+    ["Local SEO", "Help nearby customers find your business, check opening hours and get directions from Google.", "seo-digital-marketing"],
+    ["WhatsApp automation", "Answer common questions and collect dates and guest numbers for your team to confirm.", "whatsapp-automation"],
   ];
   return (
-    <section className="container-shell py-14">
-      <p className="eyebrow">Digital marketing and automation services</p>
-      <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">
-        How can we help your business?
-      </h2>
-      <div className="mt-8 grid gap-5 md:grid-cols-3">
-        {options.map(([n, title, body, action, link]) => (
-          <a
-            key={n}
-            href={"/services/" + link}
-            className="flex flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-indigo-500/10 to-transparent p-7 transition hover:border-indigo-400"
-          >
-            <span className="text-sm text-indigo-300">{n}</span>
-            <h3 className="mt-6 text-xl font-semibold">{title}</h3>
-            <p className="mb-7 mt-3 flex-1 leading-relaxed text-white/70">
-              {body}
-            </p>
-            <span className="text-sm font-semibold text-indigo-200">
-              {action} ↗
-            </span>
-          </a>
-        ))}
+    <section className="bg-[#FAF7F0] py-14 text-[#172135] sm:py-20">
+      <div className="container-shell">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">How can we help?</h2>
+          <Link className="font-semibold text-blue-800 underline underline-offset-4" to="/services">View all services →</Link>
+        </div>
+        <div className="mt-9 grid gap-x-10 sm:grid-cols-2">
+          {options.map(([title, body, slug]) => (
+            <Link key={slug} to={"/services/" + slug} className="group border-t border-slate-300 py-6">
+              <h3 className="flex justify-between gap-2 text-xl font-bold group-hover:text-blue-800">{title}<span aria-hidden="true" className="text-blue-800">↗</span></h3>
+              <p className="mt-2 max-w-md leading-relaxed text-slate-700">{body}</p>
+            </Link>
+          ))}
+        </div>
+        <Link className="mt-3 inline-block font-semibold text-blue-800 underline underline-offset-4" to="/industries/hotels">See how a hotel handles a room enquiry →</Link>
       </div>
     </section>
   );

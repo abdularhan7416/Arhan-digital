@@ -1,23 +1,25 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { usePortfolioProjects } from '@/lib/usePortfolioProjects';
 import { Reveal } from '@/components/Reveal';
 import { trackEvent } from '@/lib/analytics';
 
 export function PortfolioPreview() {
-  const featured = usePortfolioProjects().slice(0, 6);
+  const featured = usePortfolioProjects()
+    .map(project => ({ project, priority: /hotel|resort|hospitality|restaurant|bistro|café/i.test(project.industry + ' ' + project.name) ? 1 : 0 }))
+    .sort((a, b) => b.priority - a.priority)
+    .slice(0, 3).map(item => item.project);
 
   return (
-    <section className="py-20 sm:py-28" aria-label="Our portfolio">
+    <section className="py-14 sm:py-20" aria-label="Our portfolio">
       <div className="container-shell">
         <Reveal>
           <p className="eyebrow text-center">Our Portfolio</p>
           <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Explore What We&apos;ve Built
+            Try our work
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-white/60">
-            Real, working projects — live on the internet. These are demonstration and own-product builds; we let the
-            work speak instead of inventing testimonials.
+            Explore these demo projects and try the guest experience for yourself.
           </p>
         </Reveal>
 
@@ -62,16 +64,7 @@ export function PortfolioPreview() {
           </div>
         </Reveal>
 
-        {/* Real project demonstrations note replaces fabricated testimonials */}
-        <Reveal delay={160}>
-          <div className="mt-12 flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-navy/50 p-6 text-center">
-            <MessageCircle className="h-5 w-5 text-brand-400" />
-            <p className="max-w-2xl text-sm leading-relaxed text-white/60">
-              We do not publish invented testimonials. Instead of fake reviews, we show you real, working projects you
-              can open and test yourself — and genuine client reviews will appear here as they come in.
-            </p>
-          </div>
-        </Reveal>
+
       </div>
     </section>
   );

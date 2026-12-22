@@ -9,7 +9,6 @@ import { trackEvent } from "@/lib/analytics";
 const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "Our Work", to: "/portfolio" },
-  { label: "ReviewQR", to: "/services/reviewqr" },
   { label: "About", to: "/about" },
   { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
@@ -101,7 +100,7 @@ export function Navbar() {
             </button>
             {servicesOpen && (
               <div className="absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-3">
-                <div className="grid grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-ink/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
+                <div className="grid max-h-[75vh] grid-cols-2 gap-1 overflow-y-auto rounded-2xl border border-white/10 bg-ink/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
                   {SERVICES.map((service) => (
                     <Link
                       key={service.slug}
@@ -114,9 +113,7 @@ export function Navbar() {
                         </span>
                         {service.shortName}
                       </span>
-                      <span className="mt-0.5 block line-clamp-1 text-xs text-white/50">
-                        {service.description}
-                      </span>
+                      
                     </Link>
                   ))}
                   <Link
