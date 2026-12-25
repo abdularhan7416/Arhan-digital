@@ -1,4 +1,5 @@
 import { Rate } from "@/components/Rate";
+import serviceSeo from "@/data/serviceSeo.json";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
@@ -20,6 +21,7 @@ export default function ServiceDetailPage() {
   const SERVICES = useServices();
   const { slug } = useParams<{ slug: string }>();
   const service = SERVICES.find((s) => s.slug === slug);
+  const targeted = serviceSeo[slug as keyof typeof serviceSeo];
   const isWorkflow = slug === "workflow-automation";
   const isWhatsApp = service?.slug === "whatsapp-automation";
   const [showFaqs, setShowFaqs] = useState(false);
@@ -30,13 +32,13 @@ export default function ServiceDetailPage() {
 
   useSeo({
     title: service
-      ? isWorkflow ? "Marketing Automation Agency in Hyderabad | Arhan Digital" : isWhatsApp
+      ? targeted?.title ?? (isWorkflow ? "Marketing Automation Agency in Hyderabad | Arhan Digital" : isWhatsApp
         ? "WhatsApp Automation in Hyderabad | Arhan Digital"
-        : `${service.name} in Hyderabad | Arhan Digital`
+        : `${service.name} in Hyderabad | Arhan Digital`)
       : "Service Not Found | Arhan Digital",
-    description: isWorkflow ? "Connect website enquiries, WhatsApp and Google Sheets. Arhan Digital helps Hyderabad businesses assign leads and track follow-ups." : isWhatsApp
+    description: targeted?.description ?? (isWorkflow ? "Connect website enquiries, WhatsApp and Google Sheets. Arhan Digital helps Hyderabad businesses assign leads and track follow-ups." : isWhatsApp
       ? "Set up WhatsApp replies and booking enquiries for Hyderabad cafés, restaurants and hotels. Try Arhan Digital’s interactive demo."
-      : service?.description ?? "Arhan Digital services",
+      : service?.description ?? "Arhan Digital services"),
     noIndex: !service,
     path: `/services/${slug ?? ""}`,
     jsonLd: service
@@ -56,7 +58,7 @@ export default function ServiceDetailPage() {
               name: "Arhan Digital",
               url: SITE_URL,
             },
-            areaServed: isWhatsApp ? "Hyderabad, Telangana" : ["IN", "AE", "US", "GB"],
+            areaServed: isWhatsApp || targeted || isWorkflow ? "Hyderabad, Telangana" : ["IN", "AE", "US", "GB"],
           },
         ]
       : undefined,
@@ -68,7 +70,6 @@ export default function ServiceDetailPage() {
         <h1 className="font-display text-3xl font-bold text-white">
           Service not found
         </h1>
-          <Rate slug={service.slug} detail />
         <p className="mt-3 text-white/60">
           The service you are looking for does not exist.
         </p>
@@ -111,12 +112,13 @@ export default function ServiceDetailPage() {
             SERVICE {service.number}
           </p>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            {isWorkflow ? "Marketing automation for Hyderabad businesses" : isWhatsApp ? "WhatsApp Automation in Hyderabad" : service.name}
+            {targeted?.heading ?? (isWorkflow ? "Marketing automation for Hyderabad businesses" : isWhatsApp ? "WhatsApp Automation in Hyderabad" : service.name)}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             {service.longDescription}
             {isWorkflow && " For example, a hotel can send a room enquiry from its website to Google Sheets, alert reception and mark the request as confirmed only after staff check availability."}
           </p>
+          <Rate slug={service.slug} detail />
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={whatsappHref}
@@ -140,6 +142,22 @@ export default function ServiceDetailPage() {
         </Reveal>
       </div>
 
+      {targeted && (
+        <section className="container-shell mt-16">
+          <div className="rounded-2xl border border-white/10 bg-navy/50 p-7">
+            <h2 className="font-display text-2xl font-bold text-white">{targeted.localHeading}</h2>
+            {targeted.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mt-4 max-w-3xl leading-relaxed text-white/75">{paragraph}</p>
+            ))}
+            <div className="mt-6 flex flex-wrap gap-4">
+              {targeted.links.map(([href, label]) => (
+                <Link key={href} to={href} className="text-brand-300 underline underline-offset-4">{label}</Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {isWhatsApp && (
         <section className="container-shell mt-16" aria-labelledby="hospitality-title">
           <div className="rounded-2xl border border-white/10 bg-navy/50 p-7">
@@ -152,9 +170,10 @@ export default function ServiceDetailPage() {
               check-in and check-out dates and the number of guests. Your team confirms
               availability and pricing before any booking is made.
             </p>
-            <Link to="/blog/whatsapp-automation-restaurants" className="btn-secondary mt-6">
-              Read the restaurant WhatsApp automation guide
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-4">
+              <Link to="/blog/whatsapp-automation-restaurants" className="btn-secondary">Read the restaurant WhatsApp automation guide</Link>
+              <Link to="/blog/hyderabad-restaurant-local-seo-whatsapp-bookings" className="text-brand-300 underline underline-offset-4">Read the restaurant local SEO and WhatsApp guide</Link>
+            </div>
           </div>
         </section>
       )}

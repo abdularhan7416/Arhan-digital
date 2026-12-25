@@ -41,9 +41,8 @@ function page(path, title, description, body) {
     );
   writeFileSync(dir + "/index.html", out);
 }
-for (const [slug, name, title, q, flow, staff, metric] of JSON.parse(
-  readFileSync("src/data/industries.json", "utf8"),
-)) {
+const industries = JSON.parse(readFileSync("src/data/industries.json", "utf8"));
+for (const [slug, name, title, q, flow, staff, metric, service] of industries) {
   page(
     "industries/" + slug,
     "Digital Marketing for " + name + " in Hyderabad | Arhan Digital",
@@ -51,7 +50,8 @@ for (const [slug, name, title, q, flow, staff, metric] of JSON.parse(
     "<h1>" +
       escape(title) +
       "</h1>" +
-      [q, flow, staff, metric].map((x) => "<p>" + escape(x) + "</p>").join(""),
+      [q, flow, staff, metric].map((x) => "<p>" + escape(x) + "</p>").join("") +
+      '<p><a href="/services/' + service + '">Explore this service</a></p>',
   );
 }
 // Only include bundled guides and public CMS content available to the reader.
@@ -97,11 +97,15 @@ const seo = {
   "workflow-automation": ["Marketing Automation Agency in Hyderabad | Arhan Digital", "Connect website enquiries, WhatsApp and Google Sheets. Arhan Digital helps Hyderabad businesses assign leads and track follow-ups."],
   "ai-video-creation": ["AI Video Creation — Reels, Shorts & Promotional Videos | Arhan Digital", "AI-assisted promotional videos, Instagram reels, YouTube shorts, avatar videos and voiceovers for businesses. See formats and request a sample concept."],
 };
+const serviceSeo = JSON.parse(readFileSync("src/data/serviceSeo.json", "utf8"));
 for (const s of SERVICES) {
-  const [title, description] = seo[s.slug] || [s.name + " in Hyderabad | Arhan Digital", s.description];
+  const targeted = serviceSeo[s.slug];
+  const [title, description] = targeted ? [targeted.title, targeted.description] : seo[s.slug] || [s.name + " in Hyderabad | Arhan Digital", s.description];
+  const heading = targeted?.heading || (s.slug === "whatsapp-automation" ? "WhatsApp Automation in Hyderabad" : s.slug === "workflow-automation" ? "Marketing automation for Hyderabad businesses" : s.name);
+  const targetedBody = targeted ? "<h2>" + escape(targeted.localHeading) + "</h2>" + targeted.paragraphs.map(p).join("") + "<ul>" + targeted.links.map(([href, label]) => link(href, label)).join("") + "</ul>" : "";
   page("services/" + s.slug, title, description,
-    "<h1>" + escape(s.name) + "</h1>" + rates.filter(r=>r[0]===s.slug).map(([,name,amount,unit,scope])=>p(name+" from "+price(amount,unit)+". "+scope)).join("") + p(s.longDescription) + list("Features", s.features) +
-    list("Benefits", s.benefits) + list("What you receive", s.deliverables) +
+    "<h1>" + escape(heading) + "</h1>" + rates.filter(r=>r[0]===s.slug).map(([,name,amount,unit,scope])=>p(name+" from "+price(amount,unit)+". "+scope)).join("") + p(s.longDescription) + (s.slug === "workflow-automation" ? p("For example, a hotel can send a room enquiry from its website to Google Sheets, alert reception and mark the request as confirmed only after staff check availability.") : "") + targetedBody + (s.slug === "whatsapp-automation" ? '<p><a href="/blog/hyderabad-restaurant-local-seo-whatsapp-bookings">Read the restaurant local SEO and WhatsApp guide</a></p>' : "") + list("Features", s.features) +
+    list("Benefits", s.benefits) + list("Who is this for?", s.useCases) + list("What you receive", s.deliverables) +
     (s.faqs || []).map((f) => "<h2>" + escape(f.question) + "</h2>" + p(f.answer)).join(""));
 }
 for (const a of ARTICLES)
@@ -130,10 +134,11 @@ page("", "Digital Marketing Agency in Hyderabad | Arhan Digital", "Arhan Digital
   '<h1>Digital marketing agency in Hyderabad</h1><p>Arhan Digital helps hotels, resorts and local businesses get enquiries through Google Ads, Meta ads, local SEO, websites and WhatsApp automation in Hyderabad.</p>' +
   '<p><a href="/services/paid-advertising">Google Ads and Meta ads</a> · <a href="/services/seo-digital-marketing">Local SEO</a> · <a href="/services/whatsapp-automation">WhatsApp automation</a> · <a href="/services/workflow-automation">Workflow automation</a></p>' +
   "<h2>Service packages</h2>" + Object.entries(packages).map(([name,fee])=>p(name+" from "+inr(fee*100))).join("") + p(terms) +
-  '<h2>How do you choose the best digital marketing agency in Hyderabad?</h2><p>Give each agency the same test. A guest searches for a hotel near HITEC City and asks about early check-in. Can they find the policy, send their dates and reach reception on a phone? Ask the agency to show each step and explain how it counts confirmed stays separately from WhatsApp clicks.</p>' +
+  '<h2>How do you choose the best digital marketing agency in Hyderabad?</h2><p>Give each agency the same test. A guest searches for a hotel near HITEC City and asks about early check-in. Can they find the policy, send their dates and reach reception on a phone? Ask the agency to show each step and explain how it counts confirmed stays separately from WhatsApp clicks.</p><p>When comparing a digital marketing company in Hyderabad, ask for a practical audit: which page is hard to find in Google, where mobile visitors struggle to enquire, and how you can track the enquiries you receive.</p>' +
   '<p><a href="/industries/hotels">Hotel enquiry example</a> · <a href="/digital-marketing-agency-india">India services and cost calculator</a></p>' +
   '<p><a href="/blog/choosing-digital-marketing-agency-india">How to choose a digital marketing agency in India</a></p>' +
-  '<p><a href="/services">All services</a> · <a href="/portfolio">Our work</a> · <a href="/about">About</a> · <a href="/blog">Blog</a></p>');
+  '<p><a href="/services">All services</a> · <a href="/portfolio">Our work</a> · <a href="/about">About</a> · <a href="/blog">Blog</a></p>' +
+  '<h2>Built for your kind of business</h2><ul>' + industries.map(([slug,name]) => link("/industries/" + slug, "Digital marketing for " + name + " in Hyderabad")).join("") + '</ul>' + "<h2>Explore our services</h2>" + serviceLinks);
 for (const [, url] of readFileSync("public/sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
   if (!generated.has(new URL(url).pathname.slice(1))) throw Error("Missing HTML for " + url);
 }
