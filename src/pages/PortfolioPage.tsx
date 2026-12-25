@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import { PORTFOLIO_FILTERS } from '@/data/projects';
+import { Link } from 'react-router-dom';
 import { usePortfolioProjects } from '@/lib/usePortfolioProjects';
 import { Reveal } from '@/components/Reveal';
 import { useSeo, breadcrumbJsonLd } from '@/lib/seo';
@@ -10,9 +10,11 @@ export default function PortfolioPage() {
   const [filter, setFilter] = useState('All Projects');
   const projects = usePortfolioProjects();
 
+  const categories = [...new Set(projects.map(p => p.category).filter(Boolean))];
+  const active = categories.includes(filter) ? filter : 'All Projects';
   const filtered = useMemo(
-    () => (filter === 'All Projects' ? projects : projects.filter((p) => p.category === filter)),
-    [filter, projects]
+    () => active === 'All Projects' ? projects : projects.filter(p => p.category === active),
+    [active, projects]
   );
 
   useSeo({
@@ -32,25 +34,23 @@ export default function PortfolioPage() {
         <Reveal>
           <p className="eyebrow">Portfolio</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Explore What We&apos;ve Built
+            Try the work yourself
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
-            These are real, live projects — demonstration builds and our own products. We let you open and test the
-            actual work instead of inventing client logos, statistics or endorsements.
+            Explore our demo websites and our own products. Try finding a room rate, a menu or a trial session as a customer would.
           </p>
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Portfolio filters">
-            {PORTFOLIO_FILTERS.map((f) => (
+          <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Portfolio filters">
+            {['All Projects', ...categories].map((f) => (
               <button
                 key={f}
                 type="button"
-                role="tab"
-                aria-selected={filter === f}
+                aria-pressed={active === f}
                 onClick={() => setFilter(f)}
-                className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
-                  filter === f
+                className={`min-h-11 rounded-lg border px-4 py-2 text-sm font-medium transition ${
+                  active === f
                     ? 'border-brand-400 bg-brand-500/20 text-white'
                     : 'border-white/15 text-white/60 hover:border-white/35 hover:text-white'
                 }`}
@@ -65,9 +65,9 @@ export default function PortfolioPage() {
           {filtered.map((project, i) => (
             <Reveal key={project.slug} delay={(i % 2) * 60}>
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy/50 transition hover:border-brand-400/50">
-                {project.image ? (
+                {project.image || project.slug === "hotel-temple-tree" ? (
                   <img
-                    src={project.image}
+                    src={project.image || '/temple-preview.webp'}
                     alt={`${project.name} website screenshot`}
                     loading="lazy"
                     className="h-44 w-full object-cover"
@@ -83,7 +83,9 @@ export default function PortfolioPage() {
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-sm leading-relaxed text-white/65">{project.description}</p>
+                  {(project.image || project.slug === 'hotel-temple-tree') && <h2 className="mb-2 text-xl font-bold">{project.name}</h2>}
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-200">{project.slug === 'reviewqr' ? 'Our product' : 'Demo project'}</p>
+                  <p className="text-sm leading-relaxed text-white/75">{project.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.features.map((feature) => (
                       <span
@@ -117,14 +119,9 @@ export default function PortfolioPage() {
                         <ArrowRight className="h-3.5 w-3.5" />
                       </a>
                     ) : (
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-secondary !px-5 !py-2.5 text-xs"
-                      >
-                        View Project Details
-                      </a>
+                      <Link to="/contact" className="btn-secondary !px-5 !py-2.5 text-xs">
+                        Discuss a similar site
+                      </Link>
                     )}
                   </div>
                 </div>

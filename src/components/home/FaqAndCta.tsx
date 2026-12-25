@@ -17,8 +17,7 @@ export function FaqSection() {
               Frequently Asked Questions
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/60">
-              Pricing and timelines depend on project requirements, and third-party subscriptions or platform fees may
-              apply — we always explain these upfront. Can&apos;t find your answer? Message us directly.
+              Have a question about costs, timing or what’s included? Ask Syed directly.
             </p>
             <a
               href={waLink()}
@@ -42,38 +41,31 @@ export function FaqSection() {
 
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32" aria-label="Get started">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/25 blur-[130px]" />
-        <div className="absolute bottom-0 right-1/4 h-[200px] w-[300px] rounded-full bg-violet-500/20 blur-[100px]" />
-      </div>
-      <div className="container-shell relative text-center">
+    <section className="bg-[#faf7f0] py-14 text-[#172135] sm:py-20" aria-label="Get started">
+      <div className="container-shell text-center">
         <Reveal>
-          <h2 className="mx-auto max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Ready to Make Your Business <span className="gradient-text">Work Smarter?</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/65">
-            Let&apos;s explore how a better website, smarter automation and creative digital marketing can support
-            your business.
+          <h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">What do your customers ask most?</h2>
+          <p className="mx-auto mt-5 max-w-xl leading-7 text-slate-700">
+            Bring one example to a free five-minute demo. Syed will walk you through the reply and show where your team takes over.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/contact"
-              className="btn-primary"
-              onClick={() => trackEvent('demo_request', { location: 'final_cta' })}
+              className="btn-primary !rounded-lg !bg-[#185444]"
+              onClick={() => trackEvent('contact_visit', { location: 'final_cta' })}
             >
-              Get a Free 5-Minute Demo
+              Request a demo
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href={waLink()}
               target="_blank"
               rel="noreferrer"
-              className="btn-whatsapp"
+              className="btn-secondary !rounded-lg !border-[#185444] !text-[#185444]"
               onClick={() => trackEvent('whatsapp_click', { location: 'final_cta' })}
             >
               <MessageCircle className="h-4 w-4" />
-              Chat With Syed on WhatsApp
+              Ask Syed on WhatsApp
             </a>
           </div>
         </Reveal>

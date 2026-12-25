@@ -45,7 +45,7 @@ export function Navbar() {
   }, []);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-full px-3.5 py-2 text-sm font-medium transition ${
+    `rounded-full px-2.5 py-2 text-sm font-medium transition ${
       isActive ? "text-white" : "text-white/70 hover:text-white"
     }`;
 
@@ -77,7 +77,7 @@ export function Navbar() {
           >
             <button
               type="button"
-              className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition ${
+              className={`flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-medium transition ${
                 location.pathname.startsWith("/services")
                   ? "text-white"
                   : "text-white/70 hover:text-white"
@@ -120,7 +120,7 @@ export function Navbar() {
                     to="/services"
                     className="col-span-2 mt-1 flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
                   >
-                    View All Services
+                    All services and prices
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -128,6 +128,7 @@ export function Navbar() {
             )}
           </div>
 
+          <Link to="/#pricing" className="px-3 py-2 text-sm font-medium text-white/80 hover:text-white">Pricing</Link>
           {NAV_LINKS.slice(1).map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label === "ReviewQR" ? "ReviewQR" : link.label}
@@ -143,7 +144,7 @@ export function Navbar() {
             className="inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-stone-200"
             onClick={() => trackEvent("whatsapp_click", { location: "header" })}
           >
-            Free WhatsApp demo
+            WhatsApp demo
           </a>
         </div>
 
@@ -168,7 +169,7 @@ export function Navbar() {
           }}
           className="border-t border-white/10 bg-ink/95 backdrop-blur-xl lg:hidden"
         >
-          <div className="container-shell flex max-h-[calc(100vh-4rem)] flex-col gap-1 overflow-y-auto py-4">
+          <div className="container-shell flex max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto py-4">
             <Link
               to="/"
               className="rounded-xl px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/5"
@@ -192,7 +193,7 @@ export function Navbar() {
                   to="/services"
                   className="px-3 py-3 text-sm text-brand-300"
                 >
-                  All services
+                  All services and prices
                 </Link>
                 {SERVICES.map((service) => (
                   <Link
@@ -205,6 +206,7 @@ export function Navbar() {
                 ))}
               </div>
             )}
+            <Link to="/#pricing" className="rounded-xl px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/5">Pricing</Link>
             {NAV_LINKS.slice(1).map((link) => (
               <Link
                 key={link.to}
@@ -223,7 +225,7 @@ export function Navbar() {
                 trackEvent("whatsapp_click", { location: "mobile_menu" })
               }
             >
-              Free WhatsApp demo
+              WhatsApp demo
             </a>
           </div>
         </div>

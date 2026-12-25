@@ -25,15 +25,19 @@ export default function ServicesPage() {
         <Reveal>
           <p className="eyebrow">Our Services</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Digital marketing and automation
+            Digital marketing and automation pricing
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
+          <p className="mt-4 max-w-xl leading-7 text-white/80">Choose a service to see the scope and starting price. For a website with automation, <a href="/#pricing" className="text-emerald-200 underline underline-offset-4">compare packages</a>.</p>
+          <details className="mt-4 max-w-2xl">
+            <summary className="cursor-pointer py-3 font-semibold text-emerald-200">Payment terms and extra costs</summary>
+          <p className="mt-2 text-base leading-relaxed text-white/80">
             {terms}
           </p>
           <p className="mt-4 max-w-2xl text-sm text-white/80">Automation setup is a one-time charge. Optional support is ₹1,999/month per channel for monitoring and minor edits. One AI video includes up to 30 seconds and one revision.</p>
+          </details>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
           {SERVICES.map((service, i) => (
             <Reveal key={service.slug} delay={(i % 3) * 60}>
               <Link

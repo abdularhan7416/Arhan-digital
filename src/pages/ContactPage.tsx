@@ -136,27 +136,28 @@ export default function ContactPage() {
         <Reveal>
           <p className="eyebrow">Contact</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Let&apos;s Build Something for Your Business
+            Talk to Syed
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
-            Tell us what you need and we&apos;ll show you how we can help with a free 5-minute demonstration.
+            Ask for a quote or a free five-minute demo. Choose WhatsApp, phone, email or the form below.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+        {status !== 'success' && <a href="#brief" className="mt-4 inline-flex min-h-11 items-center font-semibold text-emerald-200 underline underline-offset-4 lg:hidden">Go to the enquiry form ↓</a>}
+        <div className="mt-5 grid gap-6 lg:mt-10 lg:grid-cols-[0.85fr_1.15fr]">
           {/* Contact info */}
           <Reveal delay={60}>
-            <div className="space-y-4">
-              <div className="rounded-2xl border border-white/10 bg-navy/50 p-6">
+            <div className="space-y-3">
+              <div className="rounded-2xl border border-white/10 bg-navy/50 p-4">
                 <p className="font-display text-base font-semibold text-white">{BUSINESS.founder}</p>
                 <p className="mt-0.5 text-xs text-brand-300">Founder, {BUSINESS.name}</p>
-                <ul className="mt-5 space-y-3.5 text-sm">
+                <ul className="mt-3 space-y-1 text-sm">
                   <li>
                     <a
                       href={waLink()}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-3 text-white/70 transition hover:text-white"
+                      className="flex min-h-11 items-center gap-3 text-white/70 transition hover:text-white"
                       onClick={() => trackEvent('whatsapp_click', { location: 'contact_page' })}
                     >
                       <MessageCircle className="h-4 w-4 shrink-0 text-[#25D366]" />
@@ -166,7 +167,7 @@ export default function ContactPage() {
                   <li>
                     <a
                       href={telLink}
-                      className="flex items-center gap-3 text-white/70 transition hover:text-white"
+                      className="flex min-h-11 items-center gap-3 text-white/70 transition hover:text-white"
                       onClick={() => trackEvent('phone_call', { location: 'contact_page' })}
                     >
                       <Phone className="h-4 w-4 shrink-0 text-brand-400" />
@@ -176,24 +177,24 @@ export default function ContactPage() {
                   <li>
                     <a
                       href={mailLink}
-                      className="flex items-center gap-3 break-all text-white/70 transition hover:text-white"
+                      className="flex min-h-11 items-center gap-3 break-all text-white/70 transition hover:text-white"
                       onClick={() => trackEvent('email_click', { location: 'contact_page' })}
                     >
                       <Mail className="h-4 w-4 shrink-0 text-brand-400" />
                       {BUSINESS.email}
                     </a>
                   </li>
-                  <li className="flex items-center gap-3 text-white/70">
+                  <li className="flex min-h-11 items-center gap-3 text-white/70">
                     <MapPin className="h-4 w-4 shrink-0 text-brand-400" />
                     {BUSINESS.location}
                   </li>
                 </ul>
               </div>
 
-              <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-navy/50 p-6">
+              <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-navy/50 p-4">
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
                 <p className="text-sm leading-relaxed text-white/60">
-                  We use your details to respond to your enquiry. If you choose WhatsApp, review the message there and tap Send.
+                  We use your details to reply. On WhatsApp, review your message before you tap Send.
                 </p>
               </div>
             </div>
@@ -221,7 +222,9 @@ export default function ContactPage() {
                 </a>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="rounded-2xl border border-white/10 bg-navy/50 p-6 sm:p-8">
+              <form id="brief" aria-label="Project enquiry" tabIndex={-1} onSubmit={handleSubmit} noValidate className="rounded-2xl border border-white/10 bg-navy/50 p-4 sm:p-8">
+                <h2 className="text-2xl font-bold">Project enquiry</h2>
+                <p className="mb-6 mt-2 text-sm text-white/75">Fields marked * are required. Please leave out passwords and payment details.</p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Full Name *" error={errors.fullName}>
                     <input
@@ -276,7 +279,7 @@ export default function ContactPage() {
                     <select
                       aria-invalid={!!errors.service} value={form.service}
                       onChange={(e) => set('service', e.target.value)}
-                      className="input-dark appearance-none"
+                      className="input-dark [color-scheme:dark]"
                     >
                       <option value="">Select a service</option>
                       {SERVICE_OPTIONS.map((opt) => (
@@ -293,7 +296,7 @@ export default function ContactPage() {
                     <select
                       aria-invalid={!!errors.budget} value={form.budget}
                       onChange={(e) => set('budget', e.target.value)}
-                      className="input-dark appearance-none"
+                      className="input-dark [color-scheme:dark]"
                     >
                       {BUDGET_OPTIONS.map((opt) => (
                         <option key={opt} value={opt} className="bg-navy">
@@ -310,7 +313,7 @@ export default function ContactPage() {
                       maxLength={3000} aria-invalid={!!errors.description} value={form.description}
                       onChange={(e) => set('description', e.target.value)}
                       className="input-dark min-h-28 resize-y"
-                      placeholder="Tell us about your business and what you'd like to build or automate."
+                      placeholder="For example, we need a booking page for two hotel branches by March."
                     />
                   </Field>
                 </div>
@@ -321,7 +324,7 @@ export default function ContactPage() {
                       type="checkbox" aria-invalid={!!errors.consent}
                       checked={form.consent}
                       onChange={(e) => set('consent', e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-white/30 bg-white/5 accent-brand-500"
+                      className="mt-1 h-5 w-5 shrink-0 rounded border-white/30 bg-white/5 accent-brand-500"
                     />
                     <span>
                       I agree to be contacted by Arhan Digital about my enquiry. See our <a className="underline" href="/privacy-policy" target="_blank" rel="noreferrer">Privacy Policy</a>. {errors.consent && (
@@ -332,7 +335,7 @@ export default function ContactPage() {
                 </div>
 
                 {status === 'error' && (
-                  <div className="mt-5 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                  <div role="alert" className="mt-5 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
                     {serverError}
                   </div>
                 )}
@@ -376,7 +379,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold text-white/70">{label}</span>
+      <span className="mb-1.5 block text-sm font-semibold text-white/70">{label}</span>
       {children}
       {error && <span role="alert" className="mt-1 block text-xs text-red-400">{error}</span>}
     </label>
