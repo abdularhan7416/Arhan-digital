@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import industries from "@/data/industries.json";
 import { useSeo, breadcrumbJsonLd } from "@/lib/seo";
-import { waLink } from "@/lib/business";
+import { demoLink } from "@/lib/demoLink";
 import { trackEvent } from "@/lib/analytics";
 import NotFoundPage from "./NotFoundPage";
 export default function IndustryPage() {
@@ -23,12 +23,23 @@ function Guide({ item }: { item: string[] }) {
     ]),
   });
   return (
-    <main className="mx-auto max-w-4xl px-6 pb-28 pt-36 text-white">
+    <article className="mx-auto max-w-4xl px-6 pb-28 pt-28 text-white">
       <p className="eyebrow">{name} · Hyderabad</p>
       <h1 className="mt-5 font-display text-4xl font-bold sm:text-6xl">
         {title}
       </h1>
-      <p className="mt-8 rounded-2xl bg-white/10 p-6 text-xl">“{question}”</p>
+      <div className="mt-6">
+        <a className="inline-flex min-h-12 items-center rounded-lg bg-emerald-200 px-5 text-sm font-semibold text-emerald-950 hover:bg-emerald-100" href={demoLink(path)}
+          target="_blank" rel="noreferrer"
+          onClick={() => trackEvent("whatsapp_click", { location: slug })}>
+          Get a free 5-minute demo
+        </a>
+        <p className="mt-3 text-sm text-white/70">
+          Opens WhatsApp. Review the message before sending.{" "}
+          <Link className="underline" to="/privacy-policy">Privacy</Link>
+        </p>
+      </div>
+      <p className="mt-10 border-t border-white/20 pt-7 font-serif text-2xl italic text-[#F2C993]">“{question}”</p>
       <div className="my-8 grid gap-6 sm:grid-cols-2">
         {[
           ["What visitors see", flow],
@@ -44,15 +55,6 @@ function Guide({ item }: { item: string[] }) {
         Weekly measure · {metric}
       </p>
       <div className="flex flex-wrap items-center gap-5">
-        <a
-          className="btn-whatsapp"
-          onClick={() => trackEvent("whatsapp_click", { location: slug })}
-          href={waLink(
-            "Hi Syed, can I see the free five-minute demo for " + name + "?",
-          )}
-        >
-          Get a free 5-minute demo
-        </a>
         <Link className="underline" to={"/services/" + service}>
           Explore this service
         </Link>
@@ -60,6 +62,6 @@ function Guide({ item }: { item: string[] }) {
           Request a call
         </Link>
       </div>
-    </main>
+    </article>
   );
 }

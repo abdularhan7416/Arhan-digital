@@ -1,3 +1,4 @@
+import { AutomationDemo } from "@/components/AutomationDemo";
 import { Link } from "react-router-dom";
 import { useCmsData } from "@/lib/useCmsData";
 import { SITE_URL } from "@/lib/business";
@@ -46,12 +47,21 @@ export default function HomePage() {
   return (
     <>
       <Hero copy={settings?.social_links?.homepage} />
+      <section id="demo" className="container-shell grid items-center gap-8 py-14 lg:grid-cols-2">
+        <div className="max-w-md">
+          <p className="eyebrow">Interactive example</p>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">What happens after a customer says hello?</h2>
+          <p className="mt-5 leading-7 text-white/80">Try “Check Availability” in the hotel example. The reply asks for dates and room count. Reception still checks availability and confirms the stay.</p>
+          <p className="mt-4 text-sm text-white/70">You can switch businesses and try as many replies as you like.</p>
+        </div>
+        <AutomationDemo compact />
+      </section>
       <Goals />
       <PortfolioPreview />
-      <IndustriesSection />
       <PackagesSection />
+      <IndustriesSection />
       <section className="container-shell py-12">
-        <h2 className="max-w-3xl text-3xl font-bold tracking-tight">How do you choose the best digital marketing agency in Hyderabad?</h2>
+        <h2 className="max-w-3xl text-3xl font-bold tracking-tight">A quick test before you hire an agency</h2>
         <p className="my-5 max-w-3xl leading-7 text-white/80">Give each agency the same test. A guest searches for a hotel near HITEC City and asks about early check-in. Can they find the policy, send their dates and reach reception on a phone? Ask the agency to show each step and explain how it counts confirmed stays separately from WhatsApp clicks.</p>
         <p className="my-5 max-w-3xl leading-7 text-white/80">When comparing a digital marketing company in Hyderabad, ask for a practical audit: which page is hard to find in Google, where mobile visitors struggle to enquire, and how you can track the enquiries you receive.</p>
         <div className="flex flex-wrap gap-5 text-brand-300 underline underline-offset-4">
@@ -106,7 +116,7 @@ function Goals() {
     <section className="bg-[#FAF7F0] py-14 text-[#172135] sm:py-20">
       <div className="container-shell">
         <div className="flex flex-wrap items-end justify-between gap-5">
-          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">How can we help?</h2>
+          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">What do you need help with?</h2>
           <Link className="font-semibold text-blue-800 underline underline-offset-4" to="/services">View all services →</Link>
         </div>
         <div className="mt-9 grid gap-x-10 sm:grid-cols-2">

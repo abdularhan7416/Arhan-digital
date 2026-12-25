@@ -11,7 +11,7 @@ export function PackagesSection() {
   const {data: rows} = useCmsData<{id:string;name:string;ideal:string;featured:boolean;features:string[]}>('packages',[],{orderBy:'display_order'});
   const packages = rows.length ? rows : PACKAGES;
   return (
-    <section className="section-light py-20 sm:py-28" aria-label="Service packages">
+    <section id="pricing" className="section-light py-20 sm:py-28" aria-label="Service packages">
       <div className="container-shell">
         <Reveal>
           <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Service Packages</p>
@@ -66,7 +66,7 @@ export function PackagesSection() {
                   onClick={() => trackEvent('whatsapp_click', { location: 'package', package: pkg.id })}
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Request Custom Quote
+                  Ask about this package
                 </a>
               </div>
             </Reveal>

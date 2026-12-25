@@ -3,6 +3,8 @@ type AnalyticsEvent =
   | 'phone_call'
   | 'email_click'
   | 'demo_request'
+  | 'demo_interaction'
+  | 'contact_visit'
   | 'contact_form_submit'
   | 'portfolio_visit'
   | 'reviewqr_demo_click'

@@ -185,7 +185,7 @@ export function AutomationDemo({ compact = false }: { compact?: boolean }) {
                     <button
                       key={btn.label}
                       type="button"
-                      onClick={() => { setChoice(btn); trackEvent('demo_request', { demo_type: business, action: btn.label }); }}
+                      onClick={() => { setChoice(btn); trackEvent('demo_interaction', { demo_type: business, action: btn.label }); }}
                       className="rounded-full border border-[#25D366]/60 bg-[#25D366]/10 px-4 py-2.5 text-sm font-medium text-[#4AE381] transition hover:bg-[#25D366]/20"
                     >
                       {btn.label}

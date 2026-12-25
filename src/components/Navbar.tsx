@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { LogoWithName } from "@/components/Logo";
 import { useServices } from "@/lib/useServices";
-import { waLink } from "@/lib/business";
+import { demoLink } from "@/lib/demoLink";
 import { trackEvent } from "@/lib/analytics";
 
 const NAV_LINKS = [
@@ -54,7 +54,7 @@ export function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled
           ? "border-b border-white/10 bg-ink/85 backdrop-blur-xl"
-          : "bg-transparent"
+          : "bg-ink"
       }`}
     >
       <nav
@@ -137,13 +137,13 @@ export function Navbar() {
 
         <div className="hidden lg:block">
           <a
-            href={waLink()}
+            href={demoLink(location.pathname)}
             target="_blank"
             rel="noreferrer"
-            className="btn-primary !px-5 !py-2.5"
+            className="inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-stone-200"
             onClick={() => trackEvent("whatsapp_click", { location: "header" })}
           >
-            Get a Free Demo
+            Free WhatsApp demo
           </a>
         </div>
 
@@ -215,7 +215,7 @@ export function Navbar() {
               </Link>
             ))}
             <a
-              href={waLink()}
+              href={demoLink(location.pathname)}
               target="_blank"
               rel="noreferrer"
               className="btn-primary mt-3"
@@ -223,7 +223,7 @@ export function Navbar() {
                 trackEvent("whatsapp_click", { location: "mobile_menu" })
               }
             >
-              Get a Free Demo
+              Free WhatsApp demo
             </a>
           </div>
         </div>
