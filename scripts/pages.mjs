@@ -43,7 +43,7 @@ function page(path, title, description, body) {
   writeFileSync(dir + "/index.html", out);
 }
 const industries = JSON.parse(readFileSync("src/data/industries.json", "utf8"));
-for (const [slug, name, title, q, flow, staff, metric, service] of industries) {
+for (const [slug, name, title, q, flow, staff, metric, service, serviceLabel = "Explore this service"] of industries) {
   page(
     "industries/" + slug,
     "Digital Marketing for " + name + " in Hyderabad | Arhan Digital",
@@ -52,7 +52,7 @@ for (const [slug, name, title, q, flow, staff, metric, service] of industries) {
       escape(title) +
       "</h1>" +
       [q, flow, staff, metric].map((x) => "<p>" + escape(x) + "</p>").join("") +
-      '<p><a href="/services/' + service + '">Explore this service</a></p>',
+      '<p><a href="/services/' + service + '">' + escape(serviceLabel) + '</a></p>',
   );
 }
 // Only include bundled guides and public CMS content available to the reader.

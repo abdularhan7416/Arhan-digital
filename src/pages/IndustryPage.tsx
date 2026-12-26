@@ -10,7 +10,7 @@ export default function IndustryPage() {
   return item ? <Guide item={item} /> : <NotFoundPage />;
 }
 function Guide({ item }: { item: string[] }) {
-  const [slug, name, title, question, flow, staff, metric, service] = item;
+  const [slug, name, title, question, flow, staff, metric, service, serviceLabel = "Explore this service"] = item;
   const path = "/industries/" + slug;
   useSeo({
     title:
@@ -56,7 +56,7 @@ function Guide({ item }: { item: string[] }) {
       </p>
       <div className="flex flex-wrap items-center gap-5">
         <Link className="underline" to={"/services/" + service}>
-          Explore this service
+          {serviceLabel}
         </Link>
         <Link className="underline" to="/contact">
           Request a call
