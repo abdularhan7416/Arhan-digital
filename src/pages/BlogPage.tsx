@@ -42,7 +42,7 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
         coverImage: post.cover_image,
         sections: [],
         related: [],
-      }))],
+      }))].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
       loading,
     };
   }
