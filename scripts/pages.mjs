@@ -74,12 +74,13 @@ if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY) {
           ARTICLES.some(a => a.slug === post.slug) || !Array.isArray(post.content) ||
           !post.content.every(section => Array.isArray(section?.body))) continue;
       ARTICLES.push({slug:post.slug, title:post.title, seoTitle:post.seo_title,
-        metaDescription:post.meta_description || post.title, sections:post.content});
+        metaDescription:post.meta_description || post.title, date:post.published_at, sections:post.content});
     }
   } catch {
     console.warn("CMS unavailable during build. Dynamic blog routes remain available.");
   }
 }
+ARTICLES.sort((a, b) => (Date.parse(b.date || "") || 0) - (Date.parse(a.date || "") || 0));
 // Prerender every other sitemap page so each has its own title, canonical and text.
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
 const { SERVICES } = await vite.ssrLoadModule("/src/data/services.ts");
