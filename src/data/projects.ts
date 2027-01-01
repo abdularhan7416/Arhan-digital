@@ -53,8 +53,8 @@ export const PROJECTS: Project[] = [
     category: 'Websites',
     industry: 'Hospitality Website',
     description:
-      'A hospitality website for a hotel in Chhattisgarh with room highlights and booking enquiry options.',
-    features: ['Room showcases', 'Booking enquiry flow', 'Gallery sections', 'Mobile-friendly layout'],
+      'A hospitality digital-experience demonstration showing how property information, room presentation and guest enquiry pathways can be brought into a clear, responsive website.',
+    features: ['Property and room presentation', 'Guest enquiry pathway', 'Visual content structure', 'Responsive experience'],
     url: 'https://hotel-temple-tree.vercel.app/',
     accent: 'from-amber-500 to-orange-500',
     kind: 'Client-style demo project',
@@ -101,8 +101,8 @@ export const PROJECTS: Project[] = [
     category: 'Websites',
     industry: 'Hotel Website',
     description:
-      'A hotel website for suites in Gachibowli, Hyderabad with room showcases and guest enquiry options.',
-    features: ['Suite showcases', 'Guest enquiry flow', 'Location details', 'Responsive design'],
+      'A multi-suite hospitality website demonstration focused on accommodation presentation, location information and a clear guest enquiry journey.',
+    features: ['Suite and accommodation presentation', 'Guest enquiry journey', 'Location and property information', 'Responsive design'],
     url: 'https://the-balcony-suites-gachibol1.vercel.app/',
     accent: 'from-indigo-400 to-brand-500',
     kind: 'Client-style demo project',
