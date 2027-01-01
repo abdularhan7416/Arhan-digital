@@ -35,9 +35,9 @@ export default function HomePage() {
       <Hero />
       <section className="bg-[#0d1527] py-16 text-white sm:py-24">
         <div className="container-shell">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">An integrated digital partner</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">Digital experiences that connect every part of the business.</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-white/60">From the first customer interaction to the systems your teams rely on, we bring digital platforms, automation and growth programmes into one coordinated approach.</p>
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">A connected digital partner</p>
+          <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">Digital experiences that connect every part of your organisation.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-white/60">From customer acquisition to internal operations, we align digital platforms, automation and growth programmes around your organisation’s priorities.</p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
               { title: "Attract demand", body: "Conversion-focused websites, technical SEO, content strategy, Google and Meta campaigns, AI video and branded creative." },
