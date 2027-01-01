@@ -22,13 +22,13 @@ export function Hero() {
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-3 rounded-full border border-brand-300/20 bg-brand-300/[0.07] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-200 sm:text-[11px]">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,.8)]" />
-            Digital platforms · AI automation · B2B growth
+            Digital marketing · Business automation · Growth systems
           </p>
           <h1 className="mt-7 max-w-3xl font-display text-[clamp(2.75rem,5.8vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-white">
-            Make your digital platforms, customer journeys and operations work as one.
+            Grow your business. Automate the busywork. Win more customers.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
-            Arhan Digital helps established organisations plan and deliver corporate digital experiences, connected business systems and practical automation. We focus on organisations managing multiple teams, locations, customer journeys or business systems, with scope and responsibilities agreed before delivery.
+            Arhan Digital helps ambitious local businesses, retail brands, gyms, clinics, hospitality businesses and B2B companies attract customers, improve follow-up and simplify daily operations through digital marketing, websites and practical AI automation.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/30 transition hover:-translate-y-0.5 hover:bg-brand-400" onClick={() => trackEvent("contact_visit", { location: "hero_strategy_call" })}>
@@ -42,15 +42,15 @@ export function Hero() {
             <div className="flex items-start gap-3">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
               <div>
-                <p className="text-xs font-semibold text-white/85">Clear project governance</p>
-                <p className="mt-1 text-xs leading-5 text-white/45">Defined scope, owners and milestones.</p>
+                <p className="text-xs font-semibold text-white/85">Built around your business</p>
+                <p className="mt-1 text-xs leading-5 text-white/45">The right mix of marketing and automation.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <Workflow className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
               <div>
-                <p className="text-xs font-semibold text-white/85">Designed to work together</p>
-                <p className="mt-1 text-xs leading-5 text-white/45">Platforms, teams and workflows connected.</p>
+                <p className="text-xs font-semibold text-white/85">From enquiry to repeat customer</p>
+                <p className="mt-1 text-xs leading-5 text-white/45">Connected customer journeys and follow-ups.</p>
               </div>
             </div>
           </div>
@@ -62,8 +62,8 @@ export function Hero() {
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-300">How we work</p>
-                <h2 className="mt-2 font-display text-xl font-semibold text-white sm:text-2xl">A connected digital operating model</h2>
-                <p className="mt-2 max-w-sm text-xs leading-5 text-white/50">A coordinated approach to platforms, workflows and growth—planned around your organisation.</p>
+                <h2 className="mt-2 font-display text-xl font-semibold text-white sm:text-2xl">A connected growth system</h2>
+                <p className="mt-2 max-w-sm text-xs leading-5 text-white/50">A practical system for attracting, converting and retaining customers.</p>
               </div>
               <span className="rounded-lg border border-emerald-300/20 bg-emerald-300/[0.08] px-2.5 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-200">Discovery-led</span>
             </div>
@@ -85,7 +85,7 @@ export function Hero() {
             </div>
 
             <div className="mt-4 rounded-xl border border-brand-300/15 bg-gradient-to-br from-brand-400/[0.11] to-cyan-300/[0.04] p-4">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-200">From first interaction to management insight</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-200">From first click to loyal customer</p>
               <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] font-medium text-white/70 sm:text-xs">
                 <span className="rounded-md border border-white/10 bg-white/[0.05] px-2.5 py-2">Customer</span>
                 <span className="text-brand-300">→</span>
@@ -103,7 +103,7 @@ export function Hero() {
 
       <div className="relative border-t border-white/10 bg-white/[0.025]">
         <div className="container-shell flex flex-col gap-3 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-medium tracking-wide text-white/55">Digital platforms, connected operations and measurable growth—planned around your organisation.</p>
+          <p className="font-medium tracking-wide text-white/55">Digital marketing, websites and customer automation for ambitious businesses.</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-white/70">
             <Link to="/services" className="hover:text-white">Capabilities ↗</Link>
             <Link to="/portfolio" className="hover:text-white">Selected work ↗</Link>
