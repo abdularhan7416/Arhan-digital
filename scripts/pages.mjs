@@ -93,7 +93,7 @@ const list = (heading, items) =>
   items?.length ? "<h2>" + heading + "</h2><ul>" + items.map((x) => "<li>" + escape(x) + "</li>").join("") + "</ul>" : "";
 const link = (href, text) => '<li><a href="' + href + '">' + escape(text) + "</a></li>";
 const serviceLinks = "<ul>" +
-  SERVICES.map((s) => link("/services/" + s.slug, s.name)).join("") + "</ul>";
+  SERVICES.filter((s) => s.slug !== "reviewqr").map((s) => link("/services/" + s.slug, s.name)).join("") + "</ul>";
 const articleLinks = "<ul>" + ARTICLES.map((a) => link("/blog/" + a.slug, a.title)).join("") + "</ul>";
 // Keep these titles and descriptions the same as each page's useSeo() call.
 const seo = {
@@ -102,7 +102,7 @@ const seo = {
   "ai-video-creation": ["AI Video & Creative Production for Brands | Arhan Digital", "AI-assisted promotional video, explainers, voiceovers, Canva design systems and channel-ready campaign creative."],
 };
 const serviceSeo = JSON.parse(readFileSync("src/data/serviceSeo.json", "utf8"));
-for (const s of SERVICES) {
+for (const s of SERVICES.filter((s) => s.slug !== "reviewqr")) {
   const targeted = serviceSeo[s.slug];
   const [title, description] = targeted ? [targeted.title, targeted.description] : seo[s.slug] || [s.name + " | Arhan Digital", s.description];
   const heading = targeted?.heading || s.name;
