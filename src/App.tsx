@@ -1,5 +1,6 @@
 import PayInvoice from "@/pages/PayInvoice";
 import IndiaPage from "@/pages/IndiaPage";
+import HyderabadPage from "@/pages/HyderabadPage";
 import IndustryPage from "@/pages/IndustryPage";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
@@ -48,6 +49,7 @@ export default function App() {
                   <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/digital-marketing-agency-india" element={<IndiaPage />} />
+                    <Route path="/digital-marketing-agency-hyderabad" element={<HyderabadPage />} />
                     <Route path="/services" element={<ServicesPage />} />
                     <Route
                       path="/services/ai-video-creation"
