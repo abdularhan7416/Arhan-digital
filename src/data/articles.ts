@@ -7,7 +7,8 @@ export interface ArticleSection {
 export interface Article {
   slug: string;
   title: string;
-  seoTitle?: string; metaDescription: string;
+  seoTitle?: string;
+  metaDescription: string;
   category: string;
   date: string;
   readingTime: string;
@@ -29,238 +30,139 @@ export const BLOG_CATEGORIES = [
 
 export const ARTICLES: Article[] = [
   {
-    slug: 'whatsapp-automation-restaurants',
-    title: 'How WhatsApp Automation Can Help Restaurants Handle Customer Enquiries',
-    metaDescription:
-      'Learn how WhatsApp automation helps restaurants answer menu requests, table enquiries and reservation questions instantly — even outside opening hours.',
-    category: 'WhatsApp Automation',
-    date: '2025-11-18',
-    readingTime: '5 min read',
-    author: 'Syed Abdul Rahman',
-    excerpt:
-      'Most restaurant enquiries arrive on WhatsApp when the front desk is busy. Automation can answer the common ones instantly and pass the rest to your team.',
+    slug: 'enterprise-ai-workflow-automation-roadmap',
+    title: 'Enterprise AI Workflow Automation: A Practical Roadmap for Operations Leaders',
+    seoTitle: 'Enterprise AI Workflow Automation: Strategy, Governance & Implementation',
+    metaDescription: 'A practical guide to identifying, integrating and governing AI workflow automation across enterprise teams, with measurable outcomes and human oversight.',
+    category: 'Business Automation',
+    date: '2027-01-01',
+    readingTime: '8 min read',
+    author: 'Arhan Digital',
+    excerpt: 'Successful enterprise automation starts with process clarity, reliable integrations and governance—not with adding an AI tool to every team.',
     sections: [
-      {
-        id: 'the-problem',
-        heading: 'The everyday enquiry problem',
-        body: [
-          'Restaurants receive the same questions again and again: "Can you share your menu?", "Do you have a table for four tonight?", "Where are you located?" Each one arrives on WhatsApp, often during peak service when staff are busy with guests in the room.',
-          'When replies take too long, customers simply call the next restaurant on their list. The food and service may be excellent, but the enquiry was lost before anyone saw it.',
-        ],
-      },
-      {
-        id: 'what-automation-does',
-        heading: 'What WhatsApp automation actually does',
-        body: [
-          'An automated WhatsApp workflow greets the customer the moment they message your business number. It can share a digital menu, present buttons like "View Menu", "Book a Table" or "Get Directions", and collect the customer\'s name, party size and preferred time.',
-          'The enquiry is saved into a Google Sheet or simple dashboard, and a notification can be sent to the owner by email or WhatsApp. If a question needs a human — a large banquet request, for example — the conversation is handed over to a staff member.',
-        ],
-      },
-      {
-        id: 'practical-example',
-        heading: 'A practical example',
-        body: [
-          'A customer messages at 9 pm asking about a table. The automation replies instantly with a welcome message and three buttons. The customer taps "Book a Table", chooses a time from the options, and their name and phone number are captured.',
-          'The next morning, the owner opens the sheet and sees last night\'s enquiries — including one large party request that gets a personal follow-up call. Nothing was written down on paper, and nothing was missed.',
-        ],
-      },
-      {
-        id: 'getting-started',
-        heading: 'Getting started',
-        body: [
-          'Start with the three or four questions your staff answer most often. Build the automated flow around those, add your digital menu, and connect enquiry collection to a sheet you already check.',
-          'Arhan Digital sets up WhatsApp automation for restaurants, cafés and hotels using tools such as Pabbly Chatflow, ManyChat and n8n. If you want to see how this would look for your restaurant, request a free 5-minute demo and we will show you a working example with your own menu content.',
-        ],
-      },
+      { id: 'why-automation', heading: 'Why enterprise automation programmes stall', body: [
+        'Large organisations rarely have a shortage of software. The difficulty is that customer requests, approvals, sales records, support conversations and operational data are spread across systems that were introduced at different times. Teams bridge the gaps manually, often through spreadsheets, inbox rules and repeated data entry.',
+        'Automating a fragmented process without understanding it can make the fragmentation faster. A sustainable programme first identifies where work waits, where information is re-entered, which decisions require judgement and which hand-offs create avoidable delays.'
+      ]},
+      { id: 'choose-processes', heading: 'Choose the right workflows first', body: [
+        'Start with workflows that are frequent, rules-based and measurable. Examples include enquiry routing, document classification, lead assignment, internal notifications, approval reminders, report preparation and customer follow-up. Prioritise processes where teams can clearly describe the trigger, required information, decision rules, owner and successful end state.',
+        'Score each candidate against business impact, volume, exception rate, integration complexity, data sensitivity and operational risk. A high-volume process with stable rules may be a better first project than a highly visible but unpredictable workflow.'
+      ]},
+      { id: 'architecture', heading: 'Design integrations around the existing environment', body: [
+        'Map the systems involved before selecting an automation platform. Identify the system of record for each data type, the APIs or approved connectors available, authentication requirements, rate limits and failure behaviour. Avoid creating a second unofficial customer database in a spreadsheet when the CRM is meant to remain authoritative.',
+        'Use explicit data contracts, validation, idempotency and retry handling. Log each run with a traceable identifier, record failures for review and define a safe manual fallback. AI components should be constrained to tasks they can perform reliably, with confidence thresholds and human review for ambiguous or consequential decisions.'
+      ]},
+      { id: 'governance', heading: 'Build governance and human oversight into the workflow', body: [
+        'Set access by role and give integrations only the permissions they need. Decide what information may be sent to AI services, how long logs are retained, who can inspect outputs and how incidents are escalated. Sensitive decisions—such as financial approvals, employment decisions or regulated customer advice—need appropriate human control and domain review.',
+        'Document ownership, monitoring responsibilities, change approval, vendor dependencies and rollback steps. A workflow is not production-ready merely because a successful test ran once; it needs an accountable owner and an operating model.'
+      ]},
+      { id: 'measure', heading: 'Measure outcomes beyond the number of automations', body: [
+        'Agree a baseline before launch. Depending on the workflow, useful measures include time to first response, processing time, manual touches per case, rework rate, exception rate, completion rate and cost per completed transaction. Measure quality as well as speed so that faster processing does not hide more errors.',
+        'Roll out in stages: map the process, validate data and access, prototype with representative cases, run a controlled pilot, train users and monitor performance after launch. Expand only when the pilot demonstrates dependable results. Arhan Digital helps organisations assess workflows, connect business systems and plan practical automation programmes around existing operations.'
+      ]}
     ],
-    related: ['instagram-dm-automation-leads', 'local-business-website'],
+    related: ['crm-integration-strategy-multi-team-organisations', 'enterprise-digital-experience-website-architecture']
   },
   {
-    slug: 'local-business-website',
-    title: 'Why Local Businesses Need a Professional Website',
-    metaDescription:
-      'A professional website helps local businesses build trust, appear on Google and turn searches into enquiries. Here is what a good small business website includes.',
-    category: 'Local SEO',
-    date: '2025-11-25',
-    readingTime: '5 min read',
-    author: 'Syed Abdul Rahman',
-    excerpt:
-      'Customers judge a local business within seconds of opening its website. Here is what separates a professional presence from a forgotten one.',
+    slug: 'crm-integration-strategy-multi-team-organisations',
+    title: 'CRM Integration Strategy for Multi-Team Organisations',
+    seoTitle: 'CRM Integration Strategy for Multi-Team Organisations | Arhan Digital',
+    metaDescription: 'Learn how to connect CRM, marketing, sales and support systems with clear data ownership, integration governance and reporting for multi-team organisations.',
+    category: 'CRM & Data',
+    date: '2027-01-01',
+    readingTime: '7 min read',
+    author: 'Arhan Digital',
+    excerpt: 'A CRM becomes more valuable when teams share reliable customer context and clear hand-offs across the full lifecycle.',
     sections: [
-      {
-        id: 'first-impressions',
-        heading: 'Your website is your first impression',
-        body: [
-          'Before a customer visits your shop, restaurant or clinic, they usually check your website — or discover you do not have one. An outdated or missing website quietly sends the message that the business is not active.',
-          'A clean, fast, mobile-friendly website does the opposite: it shows your services, your location and your reviews in seconds, and gives the customer a clear next step — call, WhatsApp or fill a form.',
-        ],
-      },
-      {
-        id: 'what-included',
-        heading: 'What a good small business website includes',
-        body: [
-          'The essentials have not changed: a clear description of what you do, your service list or menu, photos, opening hours, location with a map, and one obvious way to contact you. WhatsApp integration matters especially in India — many customers prefer messaging to calling.',
-          'Behind the scenes, the site should load quickly on mobile data, display properly on every screen size, and include basic on-page SEO so Google can understand what your business offers and where it is located.',
-        ],
-      },
-      {
-        id: 'beyond-brochure',
-        heading: 'A website that works, not just a brochure',
-        body: [
-          'Modern websites can do more than display information. A contact form can save enquiries to a sheet and notify you instantly. A WhatsApp button can open a pre-filled message. A QR feedback system can collect customer opinions after a visit.',
-          'These small systems turn a static website into a working part of the business — one that collects enquiries while you focus on customers in front of you.',
-        ],
-      },
-      {
-        id: 'next-step',
-        heading: 'The next step',
-        body: [
-          'If your website has not been updated in years, or you rely only on social media profiles, you are easier to replace than you think. A professional website is usually the fastest upgrade a local business can make.',
-          'Arhan Digital builds websites for restaurants, gyms, salons, clinics, hotels and other local businesses. Explore our work to see examples, or request a free demo to discuss your business.',
-        ],
-      },
+      { id: 'fragmented-data', heading: 'The cost of fragmented customer information', body: [
+        'As an organisation grows, different teams often adopt tools to solve immediate needs: marketing captures campaign responses, sales manages opportunities, support tracks cases and finance maintains billing records. Without an integration plan, the same organisation can end up with duplicate contacts, inconsistent account names and conflicting reports.',
+        'The result is not simply untidy data. It affects follow-up, forecasting, customer experience and management decisions. A salesperson may not see an open support issue; a service team may not know what was promised during the sales process.'
+      ]},
+      { id: 'data-model', heading: 'Define the customer data model before connecting tools', body: [
+        'Agree on core entities such as organisations, contacts, leads, opportunities, products, cases and activities. Define unique identifiers, required fields, naming conventions, ownership and lifecycle stages. Decide which system is authoritative for each field and how duplicate records will be reconciled.',
+        'Do not assume every tool should write to every other tool. Point-to-point connections can become difficult to maintain. Prefer a documented integration layer or controlled event-driven pattern where it fits the organisation’s architecture.'
+      ]},
+      { id: 'handoffs', heading: 'Make cross-team hand-offs explicit', body: [
+        'A useful integration moves the work forward, not just the data. When a lead meets an agreed qualification rule, the CRM can assign an owner and create a follow-up task. When an opportunity closes, the relevant customer and delivery context can be made available to onboarding. When a support case reaches a defined threshold, the account owner can be notified.',
+        'Each hand-off needs a trigger, accountable owner, required context, service expectation and exception path. Include duplicate-event handling and make it easy for staff to see whether an integration succeeded.'
+      ]},
+      { id: 'security', heading: 'Protect access and data quality', body: [
+        'Use least-privilege service accounts, managed secrets and approved authentication methods. Restrict personal data to teams that need it, define retention rules and ensure audit logs capture important changes. Test access boundaries as carefully as the happy path.',
+        'Monitor failed syncs, stale records, duplicate creation and API limit errors. Reconciliation reports help teams identify records that did not move correctly between systems. Keep a documented recovery procedure so a temporary outage does not become permanent data loss.'
+      ]},
+      { id: 'roadmap', heading: 'A phased CRM integration roadmap', body: [
+        'Begin with a current-state inventory and a small set of high-value journeys. Establish the data model, map the systems of record, prioritise integrations and agree success measures. Pilot with one business unit or process before expanding across departments.',
+        'Track adoption, data completeness, hand-off time, duplicate rate and reporting consistency. The right CRM architecture is the one that supports the organisation’s operating model and can be maintained—not the one with the largest number of connectors. Arhan Digital helps teams assess integration requirements and connect customer operations with clear ownership and documentation.'
+      ]}
     ],
-    related: ['whatsapp-automation-restaurants', 'qr-feedback-systems'],
+    related: ['enterprise-ai-workflow-automation-roadmap', 'enterprise-digital-experience-website-architecture']
   },
   {
-    slug: 'instagram-dm-automation-leads',
-    title: 'How Instagram DM Automation Helps Manage Leads',
-    metaDescription:
-      'Instagram comments and DMs are full of hidden enquiries. Learn how DM automation turns comments, story replies and messages into organized business leads.',
-    category: 'Instagram Automation',
-    date: '2025-12-02',
-    readingTime: '4 min read',
-    author: 'Syed Abdul Rahman',
-    excerpt:
-      '"Price please", "DM sent", "Interested" — Instagram enquiries are easy to miss. Automation captures them the moment they happen.',
+    slug: 'enterprise-digital-experience-website-architecture',
+    title: 'Enterprise Website Architecture: Building Digital Experiences That Scale',
+    seoTitle: 'Enterprise Website Architecture & Digital Experience Strategy',
+    metaDescription: 'A guide to scalable enterprise website architecture, multi-brand governance, accessibility, performance, analytics and conversion measurement.',
+    category: 'Digital Experience',
+    date: '2027-01-01',
+    readingTime: '8 min read',
+    author: 'Arhan Digital',
+    excerpt: 'Enterprise websites need more than a polished homepage: they need a maintainable architecture for content, teams, integrations and measurable journeys.',
     sections: [
-      {
-        id: 'hidden-leads',
-        heading: 'Enquiries hidden in comments and DMs',
-        body: [
-          'On a typical business Instagram post, the comment section fills with "Price?", "Interested", "Share details" — and story replies ask the same questions privately. Replying to each one manually is slow, and missing them means the customer moves on.',
-          'Instagram DM automation watches for keywords in comments and messages, then sends an automatic reply: product details, price ranges, booking links or a WhatsApp redirect for serious enquiries.',
-        ],
-      },
-      {
-        id: 'how-it-works',
-        heading: 'How a typical flow works',
-        body: [
-          'A customer comments "PRICE" on a product post. Within seconds, automation sends the comment a reply like "Details sent to your DM" and delivers a direct message with the information, plus a button to continue on WhatsApp.',
-          'The enquiry is logged with the customer\'s username and the keyword they used. Story replies can trigger the same flows, so a simple "MENU" reply to a story returns the menu link instantly.',
-        ],
-      },
-      {
-        id: 'human-handover',
-        heading: 'Automation plus the human touch',
-        body: [
-          'Automation answers the repetitive 80 percent; your team handles the conversations that matter. When an enquiry is serious — a bulk order, a booking with a date — the flow hands the conversation to a person with all the context already collected.',
-          'Tools like ManyChat make this possible for Instagram business accounts without any coding.',
-        ],
-      },
-      {
-        id: 'start',
-        heading: 'Start with one keyword',
-        body: [
-          'You do not need to automate everything on day one. Pick your most common question, set up one keyword flow, and measure how many enquiries you stop missing.',
-          'Arhan Digital sets up Instagram automation for businesses of every size. Ask for a free demo and we will show you a live example built around your content.',
-        ],
-      },
+      { id: 'beyond-redesign', heading: 'Treat a website programme as an operating capability', body: [
+        'For a growing organisation, a website may serve multiple audiences, business units, brands, regions and customer journeys. A visual refresh alone will not solve unclear ownership, duplicated content, slow approvals or disconnected enquiry handling.',
+        'Start by identifying the audiences and tasks the site must support. Map the journeys from discovery to evaluation, enquiry, onboarding or service. Connect each page to a business purpose and a measurable next step.'
+      ]},
+      { id: 'architecture', heading: 'Plan the architecture around content and governance', body: [
+        'Define reusable page templates, content types, navigation rules, metadata fields and approval workflows. For multi-brand or multi-region environments, decide what should be shared and what must remain distinct. Establish clear ownership for publishing, legal review, accessibility checks and content retirement.',
+        'Choose a CMS and front-end architecture based on editorial needs, integration requirements, security, performance and internal capability. Avoid unnecessary complexity: the best architecture is one the organisation can operate and evolve.'
+      ]},
+      { id: 'integrations', heading: 'Connect the website to the wider business', body: [
+        'Forms, event registrations, resource downloads and product enquiries should route to the correct systems with consent and context intact. Define field validation, spam controls, routing rules, confirmation messages and failure alerts. Make sure teams know who owns each incoming request.',
+        'Integrations with CRM, analytics, marketing platforms, customer portals and support systems should be documented and tested. Do not collect more personal information than the journey requires, and make privacy information easy to find.'
+      ]},
+      { id: 'quality', heading: 'Build for performance, accessibility and discoverability', body: [
+        'Establish performance budgets for key templates and test representative pages on mobile devices and realistic network conditions. Optimise images, fonts, scripts and third-party tags. Monitor Core Web Vitals in the field rather than relying only on a single laboratory score.',
+        'Use semantic headings, keyboard-accessible navigation, visible focus states, descriptive link text and suitable colour contrast. Give every important page a unique title and description, a canonical URL and useful internal links. Structured data should describe real entities and services accurately; it is not a substitute for useful content.'
+      ]},
+      { id: 'measurement', heading: 'Measure journeys, not vanity metrics', body: [
+        'Track meaningful events such as qualified form submissions, resource requests, demo bookings, portal logins and progression to the next stage. Connect analytics to CRM outcomes where consent and data policies allow, and agree how attribution will be interpreted.',
+        'Launch with a governance plan, a content owner, a release process and a backlog for continuous improvement. Arhan Digital works with organisations on conversion-focused websites, connected digital experiences and the operational systems behind them.'
+      ]}
     ],
-    related: ['whatsapp-automation-restaurants', 'ai-videos-promote-business'],
+    related: ['crm-integration-strategy-multi-team-organisations', 'enterprise-technical-seo-multi-location-brands']
   },
   {
-    slug: 'ai-videos-promote-business',
-    title: 'How AI-Generated Videos Can Promote Your Business',
-    metaDescription:
-      'AI-assisted video production makes professional promotional content affordable for small businesses. Here is how AI videos, avatars and voiceovers work in practice.',
-    category: 'AI Tools',
-    date: '2025-12-09',
-    readingTime: '4 min read',
-    author: 'Syed Abdul Rahman',
-    excerpt:
-      'Short vertical video is where customers are. AI tools make it possible for small businesses to publish professional reels without a production budget.',
+    slug: 'enterprise-technical-seo-multi-location-brands',
+    title: 'Technical SEO for Multi-Location and Multi-Brand Organisations',
+    seoTitle: 'Technical SEO for Multi-Location Organisations: A Practical Framework',
+    metaDescription: 'A technical SEO framework for organisations managing multiple locations, brands or service lines: site architecture, indexation, structured data and governance.',
+    category: 'Search & Growth',
+    date: '2027-01-01',
+    readingTime: '7 min read',
+    author: 'Arhan Digital',
+    excerpt: 'Multi-location SEO requires consistent technical foundations, differentiated local information and a governance model that prevents duplicate or thin pages.',
     sections: [
-      {
-        id: 'why-video',
-        heading: 'Why short video, why now',
-        body: [
-          'Instagram Reels and YouTube Shorts are where local customers discover new businesses. A 20-second vertical video of your dish, room, service or product communicates more than a photo gallery ever could.',
-          'The obstacle was always production cost. AI-assisted tools have changed that: scripts, voiceovers, avatars, captions and editing can now be produced quickly and affordably.',
-        ],
-      },
-      {
-        id: 'what-is-possible',
-        heading: 'What AI video can do for a small business',
-        body: [
-          'A restaurant can publish a weekly reel of its specials with a professional voiceover in any language. A clinic can explain a service with a clean AI avatar presenter. A real estate agency can turn property photos into a narrated walkthrough with captions and background music.',
-          'Scripts and subtitles make the content accessible, and multilingual voiceovers let the same video serve customers in English, Hindi, Telugu and beyond.',
-        ],
-      },
-      {
-        id: 'quality-matters',
-        heading: 'AI is the tool, not the strategy',
-        body: [
-          'The businesses that win with AI video still start with a clear message: what the customer should feel, know and do after watching. AI accelerates production; the brief, the script and the brand story still need a human.',
-          'That is the right way to use these tools — professional output, guided by someone who understands your business and your customers.',
-        ],
-      },
-      {
-        id: 'start',
-        heading: 'Getting started',
-        body: [
-          'Begin with one video: your most-asked-about product or service, in a 9:16 vertical format, with captions. Publish it, watch how customers respond, and build from there.',
-          'Arhan Digital creates AI-assisted promotional videos, reels and advertisements for businesses across industries. Request a sample video concept for your business in a free demo.',
-        ],
-      },
+      { id: 'complexity', heading: 'Why multi-location SEO needs governance', body: [
+        'Organisations with multiple branches, regions or brands often publish location pages at scale. If those pages repeat the same copy with only a city name changed, they add little value for users and can create indexation and quality problems.',
+        'A sustainable programme begins with a clear site structure, a reliable source for location data and rules for deciding which pages deserve to be indexed.'
+      ]},
+      { id: 'architecture', heading: 'Design a crawlable site architecture', body: [
+        'Use logical navigation and descriptive URLs that reflect the relationship between the organisation, its services and locations. Ensure important pages are reachable through internal links rather than relying only on XML sitemaps. Keep canonical tags consistent and avoid unnecessary parameter variations.',
+        'Create XML sitemaps that contain canonical, indexable URLs and update them when pages are published or removed. Use robots.txt to manage crawling—not to hide pages that should be removed from search results.'
+      ]},
+      { id: 'unique-content', heading: 'Make location pages genuinely useful', body: [
+        'Each indexable location page should provide accurate, location-specific information: services actually available there, address and contact details, relevant staff or facilities, accessibility information, opening details where applicable and a clear way to enquire. Do not invent branch details or publish pages for locations that are not operational.',
+        'Where several locations share the same service information, use a common template but add substantive local details. Consolidate pages that do not serve a distinct search or customer need.'
+      ]},
+      { id: 'structured-data', heading: 'Use structured data carefully', body: [
+        'Choose schema types that match the real organisation and page. Organisation markup can describe the parent brand, while a genuine physical branch may warrant an appropriate local business subtype. Service and Article markup should reflect visible page content.',
+        'Keep names, addresses, phone numbers and URLs consistent with the page and trusted business records. Validate markup and treat structured data as machine-readable context—not a shortcut to rankings or guaranteed rich results.'
+      ]},
+      { id: 'operations', heading: 'Create an ongoing technical SEO operating model', body: [
+        'Monitor index coverage, crawl errors, redirects, broken internal links, duplicate titles, canonical conflicts, sitemap freshness and field Core Web Vitals. Set owners for location data changes, new branch launches, site migrations and content reviews.',
+        'Prioritise issues by business impact and affected URLs. A controlled release process with staging checks, redirect mapping and post-launch monitoring reduces the risk of losing organic visibility during redesigns. Arhan Digital helps organisations improve technical foundations, content architecture and search measurement across complex digital properties.'
+      ]}
     ],
-    related: ['instagram-dm-automation-leads', 'local-business-website'],
-  },
-  {
-    slug: 'qr-feedback-systems',
-    title: 'How QR Feedback Systems Help Business Owners Understand Customers',
-    metaDescription:
-      'QR code feedback systems let customers share their experience in seconds and give business owners a private dashboard of ratings, comments and trends.',
-    category: 'Customer Feedback',
-    date: '2025-12-15',
-    readingTime: '4 min read',
-    author: 'Syed Abdul Rahman',
-    excerpt:
-      'Most customers never tell you what they thought — they just never come back. A QR feedback system gives them a 30-second way to be heard.',
-    sections: [
-      {
-        id: 'silent-problem',
-        heading: 'The silent, unhappy customer',
-        body: [
-          'For every customer who complains, many more simply say nothing and do not return. Traditional feedback — comment boxes, long surveys, follow-up calls — asks too much effort from someone who is already walking out the door.',
-          'A QR feedback system removes the friction. The customer scans a code on the table, the receipt or the reception desk, taps a star rating, optionally adds a comment, and is done in under a minute.',
-        ],
-      },
-      {
-        id: 'what-owner-sees',
-        heading: 'What the owner sees',
-        body: [
-          'Every scan lands in a private dashboard: ratings over time, category-based feedback such as food, service or cleanliness, and individual comments you can read and act on.',
-          'Patterns become visible quickly. A run of three-star ratings mentioning "slow service at dinner" is something you can actually fix — something you would never have learned from silent customers.',
-        ],
-      },
-      {
-        id: 'honest-feedback',
-        heading: 'Honest feedback, fair treatment',
-        body: [
-          'A well-designed feedback system keeps private comments private and treats every customer the same. Good and bad experiences reach you directly, without the distortion of public review pressure.',
-          'If you also want happy customers to post public reviews, the fair approach is to offer the same optional public review link to every customer — never filtering by rating.',
-        ],
-      },
-      {
-        id: 'reviewqr',
-        heading: 'ReviewQR — our own feedback product',
-        body: [
-          'This is exactly why we built ReviewQR: unique QR codes for your business, a mobile-friendly feedback form, star ratings, category comments and a private analytics dashboard for the owner.',
-          'You can try the live demo with sample data at reviewqr-five.vercel.app/demo, or read more on our ReviewQR page and ask us anything on WhatsApp.',
-        ],
-      },
-    ],
-    related: ['local-business-website', 'whatsapp-automation-restaurants'],
-  },
+    related: ['enterprise-digital-experience-website-architecture', 'enterprise-ai-workflow-automation-roadmap']
+  }
 ];
