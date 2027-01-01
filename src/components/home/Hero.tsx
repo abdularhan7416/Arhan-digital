@@ -25,10 +25,10 @@ export function Hero() {
             Digital platforms · Automation · Growth
           </p>
           <h1 className="mt-7 max-w-3xl font-display text-[clamp(2.75rem,5.8vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-white">
-            Connect your digital presence, customer journeys and business operations.
+            Make your digital platforms, customer journeys and operations work as one.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
-            Arhan Digital works with business leaders to plan and deliver corporate websites, connected customer systems and practical automation. Every engagement starts with your goals, existing tools and a clearly defined scope.
+            Arhan Digital helps established organisations plan and deliver corporate digital experiences, connected business systems and practical automation. We align the work to your operating environment, stakeholders and measurable priorities—with scope and responsibilities agreed before delivery.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/30 transition hover:-translate-y-0.5 hover:bg-brand-400" onClick={() => trackEvent("contact_visit", { location: "hero_strategy_call" })}>
@@ -103,7 +103,7 @@ export function Hero() {
 
       <div className="relative border-t border-white/10 bg-white/[0.025]">
         <div className="container-shell flex flex-col gap-3 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-medium tracking-wide text-white/55">A practical digital partner for business-critical work.</p>
+          <p className="font-medium tracking-wide text-white/55">Digital platforms, connected operations and measurable growth—planned around your organisation.</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-white/70">
             <Link to="/services" className="hover:text-white">Capabilities ↗</Link>
             <Link to="/portfolio" className="hover:text-white">Selected work ↗</Link>
