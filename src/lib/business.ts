@@ -6,7 +6,6 @@ export const BUSINESS = {
   founder: 'Syed Abdul Rahman',
   role: 'Founder | Digital Technology & Growth',
   location: 'Hyderabad, Telangana, India',
-  email: 'abdularhan7416@gmail.com',
   phoneDisplay: '+91 63052 76876',
   phoneRaw: '+916305276876',
   whatsappNumber: '916305276876',
@@ -41,7 +40,6 @@ export const waMessage = (kind: WhatsAppKind = 'general', extra?: string) => {
 };
 
 export const telLink = `tel:${BUSINESS.phoneRaw}`;
-export const mailLink = `mailto:${BUSINESS.email}`;
 
 export const waLink = (message?: string) =>
   message
