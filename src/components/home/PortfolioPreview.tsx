@@ -6,9 +6,9 @@ import { trackEvent } from '@/lib/analytics';
 
 export function PortfolioPreview() {
   const featured = usePortfolioProjects()
-    .map(project => ({ project, priority: /hotel|resort|hospitality|restaurant|bistro|café/i.test(project.industry + ' ' + project.name) ? 1 : 0 }))
+     .map(project => ({ project, priority: /hotel|resort|hospitality/i.test(project.industry + ' ' + project.name) ? 1 : 0 }))
     .sort((a, b) => b.priority - a.priority)
-    .slice(0, 3).map(item => item.project);
+    .slice(0, 2).map(item => item.project);
 
   return (
     <section className="py-14 sm:py-20" aria-label="Our portfolio">
