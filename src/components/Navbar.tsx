@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { LogoWithName } from "@/components/Logo";
 import { useServices } from "@/lib/useServices";
-import { demoLink } from "@/lib/demoLink";
 import { trackEvent } from "@/lib/analytics";
 
 const NAV_LINKS = [
@@ -138,13 +137,13 @@ export function Navbar() {
 
         <div className="hidden lg:block">
           <a
-            href={demoLink(location.pathname)}
+            href="/contact"
             target="_blank"
             rel="noreferrer"
             className="inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-stone-200"
-            onClick={() => trackEvent("whatsapp_click", { location: "header" })}
+            onClick={() => trackEvent("contact_visit", { location: "header_strategy_call" })}
           >
-            WhatsApp demo
+            Book a strategy call
           </a>
         </div>
 
@@ -222,7 +221,7 @@ export function Navbar() {
               rel="noreferrer"
               className="btn-primary mt-3"
               onClick={() =>
-                trackEvent("whatsapp_click", { location: "mobile_menu" })
+                trackEvent("contact_visit", { location: "mobile_menu_strategy_call" })
               }
             >
               WhatsApp demo
