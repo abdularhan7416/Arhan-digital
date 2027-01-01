@@ -1,5 +1,5 @@
 import agencyGuide from "@/data/agencyGuide.json";
-import { restaurantGuide } from "@/data/restaurantGuide";
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, Clock } from "lucide-react";
@@ -28,7 +28,7 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
 
   if (posts.length > 0) {
     return {
-      articles: [agencyGuide, restaurantGuide, ...posts.filter(post => (!post.published_at || Date.parse(post.published_at) <= Date.now()) && post.slug !== restaurantGuide.slug && post.slug !== agencyGuide.slug).map((post) => ({
+      articles: [agencyGuide, ...posts.filter(post => (!post.published_at || Date.parse(post.published_at) <= Date.now()) && post.slug !== agencyGuide.slug && !["hyderabad-restaurant-local-seo-whatsapp-bookings", "google-business-profile-optimization-hyderabad", "qr-feedback-systems", "what-a-good-small-business-website-includes"].includes(post.slug)).map((post) => ({
         slug: post.slug,
         title: post.title,
         metaDescription: "",
@@ -46,7 +46,7 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
       loading,
     };
   }
-  return { articles: [agencyGuide, restaurantGuide], loading };
+  return { articles: [agencyGuide], loading };
 }
 
 const CATEGORY_ACCENTS: Record<string, string> = {
@@ -120,7 +120,7 @@ export default function BlogPage() {
   useSeo({
     title: "Blog — Automation, Websites & Marketing Insights | Arhan Digital",
     description:
-      "Practical guides on WhatsApp automation, Instagram DM automation, AI videos, local SEO, business websites and customer feedback for small businesses.",
+      "Insights on enterprise digital experience, business automation, CRM, customer operations, search strategy and measurable growth.",
     path: "/blog",
     jsonLd: breadcrumbJsonLd([
       { name: "Home", path: "/" },
@@ -134,7 +134,7 @@ export default function BlogPage() {
         <Reveal>
           <p className="eyebrow">Blog</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Ideas to make your business work smarter
+            Perspectives on connected digital business.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
             Practical, honest guides on automation, websites, marketing and
