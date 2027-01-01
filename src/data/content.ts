@@ -9,8 +9,8 @@ export interface Package {
 export const PACKAGES: Package[] = [
   {
     id: "growth-foundation",
-    name: "Growth Foundation",
-    ideal: "For established teams that need a polished digital foundation and their first connected workflows.",
+    name: "Digital Infrastructure",
+    ideal: "For organisations strengthening their corporate digital presence and core customer journeys.",
     features: [
       "Discovery, growth goals and technical roadmap",
       "Up to 5 responsive website pages or equivalent landing-page scope",
@@ -24,8 +24,8 @@ export const PACKAGES: Package[] = [
   },
   {
     id: "growth-engine",
-    name: "Growth Engine",
-    ideal: "For scaling businesses connecting marketing, sales follow-up and management visibility.",
+    name: "Connected Growth Systems",
+    ideal: "For growing organisations connecting customer acquisition, sales operations and management visibility.",
     featured: true,
     features: [
       "Everything in Growth Foundation, expanded to agreed scope",
@@ -42,7 +42,7 @@ export const PACKAGES: Package[] = [
   {
     id: "enterprise-transformation",
     name: "Enterprise Transformation",
-    ideal: "For multi-team, multi-location or multi-service organisations that need a joined-up digital operating layer.",
+    ideal: "For multi-division, multi-location or complex organisations implementing a connected digital operating layer.",
     features: [
       "Business, customer-journey and systems architecture workshops",
       "Custom website or multi-section digital experience up to agreed scope",
@@ -59,8 +59,8 @@ export const PACKAGES: Package[] = [
 ];
 export const INDUSTRIES = [
   {
-    name: 'Restaurants & Cafés',
-    useCase: 'Automate menu sharing, table enquiries, customer feedback and frequently asked questions.',
+    name: 'Hospitality Groups',
+    useCase: 'Coordinate property discovery, group enquiries, guest communications and central reporting.',
   },
   {
     name: 'Hotels & Resorts',
@@ -71,12 +71,12 @@ export const INDUSTRIES = [
     useCase: 'Organize appointment requests, service information and opening hours. No sensitive medical information is collected.',
   },
   {
-    name: 'Salons & Beauty Studios',
-    useCase: 'Share service lists and prices, and collect appointment enquiries automatically.',
+    name: 'Manufacturing & Distribution',
+    useCase: 'Capture structured RFQs, route product enquiries and connect sales teams with operational data.',
   },
   {
-    name: 'Gyms & Fitness Centers',
-    useCase: 'Handle membership plan enquiries, free trial requests and location questions automatically.',
+    name: 'Retail & Multi-location Brands',
+    useCase: 'Connect campaign journeys, customer support and branch-level enquiry visibility.',
   },
   {
     name: 'Real Estate Agencies',
@@ -99,48 +99,48 @@ export const INDUSTRIES = [
     useCase: 'Present practice areas professionally and organize consultation requests.',
   },
   {
-    name: 'Local Businesses',
-    useCase: 'Get found on Google, look professional online and never miss a WhatsApp enquiry.',
+    name: 'Professional Services',
+    useCase: 'Present specialist capabilities and route consultation enquiries to the right team.',
   },
   {
-    name: 'Startups',
-    useCase: 'Launch fast with a landing page, automation and feedback systems without hiring a full team.',
+    name: 'Technology & SaaS',
+    useCase: 'Connect product education, demand generation, sales handover and customer lifecycle workflows.',
   },
 ];
 
 export const PROCESS_STEPS = [
-  { step: '01', title: 'Free Consultation', description: 'We understand your business, customers and challenges.' },
-  { step: '02', title: 'Personalized Demonstration', description: 'We show you a solution tailored to your business.' },
-  { step: '03', title: 'Strategy and Planning', description: 'We define the required features, timeline and cost.' },
-  { step: '04', title: 'Design and Development', description: 'We build your website, automation or marketing assets.' },
-  { step: '05', title: 'Testing and Launch', description: 'We test the solution and prepare it for use.' },
-  { step: '06', title: 'Support and Improvement', description: 'We provide agreed support and ongoing improvements.' },
+  { step: '01', title: 'Discovery & alignment', description: 'We understand business priorities, stakeholders, customers and operating constraints.' },
+  { step: '02', title: 'Solution architecture', description: 'We map the recommended experience, systems, integrations and delivery approach.' },
+  { step: '03', title: 'Scope & proposal', description: 'We document deliverables, dependencies, milestones, responsibilities and investment.' },
+  { step: '04', title: 'Implementation', description: 'We design, build and integrate the approved solution.' },
+  { step: '05', title: 'Quality assurance & launch', description: 'We test agreed scenarios, resolve defects and prepare a controlled launch.' },
+  { step: '06', title: 'Handover & optimisation', description: 'We document, train and support the team under the agreed service model.' },
 ];
 
 export const WHY_US = [
   {
     title: 'Direct communication with the founder',
-    description: 'You talk to Syed — the person actually building your solution — not a salesperson or account manager.',
+    description: 'You have direct access to the project lead and clear communication throughout the engagement.',
   },
   {
     title: 'Custom solutions for your business',
-    description: 'No cookie-cutter templates. Every website and workflow is built around your business, customers and goals.',
+    description: 'Solutions are scoped around your systems, teams, customers and business requirements.',
   },
   {
     title: 'Multiple digital services in one place',
-    description: 'Website, automation, SEO, marketing and video — one point of contact for your whole online presence.',
+    description: 'Digital platforms, business systems and growth execution coordinated through one delivery partner.',
   },
   {
     title: 'Modern AI and automation tools',
-    description: 'We work with current AI and automation platforms so your business benefits from the latest technology.',
+    description: 'Technology is selected for fit, security, maintainability and the practical needs of your teams.',
   },
   {
     title: 'Practical, easy-to-use systems',
-    description: 'Everything we build is made to be understood and used by business owners — not just by tech people.',
+    description: 'We prioritise usability, documentation, access controls and practical team handover.',
   },
   {
     title: 'Transparent project discussions',
-    description: 'Clear scopes, clear timelines, clear costs. You know what you are getting before work begins.',
+    description: 'Written scopes, milestones, assumptions and responsibilities are agreed before implementation begins.',
   },
 ];
 
