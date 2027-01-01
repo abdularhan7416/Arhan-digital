@@ -7,6 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
+  { label: "Industries", to: "/#industries" },
   { label: "Selected Work", to: "/portfolio" },
   { label: "Our Approach", to: "/about" },
   { label: "Blog", to: "/blog" },
