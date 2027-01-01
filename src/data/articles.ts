@@ -19,14 +19,12 @@ export interface Article {
 }
 
 export const BLOG_CATEGORIES = [
-  'WhatsApp Automation',
-  'Instagram Automation',
-  'AI Tools',
-  'Website Development',
-  'Local SEO',
-  'Digital Marketing',
+  'Enterprise Technology',
   'Business Automation',
-  'Customer Feedback',
+  'CRM & Data',
+  'Digital Experience',
+  'Digital Strategy',
+  'Search & Growth',
 ];
 
 export const ARTICLES: Article[] = [
