@@ -38,7 +38,7 @@ export function Hero() {
             </a>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs text-white/50">
-            <span>Project engagements from <strong className="text-white/85">₹50,000</strong></span>
+            <span>Tailored engagements for ambitious organisations</span>
             <span className="hidden h-1 w-1 rounded-full bg-white/30 sm:block" />
             <span>Defined scope · Milestone-led delivery</span>
           </div>
