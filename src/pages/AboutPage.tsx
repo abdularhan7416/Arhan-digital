@@ -14,7 +14,7 @@ const phases = [
 export default function AboutPage() {
   useSeo({
     title: "About Arhan Digital | Digital Growth & Automation Partner",
-    description: "Arhan Digital is a Hyderabad-based digital growth and automation partner connecting websites, CRM dashboards, SEO, performance marketing and AI workflows.",
+    description: "Learn how Arhan Digital scopes, designs, integrates and hands over corporate digital platforms, CRM systems and workflow automation for established organisations.",
     path: "/about",
     jsonLd: [
       breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }]),
@@ -69,6 +69,36 @@ export default function AboutPage() {
             </section>
           </Reveal>
         </div>
+        <section className="mt-20 border-t border-white/10 pt-14" aria-labelledby="engagement-principles">
+          <p className="eyebrow">Working principles</p>
+          <h2 id="engagement-principles" className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            The details that make a project dependable.
+          </h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/60">
+            Corporate projects involve more than a build. Stakeholders need to understand what is included, what depends on third parties and how the finished work will be operated.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {[
+              ["Defined deliverables", "A written scope sets out outputs, assumptions, exclusions, dependencies and acceptance criteria."],
+              ["Clear ownership", "Project contacts, decision-makers, platform owners and approval responsibilities are identified before implementation."],
+              ["Integration discipline", "Existing systems, available APIs, data access and failure paths are reviewed before integrations are committed to."],
+              ["Practical handover", "Documentation, agreed test results, access ownership and team walkthroughs form part of the delivery plan."],
+            ].map(([title, body], index) => (
+              <article key={title} className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-300">Principle 0{index + 1}</p>
+                <h3 className="mt-3 text-lg font-semibold text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-7 text-white/60">{body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 rounded-2xl border border-brand-300/20 bg-brand-400/[0.06] p-6 sm:flex sm:items-center sm:justify-between">
+            <div>
+              <h3 className="text-lg font-semibold text-white">Have a multi-team or multi-system requirement?</h3>
+              <p className="mt-2 text-sm leading-6 text-white/60">Share the context and we can establish whether the requirement is a fit.</p>
+            </div>
+            <Link to="/contact" className="btn-primary mt-5 shrink-0 sm:mt-0">Request a discussion <ArrowUpRight className="h-4 w-4" /></Link>
+          </div>
+        </section>
       </div>
     </div>
   );
