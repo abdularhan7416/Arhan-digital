@@ -1,0 +1,36 @@
+{
+  "title": "Digital Marketing Agency in Hyderabad | Arhan Digital",
+  "description": "Arhan Digital is a Hyderabad-based digital marketing and technology partner offering SEO, website development, Google Ads, CRM dashboards and AI workflow automation for growing organisations.",
+  "heading": "Digital marketing and technology solutions for organisations in Hyderabad",
+  "intro": "Arhan Digital helps Hyderabad businesses connect their website, search visibility, customer acquisition and internal workflows. From technical SEO and performance campaigns to corporate website development, custom CRM dashboards and AI workflow automation, we plan each engagement around the organisation’s goals and existing systems.",
+  "services": [
+    ["SEO Services in Hyderabad", "Technical SEO, keyword mapping, on-page optimisation, content planning, internal linking and ethical digital PR to improve relevant organic visibility.", "/services/seo-digital-marketing"],
+    ["Website Design & Development", "Responsive corporate websites, service pages, landing pages and enquiry journeys designed to help visitors understand your offer and take the next step.", "/services/website-development"],
+    ["Google Ads & Performance Marketing", "Search and paid campaign planning, landing-page alignment, conversion tracking and lead-quality reporting. Media spend is paid directly to advertising platforms.", "/services/paid-advertising"],
+    ["AI & Workflow Automation", "Connect enquiry forms, CRM, Gmail, WhatsApp and business tools with structured routing, reminders, approvals and human handover.", "/services/workflow-automation"],
+    ["Custom CRM & Business Dashboards", "Organise leads, customer records, team ownership, follow-ups and management reporting in a workflow designed around your operations.", "/services/crm-dashboard-development"],
+    ["WhatsApp Customer Experience", "Build guided WhatsApp enquiry journeys, approved automated replies, qualification and handover to the right team.", "/services/whatsapp-automation"]
+  ],
+  "sectors": [
+    "Real estate developers and property groups",
+    "Hospitality groups and multi-property operators",
+    "Retail and e-commerce businesses",
+    "Healthcare networks and multi-location providers",
+    "Education and training organisations",
+    "Manufacturing, distribution and B2B services",
+    "Technology and professional services"
+  ],
+  "process": [
+    ["Understand the business", "Review your goals, target customers, current website, channels, systems and internal ownership."],
+    ["Prioritise the opportunity", "Identify the highest-value search, conversion or workflow improvements and agree what success should mean."],
+    ["Scope and implement", "Document deliverables, access requirements, dependencies, milestones and investment before work begins."],
+    ["Measure and improve", "Review search visibility, qualified enquiries, conversion actions and operational outcomes; prioritise the next improvements."]
+  ],
+  "faqs": [
+    ["What services does Arhan Digital provide in Hyderabad?", "Arhan Digital provides technical and on-page SEO, content strategy, corporate website development, Google Ads and performance marketing, CRM dashboards, AI workflow automation and customer messaging workflows."],
+    ["Can you work with companies outside Hyderabad?", "Yes. Arhan Digital is based in Hyderabad and can work remotely with organisations across India, subject to project requirements and agreed working arrangements."],
+    ["Do you guarantee Google rankings or a fixed number of leads?", "No. Search rankings and lead volume depend on competition, website history, market demand, budget and other factors. We agree the work, measurement and reporting approach without guaranteeing outcomes that cannot be controlled."],
+    ["How much do SEO and digital marketing services cost?", "Fees depend on the website, market, number of services or locations, technical requirements, content scope and reporting needs. After reviewing the requirement, we provide a written proposal with scope, milestones and fees. Advertising spend and third-party subscriptions are separate."],
+    ["How do we get started?", "Share your organisation, goals and current challenges through the project enquiry form. We review the brief and, where there is a fit, arrange an initial discussion before preparing a scoped proposal."]
+  ]
+}
