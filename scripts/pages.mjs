@@ -86,6 +86,7 @@ ARTICLES.sort((a, b) => (Date.parse(b.date || "") || 0) - (Date.parse(a.date || 
 // Prerender every other sitemap page so each has its own title, canonical and text.
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
 const { SERVICES } = await vite.ssrLoadModule("/src/data/services.ts");
+const { terms } = await vite.ssrLoadModule("/src/data/pricing.ts");
 
 await vite.close();
 const p = (x) => "<p>" + escape(x) + "</p>";
@@ -130,14 +131,14 @@ page(india.path.slice(1), india.title, india.description,
   "<h1>" + escape(india.heading) + "</h1>" + p(india.intro) +
   india.choices.map(([goal, name, body, href]) => "<h2>" + escape(goal) + "</h2>" + p(body) +
     '<a href="' + href + '">' + escape(name) + '</a>').join("") +
-  "<h2>Cost per enquiry and booking calculator</h2>" + p(india.example) +
+  "<h2>Illustrative operating workflow</h2>" + p(india.example) +
   "<h2>Working with us from another city</h2>" + p(india.handoff) +
   '<a href="/blog/choosing-digital-marketing-agency-india">Compare agency proposals</a>');
 // Keep the shared SPA fallback route-neutral. The homepage copy mirrors the enterprise positioning.
 page("", "Digital Growth & AI Automation Partner | Arhan Digital", "Arhan Digital partners with established organisations to connect corporate digital experiences, business systems, AI workflows, search strategy and measurable growth programmes.",
   '<h1>Build the digital systems behind your next stage of growth.</h1><p>We help established organisations strengthen digital experiences, connect customer and sales operations, and automate critical workflows through a clear, governed delivery approach.</p>' +
   '<p><a href="/services/website-development">Websites</a> · <a href="/services/crm-dashboard-development">Custom CRM dashboards</a> · <a href="/services/workflow-automation">AI workflow automation</a> · <a href="/services/seo-digital-marketing">SEO</a> · <a href="/services/paid-advertising">Performance marketing</a></p>' +
-  "<h2>Growth engagements</h2>" + Object.entries(packages).map(([name,fee])=>p(name+" from "+inr(fee*100))).join("") + p(terms) +
+  "<h2>Engagement approach</h2>" + p("Every engagement is scoped around organisational priorities, existing systems, delivery complexity and agreed outcomes. Investment is documented in a tailored proposal.") +
   "<h2>Connected digital capabilities</h2>" + serviceLinks +
   '<h2>Built for complex, multi-team organisations</h2><p>Real estate developers, hospitality groups, retail and ecommerce brands, healthcare networks, education providers, manufacturers, professional services and technology companies.</p>' +
   '<p><a href="/industries/real-estate">Real estate</a> · <a href="/industries/hotels">Hospitality groups</a> · <a href="/industries/manufacturing">Manufacturing and B2B</a> · <a href="/industries/technology-saas">Technology and SaaS</a></p>' +
