@@ -107,7 +107,7 @@ export default function ServiceDetailPage() {
             
           </p>
           <Rate slug={service.slug} detail />
-          <p className="mt-4 max-w-2xl text-sm text-white/55">Implementation engagements start at ₹50,000. We confirm the deliverables, integrations, milestones and ongoing support in a tailored proposal.</p>
+          <p className="mt-4 max-w-2xl text-sm text-white/55">Scope, integrations, delivery milestones and ongoing support are agreed in a tailored proposal after we understand your requirements.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={whatsappHref}
