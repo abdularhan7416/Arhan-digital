@@ -202,8 +202,8 @@ export function Navbar() {
                 ))}
               </div>
             )}
-            <Link to="/#engagements" className="rounded-xl px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/5">Engagements</Link>
-            {NAV_LINKS.slice(1).map((link) => (
+            <Link to="/#engagements" className="rounded-xl px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/5">Engagement models</Link>
+            {NAV_LINKS.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
