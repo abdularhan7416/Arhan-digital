@@ -1,6 +1,7 @@
 import { Reveal } from '@/components/Reveal';
 import { useSeo } from '@/lib/seo';
-import { BUSINESS, mailLink } from '@/lib/business';
+import { Link } from 'react-router-dom';
+import { BUSINESS } from '@/lib/business';
 
 export default function PrivacyPage() {
   useSeo({
@@ -73,11 +74,9 @@ export default function PrivacyPage() {
             <section>
               <h2 className="font-display text-xl font-bold text-white">7. Contact</h2>
               <p className="mt-3">
-                For any privacy questions, contact {BUSINESS.founder} at{' '}
-                <a href={mailLink} className="font-medium text-brand-300 underline-offset-2 hover:underline">
-                  {BUSINESS.email}
-                </a>{' '}
-                or WhatsApp {BUSINESS.phoneDisplay}. {BUSINESS.location}.
+                For privacy questions or requests to access, correct or delete enquiry information, contact {BUSINESS.founder} through the{' '}
+                <Link to="/contact#brief" className="font-medium text-brand-300 underline-offset-2 hover:underline">project enquiry form</Link>{' '}
+                and begin your description with “Privacy request”, or use WhatsApp {BUSINESS.phoneDisplay}. {BUSINESS.location}.
               </p>
             </section>
           </div>
