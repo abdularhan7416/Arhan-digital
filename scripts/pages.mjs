@@ -142,8 +142,8 @@ page(india.path.slice(1), india.title, india.description,
   "<h2>Working with us from another city</h2>" + p(india.handoff) +
   '<a href="/blog/choosing-digital-marketing-agency-india">Compare agency proposals</a>');
 // Keep the shared SPA fallback route-neutral. The homepage copy mirrors the enterprise positioning.
-page("", "Digital Growth & AI Automation Partner | Arhan Digital", "Arhan Digital partners with established organisations to connect corporate digital experiences, business systems, AI workflows, search strategy and measurable growth programmes.",
-  '<h1>Build the digital systems behind your next stage of growth.</h1><p>We help established organisations strengthen digital experiences, connect customer and sales operations, and automate critical workflows through a clear, governed delivery approach.</p>' +
+page("", "Digital Marketing & Technology Agency in Hyderabad | Arhan Digital", "Hyderabad-based digital marketing and technology partner for SEO, corporate websites, Google Ads, custom CRM dashboards and AI workflow automation for growing organisations.",
+  '<h1>Digital marketing and technology solutions for established organisations.</h1><p>Based in Hyderabad, Arhan Digital helps organisations improve search visibility, build corporate websites, connect CRM and customer operations, and implement practical AI workflow automation.</p><p><a href="/digital-marketing-agency-hyderabad">Digital marketing agency in Hyderabad</a> · <a href="/digital-marketing-agency-india">Digital growth partner across India</a></p>' +
   '<p><a href="/services/website-development">Websites</a> · <a href="/services/crm-dashboard-development">Custom CRM dashboards</a> · <a href="/services/workflow-automation">AI workflow automation</a> · <a href="/services/seo-digital-marketing">SEO</a> · <a href="/services/paid-advertising">Performance marketing</a></p>' +
   "<h2>Engagement approach</h2>" + p("Every engagement is scoped around organisational priorities, existing systems, delivery complexity and agreed outcomes. Investment is documented in a tailored proposal.") +
   "<h2>Connected digital capabilities</h2>" + serviceLinks +
