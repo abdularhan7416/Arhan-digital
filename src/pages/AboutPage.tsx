@@ -47,6 +47,12 @@ export default function AboutPage() {
             <p className="mt-4 leading-7 text-white/70">
               Led by {BUSINESS.founder}, Arhan Digital works directly with the people responsible for marketing, sales, operations and technology. Responsibilities, implementation milestones, acceptance criteria and handover are agreed before delivery begins.
             </p>
+            <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.035] p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-300">How the engagement is led</p>
+              <h2 className="mt-3 text-lg font-semibold text-white">Direct senior-level ownership, with scope agreed before delivery.</h2>
+              <p className="mt-2 text-sm leading-7 text-white/65">Arhan Digital is a founder-led practice. You work directly with the project lead for discovery, scope, implementation coordination and handover. Where a requirement needs specialist capacity, the delivery plan identifies the relevant contributors and responsibilities before work begins.</p>
+              <p className="mt-3 text-xs leading-6 text-white/45">We do not imply a large in-house team or claim enterprise delivery experience that has not been evidenced. References, demonstrations and any project outcomes are identified accurately.</p>
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/contact" className="btn-primary">Discuss a business project <ArrowUpRight className="h-4 w-4" /></Link>
               <Link to="/services" className="btn-secondary">Explore our capabilities</Link>
