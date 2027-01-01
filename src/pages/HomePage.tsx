@@ -1,36 +1,22 @@
-import { AutomationDemo } from "@/components/AutomationDemo";
 import { Link } from "react-router-dom";
-import { useCmsData } from "@/lib/useCmsData";
 import { SITE_URL } from "@/lib/business";
 import { Hero } from "@/components/home/Hero";
-import { PortfolioPreview } from "@/components/home/PortfolioPreview";
-import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { PackagesSection } from "@/components/home/PackagesSection";
+import { ServicesSection } from "@/components/home/ServicesSection";
+import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { FaqSection, FinalCta } from "@/components/home/FaqAndCta";
 import { useSeo } from "@/lib/seo";
 
 export default function HomePage() {
-  const { data } = useCmsData<{
-    id?: string;
-    seo_title: string;
-    seo_description: string;
-    social_links: { homepage?: { headline: string; intro: string } };
-  }>("site_settings", []);
-  const settings = data[0];
   useSeo({
-    title:
-      settings?.seo_title === "Arhan Digital | AI Automation & Web Design Hyderabad" ?
-      "Digital Marketing Agency in Hyderabad | Arhan Digital" : settings?.seo_title ||
-      "Digital Marketing Agency in Hyderabad | Arhan Digital",
-    description:
-      settings?.seo_description ||
-      "Arhan Digital helps hotels, resorts and local businesses get enquiries through Google Ads, Meta ads, local SEO, websites and WhatsApp automation in Hyderabad.",
+    title: "Digital Growth & AI Automation Agency | Arhan Digital",
+    description: "Arhan Digital builds connected digital growth systems for ambitious businesses: websites, custom CRM dashboards, AI workflows, SEO, performance marketing, email and WhatsApp automation, and creative production.",
     path: "/",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       name: "Arhan Digital",
-      slogan: "Automate. Create. Grow.",
+      slogan: "One growth partner. Every digital system.",
       url: SITE_URL,
       email: "abdularhan7416@gmail.com",
       telephone: "+916305276876",
@@ -46,89 +32,53 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero copy={settings?.social_links?.homepage} />
-      <section id="demo" className="container-shell grid items-center gap-8 py-14 lg:grid-cols-2">
-        <div className="max-w-md">
-          <p className="eyebrow">Interactive example</p>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">What happens after a customer says hello?</h2>
-          <p className="mt-5 leading-7 text-white/80">Try “Check Availability” in the hotel example. The reply asks for dates and room count. Reception still checks availability and confirms the stay.</p>
-          <p className="mt-4 text-sm text-white/70">You can switch businesses and try as many replies as you like.</p>
+      <Hero />
+      <section className="bg-[#faf7f0] py-14 text-[#172135] sm:py-20">
+        <div className="container-shell">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">The connected growth model</p>
+          <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">From first touch to the boardroom dashboard.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-slate-600">We connect the customer journey and the internal work behind it—so your marketing, sales and operations teams work from a clearer shared picture.</p>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              { title: "Attract demand", body: "Conversion-focused websites, technical SEO, content strategy, Google and Meta campaigns, AI video and branded creative." },
+              { title: "Convert & respond", body: "WhatsApp, Instagram and Gmail journeys that qualify enquiries, send approved information and route conversations to your people." },
+              { title: "Run the operation", body: "Custom CRM pipelines, Google Sheets and database integrations, automated follow-ups, team dashboards and reporting." },
+            ].map((item, index) => (
+              <div key={item.title} className="rounded-2xl border border-slate-900/10 bg-white p-6">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#286653]">0{index + 1}</p>
+                <h3 className="mt-3 text-xl font-bold">{item.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-slate-600">{item.body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-5 text-slate-500">Data destinations, access permissions, retention, integrations and handover are documented for each project. We do not promise a platform integration until its access and API requirements are verified.</p>
         </div>
-        <AutomationDemo compact />
       </section>
-      <Goals />
-      <PortfolioPreview />
+      <ServicesSection />
       <PackagesSection />
       <IndustriesSection />
-      <section className="container-shell py-12">
-        <h2 className="max-w-3xl text-3xl font-bold tracking-tight">A quick test before you hire an agency</h2>
-        <p className="my-5 max-w-3xl leading-7 text-white/80">Give each agency the same test. A guest searches for a hotel near HITEC City and asks about early check-in. Can they find the policy, send their dates and reach reception on a phone? Ask the agency to show each step and explain how it counts confirmed stays separately from WhatsApp clicks.</p>
-        <p className="my-5 max-w-3xl leading-7 text-white/80">When comparing a digital marketing company in Hyderabad, ask for a practical audit: which page is hard to find in Google, where mobile visitors struggle to enquire, and how you can track the enquiries you receive.</p>
-        <div className="flex flex-wrap gap-5 text-brand-300 underline underline-offset-4">
-          <Link to="/industries/hotels">Walk through the hotel example</Link>
-          <Link to="/services/seo-digital-marketing">Request a local SEO review</Link>
-          <Link to="/portfolio">Explore our work</Link>
-          <Link to="/blog/choosing-digital-marketing-agency-india">Compare agency quotes</Link>
-          <Link to="/digital-marketing-agency-india">India services and cost calculator</Link>
+      <section className="container-shell py-16">
+        <div className="grid gap-8 rounded-3xl border border-white/10 bg-navy/50 p-7 sm:p-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
+          <div>
+            <p className="eyebrow">How we work</p>
+            <h2 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">A clear plan. A connected build. Measurable operations.</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/65">We map the business outcome first, audit your existing tools and customer journey, agree on scope and milestones, then build, test and hand over a system your team can operate. Ongoing optimisation can continue under a separate retainer.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {["Discovery & workflow mapping", "Architecture & project roadmap", "Build, integration & QA", "Training, documentation & handover"].map((step, i) => (
+              <div key={step} className="rounded-xl border border-white/10 bg-white/[0.035] p-4">
+                <p className="text-xs font-bold text-brand-300">PHASE 0{i + 1}</p>
+                <p className="mt-2 text-sm font-semibold text-white">{step}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
-      <Testimonials />
+      <section className="container-shell pb-10 text-sm text-white/55">
+        <p>Explore a few of our build examples in <Link to="/portfolio" className="text-brand-300 underline underline-offset-4">selected work</Link>, or read practical notes in our <Link to="/blog" className="text-brand-300 underline underline-offset-4">insights library</Link>.</p>
+      </section>
       <FaqSection />
       <FinalCta />
     </>
-  );
-}
-
-function Testimonials() {
-  const { data } = useCmsData<{
-    id: string;
-    name: string;
-    role: string;
-    company: string;
-    quote: string;
-  }>("testimonials", [], { filter: { approved: true } });
-  if (!data.length) return null;
-  return (
-    <section className="container-shell py-16 text-white">
-      <h2 className="font-display text-3xl font-bold">What clients say</h2>
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
-        {data.map((t) => (
-          <figure key={t.id} className="rounded-2xl border border-white/10 p-7">
-            <blockquote className="text-lg">“{t.quote}”</blockquote>
-            <figcaption className="mt-5 text-brand-300">
-              {[t.name, t.role, t.company].filter(Boolean).join(" · ")}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Goals() {
-  const options = [
-    ["Paid advertising", "Reach people searching on Google or send guests from Instagram and Facebook ads straight to WhatsApp.", "paid-advertising"],
-    ["Web design & development", "Show rooms, menus and prices on a mobile-friendly site with a clear booking or enquiry button.", "website-development"],
-    ["Local SEO", "Help nearby customers find your business, check opening hours and get directions from Google.", "seo-digital-marketing"],
-    ["WhatsApp automation", "Answer common questions and collect dates and guest numbers for your team to confirm.", "whatsapp-automation"],
-  ];
-  return (
-    <section className="bg-[#FAF7F0] py-14 text-[#172135] sm:py-20">
-      <div className="container-shell">
-        <div className="flex flex-wrap items-end justify-between gap-5">
-          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">What do you need help with?</h2>
-          <Link className="font-semibold text-blue-800 underline underline-offset-4" to="/services">View all services →</Link>
-        </div>
-        <div className="mt-9 grid gap-x-10 sm:grid-cols-2">
-          {options.map(([title, body, slug]) => (
-            <Link key={slug} to={"/services/" + slug} className="group border-t border-slate-300 py-6">
-              <h3 className="flex justify-between gap-2 text-xl font-bold group-hover:text-blue-800">{title}<span aria-hidden="true" className="text-blue-800">↗</span></h3>
-              <p className="mt-2 max-w-md leading-relaxed text-slate-700">{body}</p>
-            </Link>
-          ))}
-        </div>
-        <Link className="mt-3 inline-block font-semibold text-blue-800 underline underline-offset-4" to="/industries/hotels">See how a hotel handles a room enquiry →</Link>
-      </div>
-    </section>
   );
 }
