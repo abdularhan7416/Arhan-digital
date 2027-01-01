@@ -20,7 +20,7 @@ export function FaqSection() {
               Ask about architecture, integrations, data ownership, delivery milestones or ongoing support.
             </p>
             <a href={waLink("Hi Syed, I’d like to discuss a growth and automation project for our business.")}
-              target="_blank" rel="noreferrer" className="btn-whatsapp mt-7"
+              target="_blank" rel="noreferrer" className="btn-secondary mt-7"
               onClick={() => trackEvent('whatsapp_click', { location: 'faq' })}>
               <MessageCircle className="h-4 w-4" /> Discuss your project
             </a>
