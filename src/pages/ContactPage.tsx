@@ -11,13 +11,13 @@ const SERVICE_OPTIONS = [
   "Website & Digital Experience",
   "Custom CRM & Dashboards",
   "AI & Workflow Automation",
-  "WhatsApp Business Automation",
-  "Gmail & Email Marketing Automation",
+  "WhatsApp Customer Experience",
+  "Email & Lifecycle Automation",
   "Technical, On-Page & Off-Page SEO",
   "Performance Marketing (Google & Meta)",
   "AI Video & Creative Production",
-  "Digital Marketing & Brand Design",
-  "Instagram DM Automation",
+  "Brand & Campaign Operations",
+  "Social Messaging Automation",
   "Enterprise Growth Partnership",
   "Multiple Services",
   "Other",
@@ -226,7 +226,7 @@ export default function ContactPage() {
                 </a>
               </div>
             ) : (
-              <form id="brief" aria-label="Business project brief" tabIndex={-1} onSubmit={handleSubmit} noValidate className="rounded-2xl border border-white/10 bg-navy/50 p-4 sm:p-8">
+              <form id="brief" aria-label="Organisation project brief" tabIndex={-1} onSubmit={handleSubmit} noValidate className="rounded-2xl border border-white/10 bg-navy/50 p-4 sm:p-8">
                 <h2 className="text-2xl font-bold">Project enquiry</h2>
                 <p className="mb-6 mt-2 text-sm text-white/75">Fields marked * are required. Please leave out passwords and payment details.</p>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -353,7 +353,7 @@ export default function ContactPage() {
                   ) : (
                     <>
                       <Send className="h-4 w-4" />
-                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : form.service === 'Performance Marketing (Google & Meta)' ? 'Request a performance marketing proposal' : 'Send Business Brief'}
+                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : form.service === 'Performance Marketing (Google & Meta)' ? 'Request a performance marketing proposal' : 'Submit Project Brief'}
                     </>
                   )}
                 </button>
