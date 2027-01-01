@@ -52,9 +52,7 @@ export default function TermsPage() {
             <section>
               <h2 className="font-display text-xl font-bold text-white">4. Demonstrations and Sample Data</h2>
               <p className="mt-3">
-                Interactive demonstrations on this website — including the automation simulator and any ReviewQR
-                demo — use clearly labelled sample data. They do not send real messages, create real bookings or
-                collect customer information.
+                Selected demonstrations on this website are provided for capability evaluation only. They are not represented as production deployments or measured client outcomes. Any sample data shown in a demonstration is illustrative and must not be treated as real customer information.
               </p>
             </section>
             <section>
