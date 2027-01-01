@@ -33,8 +33,7 @@ export default function TermsPage() {
             <section>
               <h2 className="font-display text-xl font-bold text-white">2. Services</h2>
               <p className="mt-3">
-                Arhan Digital provides website development, automation setup, SEO, digital marketing, AI video
-                creation and related services. Pricing and timelines depend on project requirements and are always
+                Arhan Digital provides corporate digital experience development, CRM and dashboard implementation, AI and workflow automation, technical SEO, performance marketing, AI-assisted creative production and related digital services. Pricing and timelines depend on project requirements and are always
                 confirmed in writing before work starts. Third-party software subscriptions, platform fees, domains
                 and hosting are billed by their respective providers and are separate from our service charges.
               </p>
