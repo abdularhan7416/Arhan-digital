@@ -13,8 +13,8 @@ const pillars = [
 export default function ServicesPage() {
   const SERVICES = useServices();
   useSeo({
-    title: "Enterprise Digital Platforms, Automation & Growth | Arhan Digital",
-    description: "Enterprise digital platforms, custom CRM and dashboards, AI workflow automation, customer experience systems, SEO and performance marketing by Arhan Digital.",
+    title: "Digital Marketing, Retail Automation & Business Growth Services | Arhan Digital",
+    description: "Digital marketing, local SEO, websites, retail and WhatsApp automation, lead generation, CRM and AI workflow services for established businesses in Hyderabad and across India.",
     path: "/services",
     jsonLd: breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Capabilities", path: "/services" }]),
   });
@@ -23,12 +23,12 @@ export default function ServicesPage() {
     <div className="pt-28 pb-24 sm:pt-36">
       <div className="container-shell">
         <Reveal>
-          <p className="eyebrow">Capabilities</p>
+          <p className="eyebrow">Services built around business outcomes</p>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold tracking-tight text-white sm:text-6xl">
-            Digital capability, coordinated around your business.
+            Digital growth and automation for businesses ready to move forward.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/65">
-            We bring digital experience, business systems and growth execution together—planned around your operating model, internal teams and measurable priorities.
+            From local retail and service businesses to hospitality groups and B2B brands, we identify where marketing, customer communication or manual operations are holding growth back—and build the right combination of services.
           </p>
         </Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -45,8 +45,8 @@ export default function ServicesPage() {
         <div className="mt-16">
           <div className="max-w-3xl">
             <p className="eyebrow">Service capabilities</p>
-            <h2 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">Specialist capabilities. One joined-up delivery plan.</h2>
-            <p className="mt-3 text-sm leading-7 text-white/60">Select a capability to understand the approach, potential deliverables and the questions we resolve before implementation.</p>
+            <h2 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">Choose the solution your business actually needs.</h2>
+            <p className="mt-3 text-sm leading-7 text-white/60">Explore marketing, website, customer-engagement and automation services. We can combine them into one practical growth programme.</p>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
             {SERVICES.filter(service => service.slug !== "reviewqr").map((service,i) => (
@@ -63,9 +63,9 @@ export default function ServicesPage() {
         </div>
         <div className="mt-14 rounded-2xl border border-brand-300/20 bg-brand-400/[0.06] p-6 sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-200">Start with the business challenge</p>
-          <h2 className="mt-3 max-w-2xl text-2xl font-semibold text-white">A tailored proposal begins with understanding your operating environment.</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/60">We review your current platforms, stakeholders, data permissions, integration requirements and intended outcomes before confirming scope, milestones and investment.</p>
-          <Link to="/contact" className="btn-primary mt-6">Discuss an organisation-wide requirement <ArrowRight size={16}/></Link>
+          <h2 className="mt-3 max-w-2xl text-2xl font-semibold text-white">Not sure what will make the biggest difference?</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/60">Tell us your business type, current challenge and growth goals. We will recommend a sensible combination of services, a delivery scope and an investment range before work begins.</p>
+          <Link to="/contact" className="btn-primary mt-6">Find the right solution for your business <ArrowRight size={16}/></Link>
         </div>
       </div>
     </div>
