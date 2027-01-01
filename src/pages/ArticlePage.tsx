@@ -58,6 +58,8 @@ async function loadArticle(slug: string): Promise<Article | null> {
   const legacyEditorialSlugs = new Set(["hyderabad-restaurant-local-seo-whatsapp-bookings", "google-business-profile-optimization-hyderabad", "qr-feedback-systems", "whatsapp-automation-restaurants", "local-business-website", "instagram-dm-automation-leads", "ai-videos-promote-business"]);
   if (legacyEditorialSlugs.has(slug)) return null;
   if (slug === agencyGuide.slug) return agencyGuide;
+  const staticArticle = ARTICLES.find(article => article.slug === slug);
+  if (staticArticle) return staticArticle;
   if (supabase) {
     const { data } = await supabase
       .from("blog_posts")
