@@ -10,7 +10,7 @@ import { useSeo } from "@/lib/seo";
 export default function HomePage() {
   useSeo({
     title: "Arhan Digital | Enterprise Digital Platforms & AI Automation",
-    description: "Arhan Digital partners with ambitious organisations on corporate digital platforms, custom CRM and dashboards, AI workflow automation, customer experience and measurable digital growth.",
+    description: "Arhan Digital partners with established organisations on corporate digital platforms, custom CRM and dashboards, AI workflow automation, customer experience and measurable digital growth.",
     path: "/",
     jsonLd: {
       "@context": "https://schema.org",
