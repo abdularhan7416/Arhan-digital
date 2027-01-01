@@ -241,7 +241,7 @@ export default function ArticlePage() {
                   href={waLink()}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-whatsapp !py-2.5 text-xs"
+                  className="btn-secondary !py-2.5 text-xs"
                   onClick={() =>
                     trackEvent("whatsapp_click", { location: "blog_cta" })
                   }
