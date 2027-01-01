@@ -19,7 +19,6 @@ export default function HomePage() {
       name: "Arhan Digital",
       slogan: "One growth partner. Every digital system.",
       url: SITE_URL,
-      email: "abdularhan7416@gmail.com",
       telephone: "+916305276876",
       areaServed: ["IN", "AE", "US", "GB"],
       address: {
@@ -39,11 +38,12 @@ export default function HomePage() {
           <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">A connected digital partner</p>
           <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">Digital experiences that connect every part of your organisation.</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-white/60">From customer acquisition to internal operations, we align digital platforms, automation and growth programmes around your organisation’s priorities.</p>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-xs font-medium leading-6 tracking-wide text-brand-200/80">Designed for established organisations managing multiple teams, locations, brands, customer journeys or business systems.</p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
-              { title: "Attract demand", body: "Conversion-focused websites, technical SEO, content strategy, Google and Meta campaigns, AI video and branded creative." },
-              { title: "Convert & respond", body: "WhatsApp, Instagram and Gmail journeys that qualify enquiries, send approved information and route conversations to your people." },
-              { title: "Run the operation", body: "Custom CRM pipelines, Google Sheets and database integrations, automated follow-ups, team dashboards and reporting." },
+              { title: "Attract qualified demand", body: "Corporate digital experiences, technical SEO, content strategy, paid campaigns and brand creative aligned to defined business objectives." },
+              { title: "Connect customer operations", body: "Structured customer communication, enquiry qualification, routing and follow-up workflows with clear human handover." },
+              { title: "Improve operational visibility", body: "CRM workflows, approved system integrations, team dashboards and reporting that help stakeholders see work moving across the organisation." },
             ].map((item, index) => (
               <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
                 <p className="text-xs font-bold uppercase tracking-widest text-brand-300">0{index + 1}</p>
