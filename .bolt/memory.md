@@ -3,23 +3,23 @@
 ## Product intent & audience
 
 - **Arhan Digital**: agency website for Syed (founder, Hyderabad, India) selling WhatsApp/Instagram automation, web development, SEO, AI videos, digital marketing; flagship product **ReviewQR** (QR feedback system with live demo links).
-- Audience: small/local business owners (cafés, restaurants, hotels, clinics, salons, gyms, real estate) in Hyderabad/India plus international clients; goal visitor outcome: "understand the agency, see real work, easily book a free 5-minute demo."
-- Core conversion channel: WhatsApp (+91 63052 76876) with prefilled, URL-encoded messages — global default plus per-service and per-package variants.
+- Audience: directors, founders, marketing leaders and operations leaders at established organisations, including real estate developers, hospitality groups, manufacturing and distribution companies, healthcare networks, education groups, retail/e-commerce brands, professional services and technology/SaaS companies across India and selected international markets. Do not position the agency as a low-cost local-business website or social-media vendor.
+- Primary conversion: a professional project enquiry and tailored proposal. WhatsApp (+91 63052 76876) remains a secondary direct contact route with prefilled, URL-encoded messages.
 - Contact: +91 63052 76876, abdularhan7416@gmail.com, Hyderabad, India. Tagline: "Automate. Create. Grow."
 
 ## Brand personality & voice
 
 - Honest, no-fabrication policy: no fake testimonials, client logos, achievements, stats, ratings, reviews, or invented office address; sample data in demos must be labelled as sample.
-- Premium but credible; business-outcome-focused copy ("How Many Customers Are You Missing Every Day?").
+- Premium, calm and credible; business-outcome-focused language for senior decision-makers. Emphasise digital platforms, connected operations, governance, measurable growth, delivery milestones and documented handover. Never invent enterprise clients, testimonials, partner badges, metrics or outcomes.
 
 ## Visual design & UX direction
 
-- Dark theme: deep black/navy backgrounds, electric blue→purple gradient accents, glass cards, subtle gradients, smooth scrolling.
+- Premium corporate dark theme: deep navy backgrounds, restrained electric-blue accents, subtle cyan highlights, refined gradients, generous whitespace and confident editorial typography. Avoid playful, cheap or overly flashy visual treatments.
 - Typography: Space Grotesk (headings), Inter (body). "AD" monogram logo until real assets provided.
 - Interactions: interactive WhatsApp automation demo (phone mockup, 7 business types: Café, Restaurant, Hotel, Clinic, Salon, Gym, Real Estate; typing indicators, quick-reply buttons, reset), scrolling tools strip (no partnership claims), animated message-journey hero graphic (Customer Message → Automation → Lead → Sheets → Email → Owner), six-step "How We Work" timeline, FAQ accordion, industries grid, three service packages with prefilled WhatsApp CTAs.
-- Mobile: compact sticky bottom bar (WhatsApp / Call Now / Free Demo) that must not cover content; floating WhatsApp button on all pages.
+- Mobile: responsive navigation and layouts, accessible tap targets, forms that remain usable on small screens and no sticky elements that obscure content. WhatsApp is a secondary contact option; no free-demo-first messaging.
 - Accessibility/perf: reduced-motion support, keyboard-friendly nav, lazy-loaded images (WebP/AVIF), Lighthouse 90+ target.
-- Site structure: home, services overview + 9 service landing pages, AI video gallery (9:16 shell, empty until real uploads), portfolio (10 real projects, filters: Websites/Automation/SaaS/Creative), ReviewQR page, about/founder page, blog (8 categories, 5 original starter articles with TOC, related articles, Article structured data), contact, FAQ, final CTA, footer, Privacy/Terms, custom 404.
+- Site structure: home, services overview + 9 service landing pages, AI video gallery (9:16 shell, empty until real uploads), portfolio (selected capability demonstrations; clearly label demonstration work and never present it as an enterprise client case study), ReviewQR page, about/founder page, blog (8 categories, 5 original starter articles with TOC, related articles, Article structured data), contact, FAQ, final CTA, footer, Privacy/Terms, custom 404.
 
 ## Decisions, constraints & rationale
 
