@@ -26,7 +26,7 @@ export function Footer() {
           <LogoWithName />
           <p className="mt-2 text-sm font-medium text-brand-300">{BUSINESS.tagline}</p>
           <p className="mt-4 text-sm leading-relaxed text-white/60">
-            Arhan Digital partners with established organisations to design connected digital platforms, business systems and growth programmes—delivered with clear scope, governance and practical handover.
+            A founder-led digital technology and growth practice helping organisations plan digital experiences, connect business systems and improve operational workflows. Engagement scope, delivery responsibilities and handover are documented before implementation.
           </p>
           {socials.length > 0 && (
             <div className="mt-5 flex gap-3">
@@ -72,7 +72,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Contact</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Business enquiries</h3>
           <ul className="mt-4 space-y-3 text-sm text-white/60">
             <li>
               <a
@@ -101,7 +101,7 @@ export function Footer() {
 
       <div className="border-t border-white/10 py-6">
         <p className="container-shell text-center text-xs text-white/40">
-          © {new Date().getFullYear()} Arhan Digital. All rights reserved.
+          © {new Date().getFullYear()} Arhan Digital. All rights reserved. · Hyderabad, India
         </p>
       </div>
     </footer>
