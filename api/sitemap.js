@@ -23,7 +23,14 @@ export default async function handler(req, res) {
 
     const posts = await response.json();
     res.setHeader("X-Sitemap-Source", "cms");
-    const links = new Set(["choosing-digital-marketing-agency-india"]);
+    const links = new Set([
+      "choosing-digital-marketing-agency-india",
+      "enterprise-ai-workflow-automation-roadmap",
+      "crm-integration-strategy-multi-team-organisations",
+      "enterprise-digital-experience-website-architecture",
+      "enterprise-technical-seo-multi-location-brands",
+      "seo-roadmap-hyderabad-b2b-companies",
+    ]);
     const legacyEditorialSlugs = new Set([
       "hyderabad-restaurant-local-seo-whatsapp-bookings",
       "google-business-profile-optimization-hyderabad",
