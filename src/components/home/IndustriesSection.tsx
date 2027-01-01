@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import guides from "@/data/industries.json";
 
 export function IndustriesSection() {
-  const priorityIndustries = guides.filter(([slug]) => !["restaurants", "cafes", "clinics", "salons", "gyms"].includes(slug)).slice(0, 7);
+  const priorityIndustries = guides;
   return (
     <section className="container-shell py-16 sm:py-24" aria-label="Industries we support">
       <div className="max-w-3xl">
