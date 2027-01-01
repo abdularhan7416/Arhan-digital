@@ -1,9 +1,132 @@
 [
-["restaurants","Restaurants","Turn menu searches into table requests","Can six of us sit together tonight?","Show the branch menu, parking details and kitchen closing time. Ask for group size, date and preferred time.","The host checks the seating plan and replies with a confirmed table or a nearby time.","Tables seated from online enquiries","whatsapp-automation"],
-["cafes","Cafés","Make group visits easier to plan","Can we host a birthday brunch for ten?","Share seating photos, cake rules and group menu options. Ask which date and time the organiser prefers.","The manager checks capacity and explains any minimum spend before accepting the booking.","Group bookings confirmed","instagram-automation"],
-["hotels","Hotels","Help guests request the right room","We arrive at 6 am. Is early check-in possible?","Collect dates, arrival time and room count. Show the check-in policy and directions without requesting ID documents.","Reception checks availability and quotes any early arrival fee before promising a room.","Room nights booked directly","website-development"],
-["clinics","Clinics","Simplify appointment requests","Is there an evening appointment at this branch?","List hours, directions and appointment types. Ask only for a preferred time and contact method. Keep medical details out of the chat.","Reception checks the calendar and calls back to confirm. Urgent requests need the clinic’s emergency guidance.","Appointments confirmed by reception","whatsapp-automation","See WhatsApp appointment automation for clinics"],
-["salons","Salons","Fill available appointment slots","Can I book a haircut after work?","Show service duration and starting prices. Offer a choice of stylist and preferred time.","The stylist checks the diary, confirms the price and offers the next opening if needed.","Appointments attended","instagram-automation","See Instagram DM automation for salons"],
-["gyms","Gyms","Make the first trial visit easy","Can I try a strength class before joining?","Show a short class preview, trainer hours and trial terms. Ask which session works best.","The trainer confirms space and sends directions and a short checklist for the visit.","Trial visitors who buy a membership","ai-video-creation"],
-["real-estate","Real estate","Plan property visits with qualified buyers","Can I see a two-bedroom flat near my office?","Ask for preferred neighbourhood, home size and visit date. Share matching listings with current availability.","An agent verifies the listing and confirms a meeting point before the buyer travels.","Site visits completed","workflow-automation","See how property enquiries and site visits are automated"]
+  [
+    "real-estate",
+    "Real Estate Developers & Property Groups",
+    "Qualify buyer demand and coordinate sales teams across projects",
+    "I’m interested in a three-bedroom unit in your new phase. Can I book a site visit?",
+    "Capture preferred project, budget band, property type, location and visit window. Route the lead to the correct project or sales team.",
+    "A sales manager receives the structured enquiry, checks inventory and confirms the site visit. Lead stage and follow-up are visible in the CRM.",
+    "Qualified opportunities and site visits",
+    "crm-dashboard-development"
+  ],
+  [
+    "hotels",
+    "Hotel Groups, Resorts & Hospitality",
+    "Connect property discovery, central enquiries and guest support",
+    "I’m planning a corporate stay across two properties. Who can help with room blocks and event spaces?",
+    "Route the enquiry by property, date range and request type. Share approved property information and capture the details needed by reservations or sales.",
+    "The relevant property team confirms availability and commercial terms; group-level dashboards track the enquiry and handover.",
+    "Qualified room, event and group enquiries",
+    "workflow-automation"
+  ],
+  [
+    "retail-ecommerce",
+    "Retail & E-commerce Groups",
+    "Coordinate campaigns, customer support and order journeys",
+    "I need product availability, delivery information and help with a bulk order.",
+    "Connect campaign landing pages, customer messaging and support routing. Log product and order enquiries in the agreed CRM or commerce system.",
+    "Support or sales teams receive the right context and can report on enquiry categories and resolution.",
+    "Qualified product enquiries and customer resolutions",
+    "whatsapp-automation"
+  ],
+  [
+    "healthcare-networks",
+    "Healthcare Networks & Multi-Location Providers",
+    "Route service enquiries to the right facility and support team",
+    "I need to know which facility offers this service and how to request an appointment.",
+    "Share approved service and location information, collect a preferred contact route and direct requests to the relevant team without requesting unnecessary sensitive details.",
+    "Facility staff verify availability and handle any clinical or appointment decisions through approved systems.",
+    "Service enquiries routed to the right facility",
+    "website-development"
+  ],
+  [
+    "education",
+    "Education Groups & Training Networks",
+    "Manage course enquiries, admissions journeys and follow-up",
+    "I’m comparing programmes and want a call with the admissions team.",
+    "Capture programme interest, location, intake and contact preference. Route enquiries by course or campus and schedule staff follow-up.",
+    "Admissions teams review eligibility and availability and update the CRM stage after speaking with the prospect.",
+    "Qualified admissions enquiries and counselling calls",
+    "crm-dashboard-development"
+  ],
+  [
+    "manufacturing",
+    "Manufacturing, Distribution & B2B",
+    "Turn technical product interest into trackable sales opportunities",
+    "We need a quotation for a recurring supply requirement across several sites.",
+    "Capture product category, volume band, region and buyer role. Route requests to the relevant account or product specialist and attach approved product information.",
+    "The sales team validates technical requirements and prepares the quotation; management can review pipeline and next actions.",
+    "Qualified RFQs and sales opportunities",
+    "workflow-automation"
+  ],
+  [
+    "professional-services",
+    "Professional & Financial Services",
+    "Create a clear journey from research and enquiry to expert consultation",
+    "I need to speak with the right specialist about a company requirement.",
+    "Use service pages and approved content to capture the request category, organisation details and preferred callback route, then assign it to the relevant team.",
+    "A qualified staff member reviews the request and manages the consultation process in the CRM.",
+    "Qualified consultation requests",
+    "website-development"
+  ],
+  [
+    "technology-saas",
+    "Technology, SaaS & IT Services",
+    "Connect demand generation, product education and sales handover",
+    "We’re evaluating platforms and need a product walkthrough for our team.",
+    "Capture company size, use case and timeline, share approved product resources and route demo requests to the right account owner.",
+    "The sales team confirms fit, schedules the demo and records the next step in the pipeline.",
+    "Qualified demos and sales conversations",
+    "paid-advertising"
+  ],
+  [
+    "restaurants",
+    "Restaurants",
+    "Turn menu searches into table requests",
+    "Can six of us sit together tonight?",
+    "Show the branch menu, parking details and kitchen closing time. Ask for group size, date and preferred time.",
+    "The host checks the seating plan and replies with a confirmed table or a nearby time.",
+    "Tables seated from online enquiries",
+    "whatsapp-automation"
+  ],
+  [
+    "cafes",
+    "Cafés",
+    "Make group visits easier to plan",
+    "Can we host a birthday brunch for ten?",
+    "Share seating photos, cake rules and group menu options. Ask which date and time the organiser prefers.",
+    "The manager checks capacity and explains any minimum spend before accepting the booking.",
+    "Group bookings confirmed",
+    "instagram-automation"
+  ],
+  [
+    "clinics",
+    "Clinics",
+    "Simplify appointment requests",
+    "Is there an evening appointment at this branch?",
+    "List hours, directions and appointment types. Ask only for a preferred time and contact method. Keep medical details out of the chat.",
+    "Reception checks the calendar and calls back to confirm. Urgent requests need the clinic’s emergency guidance.",
+    "Appointments confirmed by reception",
+    "whatsapp-automation"
+  ],
+  [
+    "salons",
+    "Salons",
+    "Fill available appointment slots",
+    "Can I book a haircut after work?",
+    "Show service duration and starting prices. Offer a choice of stylist and preferred time.",
+    "The stylist checks the diary, confirms the price and offers the next opening if needed.",
+    "Appointments attended",
+    "instagram-automation"
+  ],
+  [
+    "gyms",
+    "Gyms",
+    "Make the first trial visit easy",
+    "Can I try a strength class before joining?",
+    "Show a short class preview, trainer hours and trial terms. Ask which session works best.",
+    "The trainer confirms space and sends directions and a short checklist for the visit.",
+    "Trial visitors who buy a membership",
+    "ai-video-creation"
+  ]
 ]
