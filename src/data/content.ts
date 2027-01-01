@@ -28,7 +28,7 @@ export const PACKAGES: Package[] = [
     ideal: "For organisations connecting acquisition, sales operations, customer communication and management visibility.",
     featured: true,
     features: [
-      "Everything in Digital Infrastructure, expanded to agreed scope",
+      "Everything in Digital Foundation, expanded to agreed scope",
       "Expanded corporate website or multi-section digital experience",
       "Custom CRM pipeline with a private owner dashboard",
       "Google Sheets and database integration plan",
@@ -59,52 +59,36 @@ export const PACKAGES: Package[] = [
 ];
 export const INDUSTRIES = [
   {
-    name: 'Hospitality Groups',
-    useCase: 'Coordinate property discovery, group enquiries, guest communications and central reporting.',
+    name: 'Real Estate Developers & Property Groups',
+    useCase: 'Coordinate project discovery, buyer enquiries, sales teams and site-visit workflows across developments.',
   },
   {
-    name: 'Hotels & Resorts',
-    useCase: 'Simplify room enquiries, location sharing, booking requests and guest communication.',
-  },
-  {
-    name: 'Hospitals & Clinics',
-    useCase: 'Organize appointment requests, service information and opening hours. No sensitive medical information is collected.',
+    name: 'Hospitality Groups & Resorts',
+    useCase: 'Connect property discovery, group enquiries, guest communications and central reporting across locations.',
   },
   {
     name: 'Manufacturing & Distribution',
-    useCase: 'Capture structured RFQs, route product enquiries and connect sales teams with operational data.',
+    useCase: 'Capture structured RFQs, route product enquiries and connect commercial teams with operational data.',
   },
   {
-    name: 'Retail & Multi-location Brands',
-    useCase: 'Connect campaign journeys, customer support and branch-level enquiry visibility.',
+    name: 'Healthcare Networks',
+    useCase: 'Coordinate service enquiries and information across facilities using approved systems and privacy-aware workflows.',
   },
   {
-    name: 'Real Estate Agencies',
-    useCase: 'Share property details and brochures, and schedule site visits without manual back-and-forth.',
+    name: 'Education Groups',
+    useCase: 'Connect programme discovery, admissions enquiries, campus routing and management reporting.',
   },
   {
-    name: 'Educational Institutions',
-    useCase: 'Answer admission enquiries, share course information and collect student enquiries in one place.',
+    name: 'Retail & E-commerce Groups',
+    useCase: 'Coordinate campaigns, customer support, commerce journeys and multi-location reporting.',
   },
   {
-    name: 'E-commerce Businesses',
-    useCase: 'Send order updates, answer product questions and recover abandoned enquiries automatically.',
+    name: 'Professional & Financial Services',
+    useCase: 'Present specialist capabilities and route consultation requests to the appropriate teams.',
   },
   {
-    name: 'Travel Agencies',
-    useCase: 'Share packages and itineraries, and organize booking enquiries automatically.',
-  },
-  {
-    name: 'Law Firms',
-    useCase: 'Present practice areas professionally and organize consultation requests.',
-  },
-  {
-    name: 'Professional Services',
-    useCase: 'Present specialist capabilities and route consultation enquiries to the right team.',
-  },
-  {
-    name: 'Technology & SaaS',
-    useCase: 'Connect product education, demand generation, sales handover and customer lifecycle workflows.',
+    name: 'Technology & SaaS Companies',
+    useCase: 'Connect demand generation, product education, sales handover and customer lifecycle workflows.',
   },
 ];
 
