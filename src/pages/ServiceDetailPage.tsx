@@ -111,7 +111,7 @@ export default function ServiceDetailPage() {
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="btn-whatsapp"
+              className="btn-primary"
               onClick={() =>
                 trackEvent("service_enquiry", {
                   service: service.slug,
@@ -151,7 +151,7 @@ export default function ServiceDetailPage() {
         <div className="grid gap-10 lg:grid-cols-2">
           <Reveal>
             <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-              Benefits for your business
+              Potential business outcomes
             </h2>
             <ul className="mt-6 space-y-3.5">
               {service.benefits.map((benefit) => (
