@@ -28,7 +28,7 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
 
   if (posts.length > 0) {
     return {
-      articles: [agencyGuide, ...posts.filter(post => (!post.published_at || Date.parse(post.published_at) <= Date.now()) && post.slug !== agencyGuide.slug && !["hyderabad-restaurant-local-seo-whatsapp-bookings", "google-business-profile-optimization-hyderabad", "qr-feedback-systems", "what-a-good-small-business-website-includes"].includes(post.slug)).map((post) => ({
+      articles: [agencyGuide, ...posts.filter(post => (!post.published_at || Date.parse(post.published_at) <= Date.now()) && post.slug !== agencyGuide.slug && !["hyderabad-restaurant-local-seo-whatsapp-bookings", "google-business-profile-optimization-hyderabad", "qr-feedback-systems", "what-a-good-small-business-website-includes", "whatsapp-automation-restaurants", "local-business-website", "instagram-dm-automation-leads", "ai-videos-promote-business"].includes(post.slug)).map((post) => ({
         slug: post.slug,
         title: post.title,
         metaDescription: "",
