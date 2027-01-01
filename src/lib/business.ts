@@ -2,9 +2,9 @@ export const SITE_URL = 'https://arhan-digital.vercel.app';
 
 export const BUSINESS = {
   name: 'Arhan Digital',
-  tagline: 'One growth partner. Every digital system.',
+  tagline: 'Digital platforms · Business systems · AI automation',
   founder: 'Syed Abdul Rahman',
-  role: 'Founder | Digital Growth & AI Automation',
+  role: 'Founder | Digital Technology & Growth',
   location: 'Hyderabad, Telangana, India',
   email: 'abdularhan7416@gmail.com',
   phoneDisplay: '+91 63052 76876',
