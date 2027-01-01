@@ -25,10 +25,10 @@ const SERVICE_OPTIONS = [
 
 const BUDGET_OPTIONS = [
   "Not sure yet",
-  "₹50,000 – ₹1,00,000",
-  "₹1,00,000 – ₹1,50,000",
-  "₹1,50,000 – ₹3,00,000",
-  "₹3,00,000+",
+  "₹1,00,000 – ₹3,00,000",
+  "₹3,00,000 – ₹5,00,000",
+  "₹5,00,000 – ₹10,00,000",
+  "₹10,00,000+",
 ];
 
 interface FormState {
@@ -88,7 +88,7 @@ export default function ContactPage() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'Please enter a valid email address.';
 
     if (!form.service) next.service = 'Please choose a service.';
-    if (form.description.trim().length < 10) next.description = 'Please describe your project in a few words.';
+    if (form.description.trim().length < 10) next.description = 'Please outline the business challenge and the outcome you need.';
     if (!form.consent) next.consent = 'Please allow us to contact you about your enquiry.';
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -140,10 +140,10 @@ export default function ContactPage() {
         <Reveal>
           <p className="eyebrow">Contact</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Plan your next growth system
+            Let’s discuss your organisation’s priorities
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
-            Tell us what you need to improve across marketing, customer journeys, CRM or internal operations. Share a brief and request a tailored proposal.
+            Share your organisation, current challenges and intended outcomes. We will review the brief and recommend a practical next step, scope and proposal.
           </p>
         </Reveal>
 
@@ -226,7 +226,7 @@ export default function ContactPage() {
                 </a>
               </div>
             ) : (
-              <form id="brief" aria-label="Project enquiry" tabIndex={-1} onSubmit={handleSubmit} noValidate className="rounded-2xl border border-white/10 bg-navy/50 p-4 sm:p-8">
+              <form id="brief" aria-label="Business project brief" tabIndex={-1} onSubmit={handleSubmit} noValidate className="rounded-2xl border border-white/10 bg-navy/50 p-4 sm:p-8">
                 <h2 className="text-2xl font-bold">Project enquiry</h2>
                 <p className="mb-6 mt-2 text-sm text-white/75">Fields marked * are required. Please leave out passwords and payment details.</p>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -276,7 +276,7 @@ export default function ContactPage() {
                       value={form.industry}
                       onChange={(e) => set('industry', e.target.value)}
                       className="input-dark"
-                      placeholder="e.g. Real estate group, retail chain, B2B company"
+                      placeholder="e.g. Property group, manufacturing company, hospitality group"
                     />
                   </Field>
                   <Field label="Service Required *" error={errors.service}>
@@ -296,7 +296,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="mt-4">
-                  <Field label="Estimated Budget (Optional)">
+                  <Field label="Indicative Project Investment (Optional)">
                     <select
                       aria-invalid={!!errors.budget} value={form.budget}
                       onChange={(e) => set('budget', e.target.value)}
@@ -317,7 +317,7 @@ export default function ContactPage() {
                       maxLength={3000} aria-invalid={!!errors.description} value={form.description}
                       onChange={(e) => set('description', e.target.value)}
                       className="input-dark min-h-28 resize-y"
-                      placeholder="For example, we need a multi-project website, CRM dashboard and lead routing across our sales team."
+                      placeholder="Describe your current process, teams involved, systems in use and what you want to improve."
                     />
                   </Field>
                 </div>
@@ -353,7 +353,7 @@ export default function ContactPage() {
                   ) : (
                     <>
                       <Send className="h-4 w-4" />
-                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : form.service === 'Performance Marketing (Google & Meta)' ? 'Request a performance marketing proposal' : 'Submit Project Brief'}
+                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : form.service === 'Performance Marketing (Google & Meta)' ? 'Request a performance marketing proposal' : 'Send Business Brief'}
                     </>
                   )}
                 </button>
