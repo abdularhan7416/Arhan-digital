@@ -15,7 +15,7 @@ function page(path, title, description, body) {
   mkdirSync(dir, { recursive: true });
   const url = "https://arhan-digital.vercel.app/" + path;
   const out = html
-    .replace("</head>", path === "" ? '<link rel="preload" as="image" href="/temple-preview.webp" fetchpriority="high"></head>' : "</head>")
+    .replace("</head>", "</head>")
     .replace('property="og:type" content="website"', path.startsWith("blog/") ? 'property="og:type" content="article"' : 'property="og:type" content="website"')
     .replace(/<title>.*?<\/title>/, "<title>" + escape(title) + "</title>")
     .replace(
@@ -86,7 +86,7 @@ ARTICLES.sort((a, b) => (Date.parse(b.date || "") || 0) - (Date.parse(a.date || 
 // Prerender every other sitemap page so each has its own title, canonical and text.
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
 const { SERVICES } = await vite.ssrLoadModule("/src/data/services.ts");
-const { rates, price, terms, packages, inr } = await vite.ssrLoadModule("/src/data/pricing.ts");
+
 await vite.close();
 const p = (x) => "<p>" + escape(x) + "</p>";
 const list = (heading, items) =>
@@ -108,7 +108,7 @@ for (const s of SERVICES.filter((s) => s.slug !== "reviewqr")) {
   const heading = targeted?.heading || s.name;
   const targetedBody = targeted ? "<h2>" + escape(targeted.localHeading) + "</h2>" + targeted.paragraphs.map(p).join("") + "<ul>" + targeted.links.map(([href, label]) => link(href, label)).join("") + "</ul>" : "";
   page("services/" + s.slug, title, description,
-    "<h1>" + escape(heading) + "</h1>" + rates.filter(r=>r[0]===s.slug).map(([,name,amount,unit,scope])=>p(name+" from "+price(amount,unit)+". "+scope)).join("") + p(s.longDescription) + targetedBody + list("Features", s.features) +
+    "<h1>" + escape(heading) + "</h1>" + p(s.longDescription) + targetedBody + list("Features", s.features) +
     list("Benefits", s.benefits) + list("Who is this for?", s.useCases) + list("What you receive", s.deliverables) +
     (s.faqs || []).map((f) => "<h2>" + escape(f.question) + "</h2>" + p(f.answer)).join(""));
 }
@@ -134,8 +134,8 @@ page(india.path.slice(1), india.title, india.description,
   "<h2>Working with us from another city</h2>" + p(india.handoff) +
   '<a href="/blog/choosing-digital-marketing-agency-india">Compare agency proposals</a>');
 // Keep the shared SPA fallback route-neutral. The homepage copy mirrors the enterprise positioning.
-page("", "Digital Growth & AI Automation Agency | Arhan Digital", "Arhan Digital connects websites, custom CRM dashboards, AI workflows, SEO, performance marketing, email and WhatsApp automation, and creative production for ambitious businesses.",
-  '<h1>One growth partner. Every digital system.</h1><p>We design and connect the systems behind ambitious businesses: high-performing websites, custom CRM dashboards, AI-powered workflows, technical and content-led SEO, performance campaigns, customer messaging and branded creative production.</p>' +
+page("", "Digital Growth & AI Automation Partner | Arhan Digital", "Arhan Digital partners with established organisations to connect corporate digital experiences, business systems, AI workflows, search strategy and measurable growth programmes.",
+  '<h1>Build the digital systems behind your next stage of growth.</h1><p>We help established organisations strengthen digital experiences, connect customer and sales operations, and automate critical workflows through a clear, governed delivery approach.</p>' +
   '<p><a href="/services/website-development">Websites</a> · <a href="/services/crm-dashboard-development">Custom CRM dashboards</a> · <a href="/services/workflow-automation">AI workflow automation</a> · <a href="/services/seo-digital-marketing">SEO</a> · <a href="/services/paid-advertising">Performance marketing</a></p>' +
   "<h2>Growth engagements</h2>" + Object.entries(packages).map(([name,fee])=>p(name+" from "+inr(fee*100))).join("") + p(terms) +
   "<h2>Connected digital capabilities</h2>" + serviceLinks +
