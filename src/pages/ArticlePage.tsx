@@ -68,7 +68,11 @@ async function loadArticle(slug: string): Promise<Article | null> {
       .eq("published", true)
       .or("published_at.is.null,published_at.lte."+new Date().toISOString())
       .maybeSingle();
-    if (data) return cmsToArticle(data as CmsPost);
+    if (data) {
+      const post = data as CmsPost;
+      if (/digital marketing cost in hyderabad|local business|restaurant|salon|cafe|gym/i.test(post.title)) return null;
+      return cmsToArticle(post);
+    }
   }
   return null;
 }
