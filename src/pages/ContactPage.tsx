@@ -25,6 +25,36 @@ const SERVICE_OPTIONS = [
   "Other",
 ];
 
+const INDUSTRY_OPTIONS = [
+  "Retail & E-commerce",
+  "Gyms & Fitness",
+  "Hotels & Hospitality",
+  "Restaurants & Cafés",
+  "Clinics & Healthcare",
+  "Salons & Wellness",
+  "Real Estate",
+  "Automotive & Showrooms",
+  "Manufacturing & Distribution",
+  "Education",
+  "Professional Services",
+  "Technology & B2B",
+  "Other",
+];
+
+const SERVICE_QUERY_MAP: Record<string, string> = {
+  "paid-advertising": "Google Ads & Meta Ads",
+  "retail-commerce-automation": "Retail & E-commerce Automation",
+  "website-development": "Website Design, Development & Landing Pages",
+  "whatsapp-automation": "WhatsApp Business Automation",
+  "workflow-automation": "AI & Business Workflow Automation",
+  "seo-digital-marketing": "SEO & Content Marketing",
+  "instagram-automation": "Instagram DM & Lead Automation",
+  "crm-dashboard-development": "CRM, Lead Management & Sales Follow-ups",
+  "ai-video-creation": "AI Video, Branding & Creative Production",
+  "email-automation": "Email & Customer Retention Automation",
+  "business-automation": "Digital Marketing & Social Media Management",
+};
+
 const BUDGET_OPTIONS = [
   "Not sure yet",
   "₹40,000 – ₹75,000",
@@ -60,7 +90,10 @@ const INITIAL: FormState = {
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function ContactPage() {
-  const [form, setForm] = useState<FormState>(() => new URLSearchParams(window.location.search).get('service') === 'paid-advertising' ? { ...INITIAL, service: 'Performance Marketing (Google & Meta)' } : INITIAL);
+  const [form, setForm] = useState<FormState>(() => {
+    const requestedService = new URLSearchParams(window.location.search).get("service") ?? "";
+    return { ...INITIAL, service: SERVICE_QUERY_MAP[requestedService] ?? "" };
+  });
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [serverError, setServerError] = useState('');
@@ -289,14 +322,18 @@ export default function ContactPage() {
                       autoComplete="email"
                     />
                   </Field>
-                  <input name="fax_number" aria-hidden="true" tabIndex={-1} autoComplete="off" className="absolute -left-[10000px]" /><Field label="Organisation Sector (optional)" error={errors.industry}>
-                    <input
-                      aria-invalid={!!errors.industry} type="text"
+                  <input name="fax_number" aria-hidden="true" tabIndex={-1} autoComplete="off" className="absolute -left-[10000px]" /><Field label="Business Type / Industry (optional)" error={errors.industry}>
+                    <select
+                      aria-invalid={!!errors.industry}
                       value={form.industry}
                       onChange={(e) => set('industry', e.target.value)}
-                      className="input-dark"
-                      placeholder="e.g. Real estate group, manufacturer, hospitality group, healthcare network"
-                    />
+                      className="input-dark [color-scheme:dark]"
+                    >
+                      <option value="">Select your business type</option>
+                      {INDUSTRY_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt} className="bg-navy">{opt}</option>
+                      ))}
+                    </select>
                   </Field>
                   <Field label="Service Required *" error={errors.service}>
                     <select
