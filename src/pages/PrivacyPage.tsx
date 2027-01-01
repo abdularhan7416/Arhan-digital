@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         <Reveal>
           <p className="eyebrow">Legal</p>
           <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white">Privacy Policy</h1>
-          <p className="mt-3 text-sm text-white/50">Last updated: December 2026</p>
+          <p className="mt-3 text-sm text-white/50">Last updated: January 1, 2027</p>
         </Reveal>
 
         <Reveal delay={80}>
@@ -44,8 +44,8 @@ export default function PrivacyPage() {
               <h2 className="font-display text-xl font-bold text-white">3. Analytics</h2>
               <p className="mt-3">
                 We use privacy-friendly analytics to understand which pages are visited and which buttons are clicked
-                (for example, WhatsApp clicks and demo requests). Personal form details — your name, phone number,
-                email or project description — are never sent to analytics tools.
+                (for example, WhatsApp clicks and project brief submissions). Personal form details — your name, phone number,
+                email or project description — are not intentionally sent to analytics tools.
               </p>
             </section>
             <section>
