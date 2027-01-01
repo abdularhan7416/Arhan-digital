@@ -137,9 +137,7 @@ export default function BlogPage() {
             Perspectives on connected digital business.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
-            Practical, honest guides on automation, websites, marketing and
-            customer feedback — written from real project experience, without
-            invented statistics.
+            Research-led perspectives on digital platforms, business automation and growth operations. We focus on practical decisions, implementation considerations and measurable outcomes.
           </p>
         </Reveal>
 
