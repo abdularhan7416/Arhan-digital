@@ -6,6 +6,7 @@ import { BUSINESS, SOCIAL_LINKS, telLink, waLink } from '@/lib/business';
 
 const QUICK_LINKS = [
   { label: 'Capabilities', to: '/services' },
+  { label: 'Digital Marketing Agency in Hyderabad', to: '/digital-marketing-agency-hyderabad' },
   { label: 'Home', to: '/' },
   { label: 'Selected Work', to: '/portfolio' },
   { label: 'Our Approach', to: '/about' },
