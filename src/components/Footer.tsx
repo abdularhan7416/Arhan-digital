@@ -26,7 +26,7 @@ export function Footer() {
           <LogoWithName />
           <p className="mt-2 text-sm font-medium text-brand-300">{BUSINESS.tagline}</p>
           <p className="mt-4 text-sm leading-relaxed text-white/60">
-            Arhan Digital partners with ambitious organisations to design connected digital platforms, business systems and growth programmes—delivered with clear scope, governance and practical handover.
+            Arhan Digital partners with established organisations to design connected digital platforms, business systems and growth programmes—delivered with clear scope, governance and practical handover.
           </p>
           {socials.length > 0 && (
             <div className="mt-5 flex gap-3">
