@@ -16,7 +16,7 @@ export default function TermsPage() {
         <Reveal>
           <p className="eyebrow">Legal</p>
           <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white">Terms and Conditions</h1>
-          <p className="mt-3 text-sm text-white/50">Last updated: December 2026</p>
+          <p className="mt-3 text-sm text-white/50">Last updated: January 1, 2027</p>
         </Reveal>
 
         <Reveal delay={80}>
