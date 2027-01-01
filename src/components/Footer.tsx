@@ -17,7 +17,7 @@ const QUICK_LINKS = [
 ];
 
 export function Footer() {
-  const socials = SOCIAL_LINKS.filter((s) => s.url !== null);
+  const socials = SOCIAL_LINKS.filter((s) => s.url !== null);\n  const coreServices = SERVICES.filter((service) => service.slug !== 'reviewqr');
 
   return (
     <footer className="border-t border-white/10 bg-ink-soft">
@@ -61,7 +61,7 @@ export function Footer() {
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Services</h3>
           <ul className="mt-4 space-y-2.5">
-            {SERVICES.map((service) => (
+            {coreServices.map((service) => (
               <li key={service.slug}>
                 <Link to={`/services/${service.slug}`} className="text-sm text-white/60 transition hover:text-white">
                   {service.shortName}
