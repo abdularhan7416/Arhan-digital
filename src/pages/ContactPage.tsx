@@ -58,7 +58,7 @@ const INITIAL: FormState = {
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function ContactPage() {
-  const [form, setForm] = useState<FormState>(() => new URLSearchParams(window.location.search).get('service') === 'paid-advertising' ? { ...INITIAL, service: 'Paid Advertising' } : INITIAL);
+  const [form, setForm] = useState<FormState>(() => new URLSearchParams(window.location.search).get('service') === 'paid-advertising' ? { ...INITIAL, service: 'Performance Marketing (Google & Meta)' } : INITIAL);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [serverError, setServerError] = useState('');
@@ -94,7 +94,7 @@ export default function ContactPage() {
     return Object.keys(next).length === 0;
   };
 
-  const whatsappFallback = () => waLink(form.service === 'Paid Advertising' ? 'Hi Syed, I would like to discuss a performance marketing project for our business.' : 'Hi Syed, I would like to discuss a digital growth and automation project.');
+  const whatsappFallback = () => waLink(form.service === 'Performance Marketing (Google & Meta)' ? 'Hi Syed, I would like to discuss a performance marketing project for our business.' : 'Hi Syed, I would like to discuss a digital growth and automation project.');
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -353,7 +353,7 @@ export default function ContactPage() {
                   ) : (
                     <>
                       <Send className="h-4 w-4" />
-                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : form.service === 'Paid Advertising' ? 'Request an ad quote' : 'Submit Project Brief'}
+                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : form.service === 'Performance Marketing (Google & Meta)' ? 'Request a performance marketing proposal' : 'Submit Project Brief'}
                     </>
                   )}
                 </button>
