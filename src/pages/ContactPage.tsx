@@ -8,24 +8,28 @@ import { trackEvent } from '@/lib/analytics';
 import { submitEnquiry } from '@/lib/enquiries';
 
 const SERVICE_OPTIONS = [
-  'WhatsApp Automation',
-  'Instagram Automation',
-  'Gmail Automation',
-  'Website Development',
-  'SEO',
-  'Paid Advertising',
-  'Digital Marketing',
-  'AI Video Creation',
-  'Graphic Design',
-  'Business Automation',
-  'ReviewQR',
-  'Digital Starter', 'Business Growth', 'Complete Automation', 'Enterprise',
-  'Automation support', 'Google Ads management', 'Meta Ads management', 'Social media management',
-  'Multiple Services',
-  'Other',
+  "Website & Digital Experience",
+  "Custom CRM & Dashboards",
+  "AI & Workflow Automation",
+  "WhatsApp Business Automation",
+  "Gmail & Email Marketing Automation",
+  "Technical, On-Page & Off-Page SEO",
+  "Performance Marketing (Google & Meta)",
+  "AI Video & Creative Production",
+  "Digital Marketing & Brand Design",
+  "Instagram DM Automation",
+  "Enterprise Growth Partnership",
+  "Multiple Services",
+  "Other",
 ];
 
-const BUDGET_OPTIONS = ['Not sure yet', 'Under ₹5,000', '₹5,000 – ₹9,999', '₹10,000 – ₹14,999', '₹15,000 – ₹24,999', '₹25,000 – ₹49,999', '₹50,000 – ₹1,00,000', 'Above ₹1,00,000'];
+const BUDGET_OPTIONS = [
+  "Not sure yet",
+  "₹50,000 – ₹1,00,000",
+  "₹1,00,000 – ₹1,50,000",
+  "₹1,50,000 – ₹3,00,000",
+  "₹3,00,000+",
+];
 
 interface FormState {
   fullName: string;
@@ -60,9 +64,9 @@ export default function ContactPage() {
   const [serverError, setServerError] = useState('');
 
   useSeo({
-    title: 'Contact Arhan Digital — Get a Free 5-Minute Demo | Hyderabad',
+    title: 'Plan a Digital Growth Project | Arhan Digital',
     description:
-      "Tell us what your business needs — WhatsApp automation, website, SEO or AI videos — and get a free 5-minute demonstration from Arhan Digital, Hyderabad.",
+      "Share your business goals, digital systems and delivery requirements. Arhan Digital will review the brief and respond with a suitable next step.",
     path: '/contact',
     jsonLd: breadcrumbJsonLd([
       { name: 'Home', path: '/' },
@@ -90,7 +94,7 @@ export default function ContactPage() {
     return Object.keys(next).length === 0;
   };
 
-  const whatsappFallback = () => waLink(form.service === 'Paid Advertising' ? 'Hi Syed, could you quote for Google or Meta ads?' : 'Hi Syed, I’d like a free demo for my business.');
+  const whatsappFallback = () => waLink(form.service === 'Paid Advertising' ? 'Hi Syed, I would like to discuss a performance marketing project for our business.' : 'Hi Syed, I would like to discuss a digital growth and automation project.');
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -136,10 +140,10 @@ export default function ContactPage() {
         <Reveal>
           <p className="eyebrow">Contact</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Talk to Syed
+            Plan your next growth system
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
-            Ask for a quote or a free five-minute demo. Choose WhatsApp, phone, email or the form below.
+            Tell us what you need to improve across marketing, customer journeys, CRM or internal operations. Share a brief and request a tailored proposal.
           </p>
         </Reveal>
 
@@ -272,7 +276,7 @@ export default function ContactPage() {
                       value={form.industry}
                       onChange={(e) => set('industry', e.target.value)}
                       className="input-dark"
-                      placeholder="e.g. Restaurant, Hotel, Gym"
+                      placeholder="e.g. Real estate group, retail chain, B2B company"
                     />
                   </Field>
                   <Field label="Service Required *" error={errors.service}>
@@ -313,7 +317,7 @@ export default function ContactPage() {
                       maxLength={3000} aria-invalid={!!errors.description} value={form.description}
                       onChange={(e) => set('description', e.target.value)}
                       className="input-dark min-h-28 resize-y"
-                      placeholder="For example, we need a booking page for two hotel branches by March."
+                      placeholder="For example, we need a multi-project website, CRM dashboard and lead routing across our sales team."
                     />
                   </Field>
                 </div>
@@ -349,7 +353,7 @@ export default function ContactPage() {
                   ) : (
                     <>
                       <Send className="h-4 w-4" />
-                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : form.service === 'Paid Advertising' ? 'Request an ad quote' : 'Request My Free Demo'}
+                      {!isSupabaseConfigured || status === 'error' ? 'Continue to WhatsApp' : form.service === 'Paid Advertising' ? 'Request an ad quote' : 'Submit Project Brief'}
                     </>
                   )}
                 </button>
