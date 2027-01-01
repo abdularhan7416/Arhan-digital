@@ -17,7 +17,7 @@ export function FaqSection() {
               Before we build, let’s get the scope right.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/60">
-              Ask about architecture, integrations, data ownership, delivery milestones or ongoing support.
+              Discuss architecture, integrations, data ownership, delivery governance, security considerations, milestones or ongoing support for your organisation.
             </p>
             <a href={waLink("Hi Syed, I’d like to discuss a growth and automation project for our business.")}
               target="_blank" rel="noreferrer" className="btn-secondary mt-7"
@@ -39,9 +39,9 @@ export function FinalCta() {
     <section className="bg-[#0d1527] py-16 text-white sm:py-24" aria-label="Plan a project">
       <div className="container-shell text-center">
         <Reveal>
-          <h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">Bring us the business problem. We’ll map the system.</h2>
+          <h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">Start with the business requirement. Leave with a clear next step.</h2>
           <p className="mx-auto mt-5 max-w-2xl leading-7 text-white/65">
-            Tell us where growth, customer response or internal operations are getting stuck. We’ll review your goals and prepare a scoped next step.
+            Share the business challenge, current environment and intended outcome. We will review the brief and, where there is a fit, clarify discovery requirements and the appropriate proposal process.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link to="/contact" className="btn-primary !rounded-lg"
