@@ -8,27 +8,29 @@ import { trackEvent } from '@/lib/analytics';
 import { submitEnquiry } from '@/lib/enquiries';
 
 const SERVICE_OPTIONS = [
-  "Website & Digital Experience",
-  "Custom CRM & Dashboards",
-  "AI & Workflow Automation",
-  "WhatsApp Customer Experience",
-  "Email & Lifecycle Automation",
-  "Technical, On-Page & Off-Page SEO",
-  "Performance Marketing (Google & Meta)",
-  "AI Video & Creative Production",
-  "Brand & Campaign Operations",
-  "Social Messaging Automation",
-  "Enterprise Growth Partnership",
+  "Digital Marketing & Social Media Management",
+  "Local SEO & Google Business Profile Growth",
+  "Website Design, Development & Landing Pages",
+  "Retail & E-commerce Automation",
+  "WhatsApp Business Automation",
+  "Instagram DM & Lead Automation",
+  "CRM, Lead Management & Sales Follow-ups",
+  "AI & Business Workflow Automation",
+  "Google Ads & Meta Ads",
+  "SEO & Content Marketing",
+  "AI Video, Branding & Creative Production",
+  "Email & Customer Retention Automation",
+  "Multi-location / B2B Growth Programme",
   "Multiple Services",
   "Other",
 ];
 
 const BUDGET_OPTIONS = [
   "Not sure yet",
-  "₹3,00,000 – ₹5,00,000",
-  "₹5,00,000 – ₹10,00,000",
-  "₹10,00,000 – ₹25,00,000",
-  "₹25,00,000+",
+  "₹40,000 – ₹75,000",
+  "₹75,000 – ₹1,25,000",
+  "₹1,25,000 – ₹2,00,000",
+  "₹2,00,000+",
 ];
 
 interface FormState {
@@ -66,7 +68,7 @@ export default function ContactPage() {
   useSeo({
     title: 'Plan a Digital Growth Project | Arhan Digital',
     description:
-      "Share your business goals, digital systems and delivery requirements. Arhan Digital will review the brief and respond with a suitable next step.",
+      "Tell Arhan Digital about your business, marketing goals and automation needs. We will recommend a suitable solution and project investment range.",
     path: '/contact',
     jsonLd: breadcrumbJsonLd([
       { name: 'Home', path: '/' },
@@ -140,10 +142,10 @@ export default function ContactPage() {
         <Reveal>
           <p className="eyebrow">Contact</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Let’s discuss your organisation’s priorities
+            Let’s find the right growth solution for your business
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
-            Share your organisation, current challenges and intended outcomes. We will review the brief and recommend a practical next step, scope and proposal.
+            Tell us what kind of business you run, what is slowing growth and what you want to improve. We will recommend relevant services and a realistic project scope.
           </p>
         </Reveal>
 
