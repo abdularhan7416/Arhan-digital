@@ -3,7 +3,7 @@ import agencyGuide from "@/data/agencyGuide.json";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, Clock } from "lucide-react";
-import { BLOG_CATEGORIES, type Article } from "@/data/articles";
+import { BLOG_CATEGORIES, ARTICLES, type Article } from "@/data/articles";
 import { useCmsData } from "@/lib/useCmsData";
 import { Reveal } from "@/components/Reveal";
 import { useSeo, breadcrumbJsonLd } from "@/lib/seo";
@@ -26,27 +26,42 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
     filter: { published: true },
   });
 
-  if (posts.length > 0) {
-    return {
-      articles: [agencyGuide, ...posts.filter(post => (!post.published_at || Date.parse(post.published_at) <= Date.now()) && post.slug !== agencyGuide.slug && !["hyderabad-restaurant-local-seo-whatsapp-bookings", "google-business-profile-optimization-hyderabad", "qr-feedback-systems", "what-a-good-small-business-website-includes", "whatsapp-automation-restaurants", "local-business-website", "instagram-dm-automation-leads", "ai-videos-promote-business"].includes(post.slug)).map((post) => ({
-        slug: post.slug,
-        title: post.title,
-        metaDescription: "",
-        category: post.category,
-        date:
-          (post.published_at ?? "").slice(0, 10) ||
-          new Date().toISOString().slice(0, 10),
-        readingTime: post.reading_time,
-        author: "Syed Abdul Rahman",
-        excerpt: post.excerpt,
-        coverImage: post.cover_image,
-        sections: [],
-        related: [],
-      }))].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
-      loading,
-    };
-  }
-  return { articles: [agencyGuide], loading };
+  const legacyLocalSlugs = new Set([
+    "hyderabad-restaurant-local-seo-whatsapp-bookings",
+    "google-business-profile-optimization-hyderabad",
+    "qr-feedback-systems",
+    "what-a-good-small-business-website-includes",
+    "whatsapp-automation-restaurants",
+    "local-business-website",
+    "instagram-dm-automation-leads",
+    "ai-videos-promote-business",
+  ]);
+  const cmsArticles = posts
+    .filter(post =>
+      (!post.published_at || Date.parse(post.published_at) <= Date.now()) &&
+      post.slug !== agencyGuide.slug &&
+      !legacyLocalSlugs.has(post.slug) &&
+      !/digital marketing cost in hyderabad|local business|restaurant|salon|cafe|gym/i.test(post.title)
+    )
+    .map((post) => ({
+      slug: post.slug,
+      title: post.title,
+      metaDescription: "",
+      category: post.category,
+      date: (post.published_at ?? "").slice(0, 10) || new Date().toISOString().slice(0, 10),
+      readingTime: post.reading_time,
+      author: "Arhan Digital",
+      excerpt: post.excerpt,
+      coverImage: post.cover_image,
+      sections: [],
+      related: [],
+    }));
+  const unique = new Map<string, Article>();
+  [agencyGuide as Article, ...ARTICLES, ...cmsArticles].forEach(article => unique.set(article.slug, article));
+  return {
+    articles: [...unique.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
+    loading,
+  };
 }
 
 const CATEGORY_ACCENTS: Record<string, string> = {
