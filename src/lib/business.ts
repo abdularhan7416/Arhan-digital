@@ -2,9 +2,9 @@ export const SITE_URL = 'https://arhan-digital.vercel.app';
 
 export const BUSINESS = {
   name: 'Arhan Digital',
-  tagline: 'Automate. Create. Grow.',
+  tagline: 'One growth partner. Every digital system.',
   founder: 'Syed Abdul Rahman',
-  role: 'Founder | Digital Marketing & AI Automation',
+  role: 'Founder | Digital Growth & AI Automation',
   location: 'Hyderabad, Telangana, India',
   email: 'abdularhan7416@gmail.com',
   phoneDisplay: '+91 63052 76876',
@@ -30,12 +30,12 @@ type WhatsAppKind = 'demo' | 'general' | 'website' | 'automation';
 export const waMessage = (kind: WhatsAppKind = 'general', extra?: string) => {
   const base =
     kind === 'demo'
-      ? "Hi Syed, I visited Arhan Digital and I'm interested in your services. Can we schedule a free 5-minute demo for my business?"
+      ? "Hi Syed, I would like to discuss a digital growth, CRM and automation project for our organisation. Please share the next steps for a tailored proposal."
       : kind === 'website'
-        ? "Hi Syed, I visited Arhan Digital and I'm interested in getting a professional website for my business. Could you share more details and pricing?"
+        ? "Hi Syed, I would like to discuss a website and digital experience project for our organisation. Please share the next steps for a tailored proposal."
         : kind === 'automation'
-          ? "Hi Syed, I'm interested in WhatsApp and Instagram automation for my business. Can you show me a free demo?"
-          : "Hi Syed, I visited Arhan Digital and I'm interested in your services. Can we schedule a free 5-minute demo for my business?";
+          ? "Hi Syed, I would like to discuss customer messaging and workflow automation for our organisation. Please share the next steps for a tailored proposal."
+          : "Hi Syed, I would like to discuss a digital growth, CRM and automation project for our organisation. Please share the next steps for a tailored proposal.";
   const text = extra ? `${base} (Regarding: ${extra})` : base;
   return `https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(text)}`;
 };
