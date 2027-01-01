@@ -26,9 +26,7 @@ export function Footer() {
           <LogoWithName />
           <p className="mt-2 text-sm font-medium text-brand-300">{BUSINESS.tagline}</p>
           <p className="mt-4 text-sm leading-relaxed text-white/60">
-            Arhan Digital helps businesses grow with website development, WhatsApp and Instagram automation, SEO,
-            digital marketing and AI-powered content — practical systems built by a founder who works with you
-            directly.
+            Arhan Digital connects digital growth and business operations through websites, custom CRM dashboards, AI and workflow automation, SEO, performance marketing, customer messaging and creative production.
           </p>
           {socials.length > 0 && (
             <div className="mt-5 flex gap-3">
