@@ -38,7 +38,7 @@ function page(path, title, description, body) {
       '<div id="root"></div>',
       '<div id="root"><main class="container-shell py-20 text-white"><a href="/">Arhan Digital</a>' +
         body +
-        '<a href="/contact">Request a free demo</a></main></div>',
+        '<a href="/contact">Request a tailored proposal</a></main></div>',
     );
   writeFileSync(dir + "/index.html", out);
 }
@@ -56,7 +56,7 @@ for (const [slug, name, title, q, flow, staff, metric, service, serviceLabel = "
   );
 }
 // Only include bundled guides and public CMS content available to the reader.
-const ARTICLES = ["agencyGuide", "restaurantGuide"].map(file =>
+const ARTICLES = ["agencyGuide"].map(file =>
   JSON.parse(readFileSync("src/data/" + file + ".json", "utf8")));
 const env = loadEnv("production", process.cwd(), "VITE_SUPABASE_");
 if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY) {
@@ -68,7 +68,7 @@ if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY) {
     url.searchParams.set("order", "published_at.desc");
     const response = await fetch(url, {headers: {apikey: env.VITE_SUPABASE_PUBLISHABLE_KEY}, signal: AbortSignal.timeout(5000)});
     if (!response.ok) throw Error();
-    for (const post of await response.json()) {
+    const legacyEditorialSlugs = new Set(["hyderabad-restaurant-local-seo-whatsapp-bookings", "google-business-profile-optimization-hyderabad", "qr-feedback-systems", "whatsapp-automation-restaurants", "local-business-website", "instagram-dm-automation-leads", "ai-videos-promote-business"]);\n    for (const post of await response.json()) {\n      if (legacyEditorialSlugs.has(post.slug)) continue;
       if (!post.title || !post.slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug) ||
           (post.published_at && !(Date.parse(post.published_at) <= Date.now())) ||
           ARTICLES.some(a => a.slug === post.slug) || !Array.isArray(post.content) ||
