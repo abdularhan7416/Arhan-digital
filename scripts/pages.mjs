@@ -15,7 +15,6 @@ function page(path, title, description, body) {
   mkdirSync(dir, { recursive: true });
   const url = "https://arhan-digital.vercel.app/" + path;
   const out = html
-    .replace("</head>", "</head>")
     .replace('property="og:type" content="website"', path.startsWith("blog/") ? 'property="og:type" content="article"' : 'property="og:type" content="website"')
     .replace(/<title>.*?<\/title>/, "<title>" + escape(title) + "</title>")
     .replace(
