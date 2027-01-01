@@ -158,7 +158,7 @@ export const SERVICES: Service[] = [
     slug: "whatsapp-automation",
     number: "04",
     name: "WhatsApp Business Customer Experience",
-    shortName: "WhatsApp Business Automation",
+    shortName: "WhatsApp Customer Experience",
     description: "Turn WhatsApp into a structured customer-support and lead-qualification channel with automated replies and human handover.",
     longDescription: "We design WhatsApp journeys for enquiries, customer support and sales follow-up. Customers can receive approved answers, share the information your team needs, and be routed to the right person or department. Enquiry data can be logged to your CRM or Google Sheets so the conversation has an operational next step.",
     features: [
@@ -203,7 +203,7 @@ export const SERVICES: Service[] = [
     slug: "email-automation",
     number: "05",
     name: "Gmail, Email Marketing & Lifecycle Automation",
-    shortName: "Email & Gmail Automation",
+    shortName: "Email & Lifecycle Automation",
     description: "Organise business inboxes, route important messages and build consent-based email journeys that support customer relationships.",
     longDescription: "We connect Gmail and email marketing workflows to your sales and service process. This can include enquiry acknowledgement, priority detection, team routing, follow-up reminders, customer segmentation and opt-in campaign journeys. We use approved lists and clear unsubscribe handling rather than unsolicited bulk email.",
     features: [
@@ -293,7 +293,7 @@ export const SERVICES: Service[] = [
     slug: "paid-advertising",
     number: "07",
     name: "Performance Marketing: Google & Meta Ads",
-    shortName: "Performance Marketing & Paid Ads",
+    shortName: "Performance Marketing",
     description: "Plan, launch and optimise paid campaigns with clear conversion tracking and lead-quality feedback.",
     longDescription: "We build performance campaigns around a defined audience, offer and conversion path. This can include Google Search, Meta campaigns, landing pages, tracking, creative variations and lead-quality reviews with your team. Media spend stays in your own advertising account and is approved separately from agency fees.",
     features: [
@@ -382,10 +382,10 @@ export const SERVICES: Service[] = [
   {
     slug: "business-automation",
     number: "09",
-    name: "Digital Marketing, Social Media & Brand Design",
-    shortName: "Digital Marketing & Brand Design",
-    description: "Plan campaigns, design branded content and coordinate publishing across your key digital channels.",
-    longDescription: "We help marketing teams turn business priorities into a clear calendar of campaigns and content. From brand-aligned Canva design and copywriting to channel planning, social publishing support and campaign reporting, the work is coordinated with your broader SEO, paid media and lead-generation goals.",
+    name: "Digital Marketing, Content Operations & Brand Design",
+    shortName: "Brand & Campaign Operations",
+    description: "Coordinate brand content, campaign calendars and channel execution across business units, with clear approval and reporting workflows.",
+    longDescription: "We help marketing teams translate business priorities into a coordinated content and campaign operation. Brand-aligned creative, editorial planning, channel execution, approvals and performance reporting are connected to the wider SEO, paid media and demand-generation programme.",
     features: [
       "Digital marketing strategy and campaign calendar",
       "Social media channel planning",
@@ -409,9 +409,9 @@ export const SERVICES: Service[] = [
       "A clearer view of content output and performance",
     ],
     useCases: [
-      "Marketing departments coordinating multiple brands or product lines",
-      "B2B companies building consistent LinkedIn and social presence",
-      "Businesses that need ongoing design and campaign execution support",
+      "Marketing departments coordinating multiple brands, product lines or regions",
+      "B2B companies building a consistent corporate and executive presence across channels",
+      "Organisations that need structured content production, approvals and campaign execution",
     ],
     deliverables: [
       "Channel and campaign plan",
@@ -427,10 +427,10 @@ export const SERVICES: Service[] = [
   {
     slug: "instagram-automation",
     number: "10",
-    name: "Instagram & Social DM Automation",
-    shortName: "Instagram DM Automation",
-    description: "Route comments, keywords and direct messages into structured enquiries and human follow-up.",
-    longDescription: "We design supported Instagram automation for professional accounts, connecting approved triggers to useful replies and next steps. When someone asks for pricing, a catalogue or project details, the flow can share approved information, collect enquiry details and pass the conversation to your sales team.",
+    name: "Social Messaging & Enquiry Automation",
+    shortName: "Social Messaging Automation",
+    description: "Connect supported social interactions to approved information, structured enquiries and accountable team follow-up.",
+    longDescription: "We design supported social messaging workflows for professional accounts, connecting approved triggers to useful responses and defined next steps. Campaign and product enquiries can be captured with relevant context, routed to the right team and handed over for human follow-up.",
     features: [
       "Keyword-based DM replies",
       "Comment-to-DM journeys where supported",
@@ -444,7 +444,7 @@ export const SERVICES: Service[] = [
     tools: ["ManyChat", "Meta Business Suite", "n8n", "Make.com", "Google Sheets"],
     cta: "Structure Our Social Enquiries",
     whatsappKind: "automation",
-    whatsappNote: "Instagram DM automation",
+    whatsappNote: "social messaging and enquiry automation",
     benefits: [
       "Faster responses to repeat questions",
       "More consistent lead information before handover",
