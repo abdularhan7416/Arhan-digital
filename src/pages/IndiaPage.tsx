@@ -28,7 +28,7 @@ function Calculator() {
           {[leads, opportunities].map((count, i) => <div key={i}>{i ? "Cost per sales opportunity" : "Cost per qualified enquiry"}
             <div className="mt-1 break-words text-2xl">{count ? money.format((ads + fees) / count) : "No " + (i ? "opportunities" : "enquiries")}</div>
           </div>)}
-        </div> : "Use non-negative costs and whole counts. Count one booking per converted enquiry at most."}
+        </div> : "Use non-negative costs and whole counts. Sales opportunities cannot exceed qualified enquiries."}
       </div>
       <p className="mt-5 text-sm leading-6">Illustrative inputs only. Replace them with your actual campaign spend, fees, qualified enquiries and sales opportunities. Use the results to compare channels and review lead quality with your sales team.</p>
     </section>
