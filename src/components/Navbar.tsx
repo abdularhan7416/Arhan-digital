@@ -7,8 +7,8 @@ import { trackEvent } from "@/lib/analytics";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
-  { label: "Our Work", to: "/portfolio" },
-  { label: "About", to: "/about" },
+  { label: "Selected Work", to: "/portfolio" },
+  { label: "Our Approach", to: "/about" },
   { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
 ];
@@ -119,7 +119,7 @@ export function Navbar() {
                     to="/services"
                     className="col-span-2 mt-1 flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
                   >
-                    All services and prices
+                    All capabilities
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -127,7 +127,7 @@ export function Navbar() {
             )}
           </div>
 
-          <Link to="/#pricing" className="px-3 py-2 text-sm font-medium text-white/80 hover:text-white">Pricing</Link>
+          <Link to="/#engagements" className="px-3 py-2 text-sm font-medium text-white/80 hover:text-white">Engagements</Link>
           {NAV_LINKS.slice(1).map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label === "ReviewQR" ? "ReviewQR" : link.label}
@@ -141,7 +141,7 @@ export function Navbar() {
             className="inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-stone-200"
             onClick={() => trackEvent("contact_visit", { location: "header_strategy_call" })}
           >
-            Book a strategy call
+            Request a proposal
           </Link>
         </div>
 
