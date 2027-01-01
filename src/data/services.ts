@@ -468,8 +468,28 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    slug: "reviewqr",
+    slug: "retail-commerce-automation",
     number: "11",
+    name: "Retail, E-commerce & Customer Lifecycle Automation",
+    shortName: "Retail & Commerce Automation",
+    description: "Connect product enquiries, store visits, orders, customer support and repeat-purchase campaigns across retail and commerce businesses.",
+    longDescription: "We map the customer journey from first product discovery to purchase, support and repeat business. Depending on your platforms, this can include WhatsApp product enquiries, catalogue and order-status flows, abandoned-enquiry follow-ups, loyalty and repeat-purchase reminders, review requests, CRM segmentation, inventory or order notifications and reporting. We verify platform access, consent rules and integration support before confirming scope.",
+    features: ["WhatsApp product and availability enquiries", "Customer enquiry capture and sales-team routing", "Order-status and delivery update workflows where supported", "Abandoned-enquiry and approved follow-up journeys", "Repeat-purchase and customer win-back campaigns", "Customer segmentation and CRM records", "Store-visit, appointment or demo booking flows", "Feedback and review-request workflows", "Retail campaign landing pages and lead forms", "Sales and customer engagement reporting"],
+    tools: ["WhatsApp Business Platform", "Shopify", "WooCommerce", "n8n", "Make.com", "Pabbly Connect", "Google Sheets", "Supported CRM integrations"],
+    cta: "Map Our Retail Customer Journey",
+    whatsappKind: "automation",
+    whatsappNote: "retail, e-commerce and customer lifecycle automation",
+    benefits: ["Give customers a clearer route from product question to purchase", "Reduce repetitive manual replies and follow-up work", "Create more consistent post-purchase and repeat-customer communication", "Connect customer conversations to sales records and reporting"],
+    useCases: ["Established retail stores and showroom businesses handling frequent product enquiries", "E-commerce brands coordinating order questions, support and repeat purchases", "Multi-branch retailers seeking consistent customer communication across locations"],
+    deliverables: ["Customer journey and platform-readiness review", "Agreed messaging, enquiry and follow-up workflow design", "Configured integrations and CRM or sheet capture where supported", "Testing, staff handover and workflow documentation"],
+    faqs: [
+      { question: "Can you connect automation to our POS or inventory system?", answer: "We first check the system, API access, account permissions and available connectors. If a supported connection exists, we scope and test it. We will not promise an integration before verifying it." },
+      { question: "Can you send repeat-purchase messages automatically?", answer: "We can design permission-based customer lifecycle messages with appropriate opt-in, frequency controls and opt-out handling. The exact workflow depends on your customer data and messaging platform." }
+    ]
+  },
+  {
+    slug: "reviewqr",
+    number: "12",
     name: "ReviewQR — Customer Feedback Product",
     shortName: "ReviewQR",
     description: "A separate QR feedback product with a private dashboard for reviewing customer experience trends.",
