@@ -102,11 +102,11 @@ const seo = {
 const serviceSeo = JSON.parse(readFileSync("src/data/serviceSeo.json", "utf8"));
 for (const s of SERVICES) {
   const targeted = serviceSeo[s.slug];
-  const [title, description] = targeted ? [targeted.title, targeted.description] : seo[s.slug] || [s.name + " in Hyderabad | Arhan Digital", s.description];
-  const heading = targeted?.heading || (s.slug === "whatsapp-automation" ? "WhatsApp Automation in Hyderabad" : s.slug === "workflow-automation" ? "Marketing automation for Hyderabad businesses" : s.name);
+  const [title, description] = targeted ? [targeted.title, targeted.description] : seo[s.slug] || [s.name + " | Arhan Digital", s.description];
+  const heading = targeted?.heading || s.name;
   const targetedBody = targeted ? "<h2>" + escape(targeted.localHeading) + "</h2>" + targeted.paragraphs.map(p).join("") + "<ul>" + targeted.links.map(([href, label]) => link(href, label)).join("") + "</ul>" : "";
   page("services/" + s.slug, title, description,
-    "<h1>" + escape(heading) + "</h1>" + rates.filter(r=>r[0]===s.slug).map(([,name,amount,unit,scope])=>p(name+" from "+price(amount,unit)+". "+scope)).join("") + p(s.longDescription) + (s.slug === "workflow-automation" ? p("For example, a hotel can send a room enquiry from its website to Google Sheets, alert reception and mark the request as confirmed only after staff check availability.") : "") + targetedBody + (s.slug === "whatsapp-automation" ? '<p><a href="/blog/hyderabad-restaurant-local-seo-whatsapp-bookings">Read the restaurant local SEO and WhatsApp guide</a></p>' : "") + list("Features", s.features) +
+    "<h1>" + escape(heading) + "</h1>" + rates.filter(r=>r[0]===s.slug).map(([,name,amount,unit,scope])=>p(name+" from "+price(amount,unit)+". "+scope)).join("") + p(s.longDescription) + targetedBody + list("Features", s.features) +
     list("Benefits", s.benefits) + list("Who is this for?", s.useCases) + list("What you receive", s.deliverables) +
     (s.faqs || []).map((f) => "<h2>" + escape(f.question) + "</h2>" + p(f.answer)).join(""));
 }
