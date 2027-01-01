@@ -10,8 +10,8 @@ export default function PayInvoice(){
    <p className="text-lg leading-8">Open the private Razorpay link sent with your quote or invoice. Check the business name, amount and reference before paying. If anything differs, contact us first.</p>
    <p className="text-white/75">{terms}</p>
    <h2 className="text-xl font-bold">Need a payment link?</h2>
-   <p>Send your business name and invoice reference. We’ll verify your request and share the link privately. Never send a card number, PIN or OTP.</p>
-   <div className="flex flex-wrap items-center gap-5"><a className="btn-whatsapp" href={waLink("Hi Syed, please send my payment link. Business name and invoice reference: ")}>Request link on WhatsApp</a><Link to="/contact#brief" className="underline">Submit a billing enquiry</Link></div>
+   <p>Submit your business name and invoice reference through our billing enquiry form. We will verify the request and share the payment link privately. Never send a card number, PIN or OTP.</p>
+   <div className="flex flex-wrap items-center gap-5"><Link to="/contact#brief" className="btn-primary">Submit a billing enquiry</Link><a className="underline" href={waLink("Hi Syed, please send my payment link. Business name and invoice reference: ")}>Request link on WhatsApp</a></div>
    <Link className="block text-brand-300 underline" to="/terms">Payment, cancellation and refund terms</Link>
  </article>
 }
