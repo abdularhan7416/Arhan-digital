@@ -70,7 +70,7 @@ export default function VideoGalleryPage() {
                     })
                   }
                 >
-                  Request Sample Concepts
+                  Request a tailored video brief
                 </a>
               </div>
             </Reveal>
@@ -137,11 +137,10 @@ export default function VideoGalleryPage() {
         <Reveal>
           <div className="mt-16 rounded-3xl border border-brand-400/30 bg-gradient-to-br from-brand-500/15 to-violet-500/10 p-8 text-center sm:p-12">
             <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-              Create My Promotional Video
+              Discuss a video production programme
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/65">
-              Tell us about your business and we&apos;ll propose a video concept
-              with a script — free, in your demo call.
+              Share your brand, audience and campaign objectives. We will propose a creative direction and production scope aligned with your requirements.
             </p>
             <a
               href={waLink(
