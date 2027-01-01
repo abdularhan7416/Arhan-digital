@@ -1,67 +1,58 @@
-import { packages as fees, inr, terms } from "@/data/pricing";
 import { Link } from "react-router-dom";
-import { MessageCircle, ArrowRight } from "lucide-react";
+import { ArrowRight, ShieldCheck, Layers3, Network } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PACKAGES } from "@/data/content";
-import { waLink } from "@/lib/business";
-import { trackEvent } from "@/lib/analytics";
+
+const engagementIcons = [Layers3, Network, ShieldCheck];
+const labels = ["Digital Infrastructure", "Connected Growth Systems", "Enterprise Transformation"];
+const summaries = [
+  "Establish a high-quality digital foundation and connect the most important customer touchpoints.",
+  "Bring marketing, sales follow-up and management visibility into a coordinated operating model.",
+  "Design and implement connected digital capabilities across teams, locations or business units.",
+];
 
 export function PackagesSection() {
   return (
-    <section id="pricing" className="bg-[#faf7f0] py-14 text-[#172135] sm:py-22" aria-label="Growth engagement packages">
+    <section id="engagements" className="bg-[#0a1120] py-16 text-white sm:py-24" aria-label="Engagement models">
       <div className="container-shell">
         <Reveal>
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Engagements & investment</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-center font-display text-3xl font-bold tracking-tight text-[#101522] sm:text-4xl">
-            Serious growth needs connected systems.
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">How we engage</p>
+          <h2 className="mx-auto mt-4 max-w-3xl text-center font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            The right scope for the scale of your ambition.
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed text-[#101522]/65">
-            Choose a starting engagement. We tailor the exact architecture, integrations and delivery plan to your team, workflows and growth goals.
+          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-white/60">
+            We do not force complex organisations into off-the-shelf packages. These engagement models provide a starting point for a tailored scope, delivery plan and commercial proposal.
           </p>
         </Reveal>
-
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {PACKAGES.map((pkg, i) => (
-            <Reveal key={pkg.id} delay={i * 70}>
-              <div className={"flex h-full flex-col rounded-2xl border p-5 sm:p-7 " + (pkg.featured ? "border-[#185444] bg-[#143e35] text-white shadow-xl shadow-emerald-950/15" : "border-[#101522]/12 bg-white text-[#101522]")}>
-                {pkg.featured && (
-                  <span className="mb-3 w-fit rounded-md bg-emerald-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-950">
-                    Recommended for scaling teams
-                  </span>
-                )}
-                <p className={"text-[10px] font-bold uppercase tracking-[0.18em] " + (pkg.featured ? "text-emerald-200" : "text-brand-700")}>0{i + 1} · Fixed-scope engagement</p>
-                <h3 className="mt-3 font-display text-xl font-bold">{pkg.name}</h3>
-                <p className="mt-4 text-3xl font-bold tracking-tight">{fees[pkg.name] ? inr(fees[pkg.name] * 100) : "Custom proposal"}</p>
-                <p className={"mt-1 text-xs " + (pkg.featured ? "text-white/65" : "text-[#101522]/55")}>one-time implementation starting fee</p>
-                <p className={"mt-4 text-sm leading-6 " + (pkg.featured ? "text-white/80" : "text-[#101522]/65")}>{pkg.ideal}</p>
-                <ul className="mt-5 flex-1 space-y-3">
-                  {pkg.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-sm leading-5">
-                      <span className={"mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full " + (pkg.featured ? "bg-emerald-200" : "bg-brand-500")} />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={waLink("Hi Syed, please share a tailored scope and proposal for the " + pkg.name + " engagement.")}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={"mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition " + (pkg.featured ? "bg-emerald-100 text-emerald-950 hover:bg-white" : "border border-[#101522]/15 bg-white text-[#101522] hover:border-[#101522]/35")}
-                  onClick={() => trackEvent("whatsapp_click", { location: "package", package: pkg.id })}
-                >
-                  <MessageCircle className="h-4 w-4" /> Discuss this engagement
-                </a>
-              </div>
-            </Reveal>
-          ))}
+          {PACKAGES.map((pkg, i) => {
+            const Icon = engagementIcons[i] ?? Layers3;
+            return (
+              <Reveal key={pkg.id} delay={i * 70}>
+                <article className={`flex h-full flex-col rounded-2xl border p-6 sm:p-7 ${i === 2 ? "border-brand-400/45 bg-gradient-to-b from-brand-500/15 to-[#111c31]" : "border-white/10 bg-white/[0.035]"}`}>
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-300/20 bg-brand-400/10 text-brand-200"><Icon size={21} /></div>
+                  <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-300">Engagement 0{i + 1}</p>
+                  <h3 className="mt-3 font-display text-xl font-semibold">{labels[i] ?? pkg.name}</h3>
+                  <p className="mt-3 text-sm leading-7 text-white/60">{summaries[i]}</p>
+                  <ul className="mt-6 flex-1 space-y-3">
+                    {pkg.features.slice(0, 5).map(feature => (
+                      <li key={feature} className="flex items-start gap-3 text-sm leading-6 text-white/75">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-300" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link to="/contact" className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-brand-300/60 hover:bg-brand-400/10">
+                    Discuss this engagement <ArrowRight size={16} />
+                  </Link>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
-
-        <div className="mt-9 rounded-2xl border border-[#101522]/10 bg-white/70 p-5 text-center sm:p-7">
-          <p className="font-semibold">Need a larger or multi-division rollout?</p>
-          <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-[#101522]/65">We also scope custom enterprise programmes above ₹3,00,000. Ongoing SEO, publishing, campaign management, ad spend, hosting and third-party platform/API fees are priced transparently outside the implementation fee.</p>
-          <p className="mx-auto mt-3 max-w-3xl text-xs leading-5 text-[#101522]/55">{terms}</p>
-          <Link className="mt-5 inline-flex items-center gap-2 font-semibold text-blue-800 underline underline-offset-4" to="/contact">Request a tailored proposal <ArrowRight className="h-4 w-4" /></Link>
-        </div>
+        <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-6 text-white/45">
+          Final deliverables, integrations, responsibilities, timelines, support and fees are confirmed in a written proposal. Advertising spend, hosting, API usage and third-party subscriptions are separate unless explicitly included.
+        </p>
       </div>
     </section>
   );
