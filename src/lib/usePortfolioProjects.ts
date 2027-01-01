@@ -19,7 +19,7 @@ export function usePortfolioProjects() {
     ascending: true,
   });
   if (cmsProjects.length > 0) {
-    return cmsProjects.filter((p) => ['hotel-temple-tree', 'the-balcony-suites', 'advocate-sofia-sameer'].includes(p.slug)).map((p) => ({
+    return cmsProjects.filter((p) => ['hotel-temple-tree', 'the-balcony-suites'].includes(p.slug)).map((p) => ({
       slug: p.slug,
       name: p.name,
       category: p.category,
