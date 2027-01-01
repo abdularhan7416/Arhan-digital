@@ -12,6 +12,8 @@ interface CmsPost {
   id: string;
   slug: string;
   title: string;
+  seo_title?: string | null;
+  meta_description?: string | null;
   category: string;
   excerpt: string;
   reading_time: string;
@@ -46,7 +48,8 @@ function usePublishedArticles(): { articles: Article[]; loading: boolean } {
     .map((post) => ({
       slug: post.slug,
       title: post.title,
-      metaDescription: "",
+      seoTitle: post.seo_title ?? undefined,
+      metaDescription: post.meta_description || post.excerpt,
       category: post.category,
       date: (post.published_at ?? "").slice(0, 10) || new Date().toISOString().slice(0, 10),
       readingTime: post.reading_time,
