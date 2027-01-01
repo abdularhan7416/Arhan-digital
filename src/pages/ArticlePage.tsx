@@ -1,5 +1,4 @@
 import agencyGuide from "@/data/agencyGuide.json";
-import { restaurantGuide } from "@/data/restaurantGuide";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -57,7 +56,6 @@ function cmsToArticle(post: CmsPost): Article {
 
 async function loadArticle(slug: string): Promise<Article | null> {
   if (slug === agencyGuide.slug) return agencyGuide;
-  if (slug === restaurantGuide.slug) return restaurantGuide;
   if (supabase) {
     const { data } = await supabase
       .from("blog_posts")
@@ -140,7 +138,7 @@ export default function ArticlePage() {
     );
   }
 
-  const relatedArticles = [restaurantGuide, ...ARTICLES].filter(
+  const relatedArticles = ARTICLES.filter(
     (a) => article.related.includes(a.slug) && a.slug !== article.slug,
   );
 
@@ -231,9 +229,7 @@ export default function ArticlePage() {
                 Want this working in your business?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-white/65">
-                Arhan Digital sets up automation, websites and marketing for
-                businesses of every size. Get a free 5-minute demo built around
-                your business.
+                Arhan Digital works with organisations on digital platforms, connected business systems and growth programmes. Share your requirements and request a tailored proposal.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link to="/contact" className="btn-primary !py-2.5 text-xs">
