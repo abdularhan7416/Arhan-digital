@@ -43,7 +43,7 @@ export default function IndiaPage() {
       <h1 className="mt-5 max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl">{data.heading}</h1>
       <p className="my-6 max-w-2xl text-lg leading-8 text-white/80">{data.intro}</p>
       <Link to="/contact" className="btn-primary">Discuss your project →</Link>
-      <h2 className="mb-5 mt-14 text-3xl font-bold">Where are you losing customers?</h2>
+      <h2 className="mb-5 mt-14 text-3xl font-bold">Where can digital systems create more value?</h2>
       {data.choices.map(([goal, name, body, path]) => (
         <section key={path} className="grid gap-4 border-t border-white/20 py-6 sm:grid-cols-[1fr_1.5fr]">
           <h3 className="text-xl font-semibold">{goal}</h3>
