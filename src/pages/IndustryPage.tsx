@@ -30,7 +30,7 @@ function Guide({ item }: { item: string[] }) {
       </p>
       <div className="mt-7">
         <a
-          className="inline-flex min-h-12 items-center rounded-lg bg-emerald-200 px-5 text-sm font-semibold text-emerald-950 hover:bg-emerald-100"
+          className="inline-flex min-h-12 items-center rounded-lg bg-brand-500 px-5 text-sm font-semibold text-white hover:bg-brand-400"
           href={waLink("Hello Arhan Digital, our organisation would like to discuss a tailored project for " + name + ". Please share the next steps.")}
           target="_blank"
           rel="noreferrer"
