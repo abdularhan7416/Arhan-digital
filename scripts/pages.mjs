@@ -54,9 +54,14 @@ for (const [slug, name, title, q, flow, staff, metric, service, serviceLabel = "
       '<p><a href="/services/' + service + '">' + escape(serviceLabel) + '</a></p>',
   );
 }
-// Only include bundled guides and public CMS content available to the reader.
-const ARTICLES = ["agencyGuide"].map(file =>
-  JSON.parse(readFileSync("src/data/" + file + ".json", "utf8")));
+// Load the canonical bundled article catalogue through Vite so every
+// published article in the React app is also available to the prerenderer.
+const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
+const { ARTICLES: bundledArticles } = await vite.ssrLoadModule("/src/data/articles.ts");
+const ARTICLES = [
+  ...bundledArticles,
+  JSON.parse(readFileSync("src/data/agencyGuide.json", "utf8")),
+];
 const env = loadEnv("production", process.cwd(), "VITE_SUPABASE_");
 if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY) {
   try {
@@ -83,7 +88,6 @@ if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY) {
 }
 ARTICLES.sort((a, b) => (Date.parse(b.date || "") || 0) - (Date.parse(a.date || "") || 0));
 // Prerender every other sitemap page so each has its own title, canonical and text.
-const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
 const { SERVICES } = await vite.ssrLoadModule("/src/data/services.ts");
 const { terms } = await vite.ssrLoadModule("/src/data/pricing.ts");
 
