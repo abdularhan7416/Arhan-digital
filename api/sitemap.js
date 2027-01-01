@@ -17,10 +17,10 @@ export default async function handler(req, res) {
     if (!response.ok) throw Error("CMS unavailable");
     const posts = await response.json();
     res.setHeader("X-Sitemap-Source", "cms");
-    const links = new Set(["choosing-digital-marketing-agency-india", "hyderabad-restaurant-local-seo-whatsapp-bookings"]);
+    const links = new Set(["choosing-digital-marketing-agency-india"]);\n    const legacyEditorialSlugs = new Set(["hyderabad-restaurant-local-seo-whatsapp-bookings", "google-business-profile-optimization-hyderabad", "qr-feedback-systems", "whatsapp-automation-restaurants", "local-business-website", "instagram-dm-automation-leads", "ai-videos-promote-business"]);
     for (const post of posts)
       if (
-        (!post.published_at || Date.parse(post.published_at) <= Date.now()) &&
+        (!post.published_at || Date.parse(post.published_at) <= Date.now()) &&\n        !legacyEditorialSlugs.has(post.slug) &&
         /^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug)
       )
         links.add(post.slug);
