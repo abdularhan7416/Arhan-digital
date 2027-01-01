@@ -58,38 +58,16 @@ export const PACKAGES: Package[] = [
   },
 ];
 export const INDUSTRIES = [
-  {
-    name: 'Real Estate Developers & Property Groups',
-    useCase: 'Coordinate project discovery, buyer enquiries, sales teams and site-visit workflows across developments.',
-  },
-  {
-    name: 'Hospitality Groups & Resorts',
-    useCase: 'Connect property discovery, group enquiries, guest communications and central reporting across locations.',
-  },
-  {
-    name: 'Manufacturing & Distribution',
-    useCase: 'Capture structured RFQs, route product enquiries and connect commercial teams with operational data.',
-  },
-  {
-    name: 'Healthcare Networks',
-    useCase: 'Coordinate service enquiries and information across facilities using approved systems and privacy-aware workflows.',
-  },
-  {
-    name: 'Education Groups',
-    useCase: 'Connect programme discovery, admissions enquiries, campus routing and management reporting.',
-  },
-  {
-    name: 'Retail & E-commerce Groups',
-    useCase: 'Coordinate campaigns, customer support, commerce journeys and multi-location reporting.',
-  },
-  {
-    name: 'Professional & Financial Services',
-    useCase: 'Present specialist capabilities and route consultation requests to the appropriate teams.',
-  },
-  {
-    name: 'Technology & SaaS Companies',
-    useCase: 'Connect demand generation, product education, sales handover and customer lifecycle workflows.',
-  },
+  { name: 'Retail Stores, Showrooms & E-commerce', useCase: 'Connect product enquiries, order updates, customer support, repeat-purchase campaigns and store-level sales follow-up.' },
+  { name: 'Gyms, Fitness Studios & Wellness Brands', useCase: 'Convert membership enquiries into trial visits, consultations, renewals and member communication.' },
+  { name: 'Hotels, Resorts & Hospitality', useCase: 'Improve direct enquiries, guest communication, reservations, event leads and repeat-guest journeys.' },
+  { name: 'Restaurants, Cafés & Dining Brands', useCase: 'Support local discovery, table enquiries, event requests, customer messaging and repeat visits.' },
+  { name: 'Clinics, Dental Practices & Wellness Centres', useCase: 'Make service discovery, appointment requests and approved patient communication easier.' },
+  { name: 'Salons, Spas & Personal Care', useCase: 'Turn social and WhatsApp enquiries into confirmed appointments, reminders and returning customers.' },
+  { name: 'Real Estate & Automotive Showrooms', useCase: 'Qualify high-intent enquiries, route prospects, arrange visits or test drives and manage follow-up.' },
+  { name: 'Manufacturing, Distribution & B2B', useCase: 'Capture RFQs, qualify product interest and connect commercial teams with sales workflows.' },
+  { name: 'Education & Professional Services', useCase: 'Generate qualified enquiries and route consultation or admissions requests to the right team.' },
+  { name: 'Technology & SaaS Companies', useCase: 'Connect demand generation, product education, sales handover and customer lifecycle workflows.' },
 ];
 
 export const PROCESS_STEPS = [
@@ -129,17 +107,23 @@ export const WHY_US = [
 ];
 
 export const TOOLS = [
-  'WhatsApp',
+  'Google Ads',
+  'Meta Ads',
+  'Google Search Console',
+  'Google Analytics 4',
+  'Looker Studio',
+  'WhatsApp Business',
   'Instagram',
-  'Gmail',
-  'Google Sheets',
+  'Gmail & Google Workspace',
+  'Google Sheets & Excel',
+  'Shopify',
+  'WooCommerce',
   'n8n',
   'Pabbly',
   'Make.com',
   'Zapier',
   'ManyChat',
   'Supabase',
-  'Vercel',
   'WordPress',
   'Canva',
   'Notion',
