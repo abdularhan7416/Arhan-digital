@@ -6,10 +6,10 @@ import { BUSINESS, SOCIAL_LINKS, mailLink, telLink, waLink } from '@/lib/busines
 
 const QUICK_LINKS = [
   { label: 'Pay Invoice', to: '/pay-invoice' },
-  { label: 'Services across India', to: '/digital-marketing-agency-india' },
+  { label: 'Capabilities', to: '/services' },
   { label: 'Home', to: '/' },
-  { label: 'Our Work', to: '/portfolio' },
-  { label: 'About', to: '/about' },
+  { label: 'Selected Work', to: '/portfolio' },
+  { label: 'Our Approach', to: '/about' },
   { label: 'Blog', to: '/blog' },
   { label: 'Contact', to: '/contact' },
   { label: 'Privacy Policy', to: '/privacy-policy' },
@@ -27,7 +27,7 @@ export function Footer() {
           <LogoWithName />
           <p className="mt-2 text-sm font-medium text-brand-300">{BUSINESS.tagline}</p>
           <p className="mt-4 text-sm leading-relaxed text-white/60">
-            Arhan Digital connects digital growth and business operations through websites, custom CRM dashboards, AI and workflow automation, SEO, performance marketing, customer messaging and creative production.
+            Arhan Digital partners with ambitious organisations to design connected digital platforms, business systems and growth programmes—delivered with clear scope, governance and practical handover.
           </p>
           {socials.length > 0 && (
             <div className="mt-5 flex gap-3">
