@@ -136,15 +136,13 @@ export function Navbar() {
         </div>
 
         <div className="hidden lg:block">
-          <a
-            href="/contact"
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/contact"
             className="inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-stone-200"
             onClick={() => trackEvent("contact_visit", { location: "header_strategy_call" })}
           >
             Book a strategy call
-          </a>
+          </Link>
         </div>
 
         <button
@@ -221,7 +219,7 @@ export function Navbar() {
               onClick={() => trackEvent("contact_visit", { location: "mobile_menu_strategy_call" })}
             >
               Request a proposal
-            </Link>        </a>
+            </Link>
           </div>
         </div>
       )}
