@@ -25,10 +25,10 @@ const SERVICE_OPTIONS = [
 
 const BUDGET_OPTIONS = [
   "Not sure yet",
-  "₹1,00,000 – ₹3,00,000",
   "₹3,00,000 – ₹5,00,000",
   "₹5,00,000 – ₹10,00,000",
-  "₹10,00,000+",
+  "₹10,00,000 – ₹25,00,000",
+  "₹25,00,000+",
 ];
 
 interface FormState {
@@ -230,7 +230,7 @@ export default function ContactPage() {
                 <h2 className="text-2xl font-bold">Project enquiry</h2>
                 <p className="mb-6 mt-2 text-sm text-white/75">Fields marked * are required. Please leave out passwords and payment details.</p>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Full Name *" error={errors.fullName}>
+                  <Field label="Name *" error={errors.fullName}>
                     <input
                       aria-invalid={!!errors.fullName} type="text"
                       value={form.fullName}
@@ -240,17 +240,17 @@ export default function ContactPage() {
                       autoComplete="name"
                     />
                   </Field>
-                  <Field label="Business Name *" error={errors.businessName}>
+                  <Field label="Organisation Name *" error={errors.businessName}>
                     <input
                       aria-invalid={!!errors.businessName} type="text"
                       value={form.businessName}
                       onChange={(e) => set('businessName', e.target.value)}
                       className="input-dark"
-                      placeholder="Your business name"
+                      placeholder="Your organisation name"
                       autoComplete="organization"
                     />
                   </Field>
-                  <Field label="WhatsApp Number (with country code) *" error={errors.whatsapp}>
+                  <Field label="Phone / WhatsApp (with country code) *" error={errors.whatsapp}>
                     <input
                       aria-invalid={!!errors.whatsapp} type="tel"
                       value={form.whatsapp}
@@ -270,13 +270,13 @@ export default function ContactPage() {
                       autoComplete="email"
                     />
                   </Field>
-                  <input name="fax_number" aria-hidden="true" tabIndex={-1} autoComplete="off" className="absolute -left-[10000px]" /><Field label="Business Industry (optional)" error={errors.industry}>
+                  <input name="fax_number" aria-hidden="true" tabIndex={-1} autoComplete="off" className="absolute -left-[10000px]" /><Field label="Organisation Sector (optional)" error={errors.industry}>
                     <input
                       aria-invalid={!!errors.industry} type="text"
                       value={form.industry}
                       onChange={(e) => set('industry', e.target.value)}
                       className="input-dark"
-                      placeholder="e.g. Property group, manufacturing company, hospitality group"
+                      placeholder="e.g. Real estate group, manufacturer, hospitality group, healthcare network"
                     />
                   </Field>
                   <Field label="Service Required *" error={errors.service}>
