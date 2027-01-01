@@ -201,6 +201,24 @@ export default function ContactPage() {
                   We use your details to reply. On WhatsApp, review your message before you tap Send.
                 </p>
               </div>
+              <div className="rounded-2xl border border-white/10 bg-navy/50 p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-300">What happens next</p>
+                <ol className="mt-4 space-y-4">
+                  {[
+                    ["01", "Brief review", "We review your goals, current systems and the challenge you described."],
+                    ["02", "Initial discussion", "If the requirement is a fit, we arrange a conversation with the relevant project lead."],
+                    ["03", "Written next step", "Scope, dependencies, milestones and investment are discussed before any delivery commitment."],
+                  ].map(([number, title, body]) => (
+                    <li key={number} className="flex gap-3">
+                      <span className="pt-0.5 text-xs font-semibold text-brand-300">{number}</span>
+                      <div>
+                        <p className="text-sm font-semibold text-white">{title}</p>
+                        <p className="mt-1 text-xs leading-5 text-white/55">{body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </Reveal>
 
@@ -211,8 +229,7 @@ export default function ContactPage() {
                 <ShieldCheck className="h-10 w-10 text-emerald-400" />
                 <h2 className="mt-5 font-display text-2xl font-bold text-white">Enquiry received!</h2>
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
-                  Thank you — your request was submitted successfully. Syed will get back to you shortly, usually on
-                  WhatsApp, to discuss your request.
+                  Thank you — your project brief has been submitted. We will review the information and follow up using the contact details you provided to confirm fit and the appropriate next step.
                 </p>
                 <a
                   href={waLink()}
@@ -222,7 +239,7 @@ export default function ContactPage() {
                   onClick={() => trackEvent('whatsapp_click', { location: 'form_success' })}
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Start Chat Now
+                  Continue on WhatsApp
                 </a>
               </div>
             ) : (
