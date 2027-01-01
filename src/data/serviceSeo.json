@@ -220,6 +220,21 @@
       ]
     ]
   },
+  "retail-commerce-automation": {
+    "title": "Retail & E-commerce Automation Services | Arhan Digital",
+    "description": "Retail automation for product enquiries, WhatsApp customer support, order updates, repeat-purchase campaigns, CRM and customer follow-ups.",
+    "heading": "Connect every step from product enquiry to repeat purchase",
+    "localHeading": "Practical automation for retail stores and commerce brands",
+    "paragraphs": [
+      "Retail customers expect quick product information and useful updates. We design supported workflows for product enquiries, store or demo visits, order questions, customer support and post-purchase communication.",
+      "The right system depends on your POS, inventory, e-commerce platform, WhatsApp setup and customer-consent model. We verify the integration path before committing to delivery and keep staff handover available for exceptions."
+    ],
+    "links": [
+      ["/services/whatsapp-automation", "Explore WhatsApp customer automation"],
+      ["/services/crm-dashboard-development", "Connect customer records and sales follow-up"],
+      ["/contact", "Discuss retail automation"]
+    ]
+  },
   "instagram-automation": {
     "title": "Social Messaging & Enquiry Automation | Arhan Digital",
     "description": "Supported social messaging workflows that qualify enquiries, share approved information and route requests into CRM or accountable team follow-up.",
