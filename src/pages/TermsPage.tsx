@@ -1,7 +1,8 @@
 import { terms } from "@/data/pricing";
+import { Link } from "react-router-dom";
 import { Reveal } from '@/components/Reveal';
 import { useSeo } from '@/lib/seo';
-import { BUSINESS, mailLink } from '@/lib/business';
+import { BUSINESS } from '@/lib/business';
 
 export default function TermsPage() {
   useSeo({
@@ -39,7 +40,7 @@ export default function TermsPage() {
               </p>
               <h3 className="mt-5 font-semibold text-white">Payment, cancellation and refund requests</h3>
               <p className="mt-3">{terms} Your written proposal specifies the exact amount and deadline. Use the private payment link issued for that invoice.</p>
-              <p className="mt-3">To cancel or request a refund, email {BUSINESS.email} with your invoice reference. We review the agreed scope, work already delivered and any approved third-party costs, then confirm the outcome and any refund timeline in writing. Please report duplicate payments with both transaction references.</p>
+              <p className="mt-3">To cancel or request a refund, submit a request through the <Link to="/contact#brief" className="font-medium text-brand-300 underline-offset-2 hover:underline">business enquiry form</Link> and include your invoice reference. We review the agreed scope, work already delivered and any approved third-party costs, then confirm the outcome and any refund timeline in writing. Please report duplicate payments with both transaction references.</p>
             </section>
             <section>
               <h2 className="font-display text-xl font-bold text-white">3. No Guaranteed Results</h2>
@@ -74,10 +75,8 @@ export default function TermsPage() {
             <section>
               <h2 className="font-display text-xl font-bold text-white">7. Contact</h2>
               <p className="mt-3">
-                Questions about these terms? Contact {BUSINESS.founder} at{' '}
-                <a href={mailLink} className="font-medium text-brand-300 underline-offset-2 hover:underline">
-                  {BUSINESS.email}
-                </a>{' '}
+                Questions about these terms? Contact {BUSINESS.founder} through the{' '}
+                <Link to="/contact#brief" className="font-medium text-brand-300 underline-offset-2 hover:underline">business enquiry form</Link>{' '}
                 or WhatsApp {BUSINESS.phoneDisplay}. {BUSINESS.location}.
               </p>
             </section>
