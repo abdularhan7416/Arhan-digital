@@ -10,8 +10,8 @@ import { useSeo } from "@/lib/seo";
 
 export default function HomePage() {
   useSeo({
-    title: "Digital Marketing & Technology Agency in Hyderabad | Arhan Digital",
-    description: "Hyderabad-based digital marketing and technology partner for SEO, corporate websites, Google Ads, custom CRM dashboards and AI workflow automation for growing organisations.",
+    title: "Digital Growth, Marketing & Business Automation Agency in Hyderabad | Arhan Digital",
+    description: "Arhan Digital helps established local businesses, retail brands and B2B organisations grow with digital marketing, SEO, websites, lead generation and AI-powered business automation in Hyderabad.",
     path: "/",
     jsonLd: {
       "@context": "https://schema.org",
@@ -36,15 +36,15 @@ export default function HomePage() {
       <section className="bg-[#0d1527] py-16 text-white sm:py-24">
         <div className="container-shell">
           <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">A connected digital partner</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">Digital experiences that connect every part of your organisation.</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-white/60">From customer acquisition to internal operations, we align digital platforms, automation and growth programmes around your organisation’s priorities.</p>
-          <p className="mx-auto mt-4 max-w-3xl text-center text-xs font-medium leading-6 tracking-wide text-brand-200/80">Based in Hyderabad, working with established organisations across India. Designed for teams managing multiple locations, customer journeys and business systems.</p>
+          <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">More customers. Better customer journeys. Smarter business operations.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-white/60">From retail stores, gyms and clinics to hospitality groups and B2B brands, we combine digital marketing, lead generation, websites and practical automation around the way your business wins and serves customers.</p>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-xs font-medium leading-6 tracking-wide text-brand-200/80">Based in Hyderabad. Working with ambitious local businesses, growing brands and established organisations across India.</p>
           <p className="mx-auto mt-3 max-w-3xl text-center text-xs leading-6 text-white/45">Explore our <Link to="/digital-marketing-agency-hyderabad" className="text-brand-200 underline underline-offset-4">digital marketing and technology services in Hyderabad</Link>.</p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
-              { title: "Attract qualified demand", body: "Corporate digital experiences, technical SEO, content strategy, paid campaigns and brand creative aligned to defined business objectives." },
-              { title: "Connect customer operations", body: "Structured customer communication, enquiry qualification, routing and follow-up workflows with clear human handover." },
-              { title: "Improve operational visibility", body: "CRM workflows, approved system integrations, team dashboards and reporting that help stakeholders see work moving across the organisation." },
+              { title: "Attract the right customers", body: "Local SEO, search campaigns, social content, paid advertising and conversion-focused websites built around your ideal customers." },
+              { title: "Automate customer journeys", body: "WhatsApp and Instagram enquiries, retail customer follow-ups, appointment requests, bookings and lead routing with human handover." },
+              { title: "Turn enquiries into opportunities", body: "CRM pipelines, repeat-customer campaigns, sales follow-ups and dashboards that help owners see what is working." },
             ].map((item, index) => (
               <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
                 <p className="text-xs font-bold uppercase tracking-widest text-brand-300">0{index + 1}</p>
