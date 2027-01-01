@@ -122,7 +122,7 @@ export default function ServiceDetailPage() {
               <MessageCircle className="h-4 w-4" />
               {service.cta}
             </a>
-            <Link to={slug === "paid-advertising" ? "/contact?service=paid-advertising" : "/contact"} className="btn-secondary">
+            <Link to={"/contact?service=" + service.slug} className="btn-secondary">
               Request a Quote
             </Link>
           </div>
