@@ -3,13 +3,12 @@ import { ArrowRight } from "lucide-react";
 import { useServices } from "@/lib/useServices";
 import { Reveal } from "@/components/Reveal";
 import { useSeo, breadcrumbJsonLd } from "@/lib/seo";
-import { terms } from "@/data/pricing";
 
 export default function ServicesPage() {
   const SERVICES = useServices();
   useSeo({
-    title: "Digital Growth, CRM & AI Automation Services | Arhan Digital",
-    description: "Explore websites, custom CRM dashboards, AI workflow automation, WhatsApp and email systems, technical SEO, performance marketing and creative production.",
+    title: "Enterprise Digital Platforms, Automation & Growth | Arhan Digital",
+    description: "Explore enterprise digital platforms, custom CRM and dashboards, AI workflow automation, customer experience systems, SEO and performance marketing.",
     path: "/services",
     jsonLd: breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]),
   });
@@ -20,10 +19,10 @@ export default function ServicesPage() {
         <Reveal>
           <p className="eyebrow">Our capabilities</p>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Strategy, technology and execution under one roof.
+            Digital capability, coordinated around your business.
           </h1>
           <p className="mt-4 max-w-2xl leading-7 text-white/70">
-            Combine the services your business needs into one connected programme—from acquisition and customer communication to CRM, data and operations.
+            We bring digital experience, business systems and growth execution together—planned around your operating model, internal teams and measurable priorities.
           </p>
           <div className="mt-6 rounded-2xl border border-white/10 bg-navy/50 p-5">
             <p className="font-semibold text-white">Project engagements start at ₹50,000.</p>
@@ -47,7 +46,7 @@ export default function ServicesPage() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-8 text-sm text-white/50">ReviewQR remains available as a separate product. <Link className="text-brand-300 underline" to="/services/reviewqr">Explore ReviewQR</Link>.</p>
+        <p className="mt-8 text-sm text-white/50"></p>
       </div>
     </div>
   );
