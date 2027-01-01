@@ -131,7 +131,7 @@ export function Navbar() {
           <Link to="/#engagements" className="px-3 py-2 text-sm font-medium text-white/80 hover:text-white">Engagements</Link>
           {NAV_LINKS.slice(1).map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass}>
-              {link.label === "ReviewQR" ? "ReviewQR" : link.label}
+              {link.label}
             </NavLink>
           ))}
         </div>
