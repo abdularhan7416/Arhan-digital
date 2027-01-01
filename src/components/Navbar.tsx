@@ -14,7 +14,7 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
-  const SERVICES = useServices();
+  const SERVICES = useServices().filter((service) => service.slug !== "reviewqr");
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
