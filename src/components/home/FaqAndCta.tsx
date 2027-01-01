@@ -36,20 +36,20 @@ export function FaqSection() {
 
 export function FinalCta() {
   return (
-    <section className="bg-[#faf7f0] py-14 text-[#172135] sm:py-20" aria-label="Plan a project">
+    <section className="bg-[#0d1527] py-16 text-white sm:py-24" aria-label="Plan a project">
       <div className="container-shell text-center">
         <Reveal>
           <h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">Bring us the business problem. We’ll map the system.</h2>
-          <p className="mx-auto mt-5 max-w-2xl leading-7 text-slate-700">
+          <p className="mx-auto mt-5 max-w-2xl leading-7 text-white/65">
             Tell us where growth, customer response or internal operations are getting stuck. We’ll review your goals and prepare a scoped next step.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link to="/contact" className="btn-primary !rounded-lg !bg-[#185444]"
+            <Link to="/contact" className="btn-primary !rounded-lg"
               onClick={() => trackEvent('contact_visit', { location: 'final_cta' })}>
-              Request a strategy call <ArrowRight className="h-4 w-4" />
+              Request a tailored proposal <ArrowRight className="h-4 w-4" />
             </Link>
             <a href={waLink("Hi Syed, I’d like to discuss a scoped digital growth project.")}
-              target="_blank" rel="noreferrer" className="btn-secondary !rounded-lg !border-[#185444] !text-[#185444]"
+              target="_blank" rel="noreferrer" className="btn-secondary !rounded-lg"
               onClick={() => trackEvent('whatsapp_click', { location: 'final_cta' })}>
               <MessageCircle className="h-4 w-4" /> Message Arhan Digital
             </a>
