@@ -46,7 +46,7 @@ const industries = JSON.parse(readFileSync("src/data/industries.json", "utf8"));
 for (const [slug, name, title, q, flow, staff, metric, service, serviceLabel = "Explore this service"] of industries) {
   page(
     "industries/" + slug,
-    "Digital Marketing for " + name + " in Hyderabad | Arhan Digital",
+    "Digital Growth & Automation for " + name + " | Arhan Digital",
     title + ". " + flow,
     "<h1>" +
       escape(title) +
@@ -95,9 +95,9 @@ const serviceLinks = "<ul>" +
 const articleLinks = "<ul>" + ARTICLES.map((a) => link("/blog/" + a.slug, a.title)).join("") + "</ul>";
 // Keep these titles and descriptions the same as each page's useSeo() call.
 const seo = {
-  "whatsapp-automation": ["WhatsApp Automation in Hyderabad | Arhan Digital", "Set up WhatsApp replies and booking enquiries for Hyderabad cafés, restaurants and hotels. Try Arhan Digital’s interactive demo."],
-  "workflow-automation": ["Marketing Automation Agency in Hyderabad | Arhan Digital", "Connect website enquiries, WhatsApp and Google Sheets. Arhan Digital helps Hyderabad businesses assign leads and track follow-ups."],
-  "ai-video-creation": ["AI Video Creation — Reels, Shorts & Promotional Videos | Arhan Digital", "AI-assisted promotional videos, Instagram reels, YouTube shorts, avatar videos and voiceovers for businesses. See formats and request a sample concept."],
+  "whatsapp-automation": ["WhatsApp Business Automation for Sales & Support | Arhan Digital", "Structure WhatsApp enquiries, qualification, routing and CRM handover for sales, support and multi-location business teams."],
+  "workflow-automation": ["AI & Business Workflow Automation | Arhan Digital", "Connect CRM, Google Sheets, Gmail, WhatsApp and business tools with AI-assisted workflows, routing, reminders and reporting."],
+  "ai-video-creation": ["AI Video & Creative Production for Brands | Arhan Digital", "AI-assisted promotional video, explainers, voiceovers, Canva design systems and channel-ready campaign creative."],
 };
 const serviceSeo = JSON.parse(readFileSync("src/data/serviceSeo.json", "utf8"));
 for (const s of SERVICES) {
@@ -114,11 +114,11 @@ for (const a of ARTICLES)
   page("blog/" + a.slug, a.seoTitle || a.title + " | Arhan Digital Blog", a.metaDescription,
     "<h1>" + escape(a.title) + "</h1>" + a.sections.map((x) => "<h2>" + escape(x.heading) + "</h2>" + x.body.map(p).join("")).join(""));
 for (const [path, title, description, extra] of [
-  ["services", "Digital Marketing Services in Hyderabad | Arhan Digital", "Google Ads, Meta ads, WhatsApp and Instagram automation, website development, SEO, digital marketing, AI video creation, workflow automation and ReviewQR — explore all Arhan Digital services.", serviceLinks + p(terms) + rates.map(([,name,amount,unit])=>p(name+" from "+price(amount,unit))).join("")],
-  ["about", "About Arhan Digital — Founder Syed Abdul Rahman | Hyderabad", "Meet Syed Abdul Rahman, founder of Arhan Digital — a Hyderabad-based agency for website development, automation, SEO and AI-powered content for businesses worldwide."],
-  ["contact", "Contact Arhan Digital — Get a Free 5-Minute Demo | Hyderabad", "Tell us what your business needs — WhatsApp automation, website, SEO or AI videos — and get a free 5-minute demonstration from Arhan Digital, Hyderabad.", p("Phone and WhatsApp: +91 63052 76876. Email: abdularhan7416@gmail.com. Hyderabad, Telangana.")],
-  ["portfolio", "Our Work — Websites, Automation & SaaS Projects | Arhan Digital", "Explore real websites and products built by Arhan Digital: restaurant, hotel, gym, salon and legal websites plus ReviewQR, our own customer feedback SaaS."],
-  ["blog", "Blog — Automation, Websites & Marketing Insights | Arhan Digital", "Practical guides on WhatsApp automation, Instagram DM automation, AI videos, local SEO, business websites and customer feedback for small businesses.", articleLinks],
+  ["services", "Digital Growth, CRM & AI Automation Services | Arhan Digital", "Explore websites, custom CRM dashboards, AI workflow automation, WhatsApp and email systems, technical SEO, performance marketing and creative production.", serviceLinks + p(terms) + Object.entries(packages).map(([name,fee])=>p(name+" from "+inr(fee*100))).join("")],
+  ["about", "About Arhan Digital — Digital Growth & Automation", "Meet Arhan Digital, a Hyderabad-based digital growth and automation partner for organisations across India and other markets."],
+  ["contact", "Plan a Digital Growth Project | Arhan Digital", "Share your business goals, digital systems and delivery requirements. Request a scoped proposal from Arhan Digital.", p("Phone and WhatsApp: +91 63052 76876. Email: abdularhan7416@gmail.com. Hyderabad, Telangana.")],
+  ["portfolio", "Selected Digital Builds & Product Work | Arhan Digital", "Explore selected website, automation, dashboard and product builds from Arhan Digital. Examples demonstrate capabilities and are not presented as enterprise client case studies."],
+  ["blog", "Insights — Digital Growth, SEO & Automation | Arhan Digital", "Practical insights on CRM, business automation, technical SEO, performance marketing, email, WhatsApp and creative operations.", articleLinks],
   ["privacy-policy", "Privacy Policy | Arhan Digital", "How Arhan Digital collects, uses and protects the information you share through our website and forms."],
   ["terms", "Terms and Conditions | Arhan Digital", "Terms of service for using the Arhan Digital website and engaging our digital services."],
 ])
@@ -131,16 +131,15 @@ page(india.path.slice(1), india.title, india.description,
   "<h2>Cost per enquiry and booking calculator</h2>" + p(india.example) +
   "<h2>Working with us from another city</h2>" + p(india.handoff) +
   '<a href="/blog/choosing-digital-marketing-agency-india">Compare agency proposals</a>');
-// Keep the shared SPA fallback route-neutral. Only the homepage gets this copy.
-page("", "Digital Marketing Agency in Hyderabad | Arhan Digital", "Arhan Digital helps hotels, resorts and local businesses get enquiries through Google Ads, Meta ads, local SEO, websites and WhatsApp automation in Hyderabad.",
-  '<h1>Digital marketing agency in Hyderabad</h1><p>Arhan Digital helps hotels, resorts and local businesses get enquiries through Google Ads, Meta ads, local SEO, websites and WhatsApp automation in Hyderabad.</p>' +
-  '<p><a href="/services/paid-advertising">Google Ads and Meta ads</a> · <a href="/services/seo-digital-marketing">Local SEO</a> · <a href="/services/whatsapp-automation">WhatsApp automation</a> · <a href="/services/workflow-automation">Workflow automation</a></p>' +
-  "<h2>Service packages</h2>" + Object.entries(packages).map(([name,fee])=>p(name+" from "+inr(fee*100))).join("") + p(terms) +
-  '<h2>How do you choose the best digital marketing agency in Hyderabad?</h2><p>Give each agency the same test. A guest searches for a hotel near HITEC City and asks about early check-in. Can they find the policy, send their dates and reach reception on a phone? Ask the agency to show each step and explain how it counts confirmed stays separately from WhatsApp clicks.</p><p>When comparing a digital marketing company in Hyderabad, ask for a practical audit: which page is hard to find in Google, where mobile visitors struggle to enquire, and how you can track the enquiries you receive.</p>' +
-  '<p><a href="/industries/hotels">Hotel enquiry example</a> · <a href="/digital-marketing-agency-india">India services and cost calculator</a></p>' +
-  '<p><a href="/blog/choosing-digital-marketing-agency-india">How to choose a digital marketing agency in India</a></p>' +
-  '<p><a href="/services">All services</a> · <a href="/portfolio">Our work</a> · <a href="/about">About</a> · <a href="/blog">Blog</a></p>' +
-  '<h2>Built for your kind of business</h2><ul>' + industries.map(([slug,name]) => link("/industries/" + slug, "Digital marketing for " + name + " in Hyderabad")).join("") + '</ul>' + "<h2>Explore our services</h2>" + serviceLinks);
+// Keep the shared SPA fallback route-neutral. The homepage copy mirrors the enterprise positioning.
+page("", "Digital Growth & AI Automation Agency | Arhan Digital", "Arhan Digital connects websites, custom CRM dashboards, AI workflows, SEO, performance marketing, email and WhatsApp automation, and creative production for ambitious businesses.",
+  '<h1>One growth partner. Every digital system.</h1><p>We design and connect the systems behind ambitious businesses: high-performing websites, custom CRM dashboards, AI-powered workflows, technical and content-led SEO, performance campaigns, customer messaging and branded creative production.</p>' +
+  '<p><a href="/services/website-development">Websites</a> · <a href="/services/crm-dashboard-development">Custom CRM dashboards</a> · <a href="/services/workflow-automation">AI workflow automation</a> · <a href="/services/seo-digital-marketing">SEO</a> · <a href="/services/paid-advertising">Performance marketing</a></p>' +
+  "<h2>Growth engagements</h2>" + Object.entries(packages).map(([name,fee])=>p(name+" from "+inr(fee*100))).join("") + p(terms) +
+  "<h2>Connected digital capabilities</h2>" + serviceLinks +
+  '<h2>Built for complex, multi-team organisations</h2><p>Real estate developers, hospitality groups, retail and ecommerce brands, healthcare networks, education providers, manufacturers, professional services and technology companies.</p>' +
+  '<p><a href="/industries/real-estate">Real estate</a> · <a href="/industries/hotels">Hospitality groups</a> · <a href="/industries/manufacturing">Manufacturing and B2B</a> · <a href="/industries/technology-saas">Technology and SaaS</a></p>' +
+  '<p><a href="/services">All services</a> · <a href="/portfolio">Selected work</a> · <a href="/about">About</a> · <a href="/blog">Insights</a> · <a href="/contact">Request a proposal</a></p>');
 for (const [, url] of readFileSync("public/sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
   if (!generated.has(new URL(url).pathname.slice(1))) throw Error("Missing HTML for " + url);
 }
