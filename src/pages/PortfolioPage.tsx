@@ -27,7 +27,7 @@ export default function PortfolioPage() {
     <div className="pt-28 pb-24 sm:pt-36">
       <div className="container-shell">
         <Reveal>
-          <p className="eyebrow">Selected work</p>
+          <p className="eyebrow">Portfolio · Demonstrations</p>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">Selected capability demonstrations—not borrowed client claims.</h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/65">
             Explore selected website and digital-experience demonstrations. Each example shows aspects of our design and implementation approach. We distinguish demonstration work from commissioned client engagements and do not imply enterprise-scale results that have not been independently established.
@@ -72,7 +72,7 @@ export default function PortfolioPage() {
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-300">Capability demonstration</p>
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-300">Demonstration project</p>
                   <p className="text-sm leading-7 text-white/70">{project.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.features.map(feature => <span key={feature} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] text-white/60">{feature}</span>)}
@@ -92,7 +92,7 @@ export default function PortfolioPage() {
         <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.035] p-6 sm:p-8">
           <p className="eyebrow">Your organisation deserves a solution designed around its requirements</p>
           <h2 className="mt-3 max-w-2xl text-2xl font-semibold text-white sm:text-3xl">The right solution starts with your operating reality.</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/60">We do not assume a demonstration is a ready-made answer. We map your requirements, existing platforms, data permissions and delivery priorities before recommending an approach.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/60">Demonstrations are starting points for discussion, not pre-packaged solutions. For organisation-wide requirements, we begin with discovery, map stakeholders and existing systems, confirm access and dependencies, then document scope, ownership, milestones and acceptance criteria.</p>
           <Link to="/contact" className="btn-primary mt-6">Discuss your project <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
