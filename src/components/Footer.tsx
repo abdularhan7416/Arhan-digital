@@ -17,7 +17,8 @@ const QUICK_LINKS = [
 ];
 
 export function Footer() {
-  const socials = SOCIAL_LINKS.filter((s) => s.url !== null);\n  const coreServices = SERVICES.filter((service) => service.slug !== 'reviewqr');
+  const socials = SOCIAL_LINKS.filter((s) => s.url !== null);
+  const coreServices = SERVICES.filter((service) => service.slug !== 'reviewqr');
 
   return (
     <footer className="border-t border-white/10 bg-ink-soft">
