@@ -38,7 +38,7 @@ export function PackagesSection() {
                       </li>
                     ))}
                   </ul>
-                  <Link to="/contact" className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-brand-300/60 hover:bg-brand-400/10">
+                  <Link to={"/contact?package=" + pkg.id} className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-brand-300/60 hover:bg-brand-400/10">
                     Choose this package <ArrowRight size={16} />
                   </Link>
                 </article>
