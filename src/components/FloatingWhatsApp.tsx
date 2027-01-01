@@ -14,10 +14,10 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with Arhan Digital on WhatsApp"
-      className="fixed bottom-20 right-4 z-40 hidden md:flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] p-3.5 shadow-lg shadow-[#25D366]/30 transition hover:scale-105 md:bottom-6"
+      className="fixed bottom-20 right-4 z-40 hidden h-13 w-13 items-center justify-center rounded-full border border-white/15 bg-[#101b31] p-3.5 shadow-xl shadow-black/30 transition hover:-translate-y-0.5 hover:border-brand-300/50 md:bottom-6 md:flex"
       onClick={() => trackEvent('whatsapp_click', { location: 'floating_button' })}
     >
-      <MessageCircle className="h-6 w-6 text-[#062613]" />
+      <MessageCircle className="h-6 w-6 text-[#25D366]" />
     </a>
   );
 }
@@ -50,7 +50,7 @@ export function MobileActionBar() {
           onClick={() => trackEvent('whatsapp_click', { location: 'mobile_bar' })}
         >
           <MessageCircle className="h-4 w-4" />
-          WhatsApp
+          Message
         </a>
         <a
           tabIndex={visible ? 0 : -1}
@@ -59,7 +59,7 @@ export function MobileActionBar() {
           onClick={() => trackEvent('phone_call', { location: 'mobile_bar' })}
         >
           <Phone className="h-4 w-4 text-brand-400" />
-          Call Now
+          Call
         </a>
         <Link
           tabIndex={visible ? 0 : -1}
@@ -68,7 +68,7 @@ export function MobileActionBar() {
           onClick={() => trackEvent('contact_visit', { location: 'mobile_bar' })}
         >
           <CalendarClock className="h-4 w-4" />
-          Contact
+          Enquire
         </Link>
       </div>
     </div>
