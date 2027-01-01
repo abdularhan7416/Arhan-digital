@@ -217,23 +217,22 @@ export default function ArticlePage() {
 
             {article.slug === agencyGuide.slug && (
               <p className="text-brand-300 underline-offset-4">
-                <Link className="underline" to="/">Try the demo and select Gym</Link> ·{" "}
-                <Link className="underline" to="/services/seo-digital-marketing">Local SEO services</Link> ·{" "}
-                <Link className="underline" to="/digital-marketing-agency-india">Calculate cost per enquiry</Link> ·{" "}
-                <Link className="underline" to="/services/whatsapp-automation">WhatsApp automation</Link>
+                <Link className="underline" to="/services">Explore our capabilities</Link> ·{" "}
+                <Link className="underline" to="/industries/real-estate">Industry solutions</Link> ·{" "}
+                <Link className="underline" to="/digital-marketing-agency-india">Our approach across India</Link>
               </p>
             )}
             {/* Contact CTA */}
             <div className="rounded-2xl border border-brand-400/30 bg-gradient-to-br from-brand-500/15 to-violet-500/10 p-7">
               <h2 className="font-display text-xl font-bold text-white">
-                Want this working in your business?
+                Planning a similar initiative?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-white/65">
                 Arhan Digital works with organisations on digital platforms, connected business systems and growth programmes. Share your requirements and request a tailored proposal.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link to="/contact" className="btn-primary !py-2.5 text-xs">
-                  Get a Free Demo
+                  Request a Proposal
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <a
@@ -246,7 +245,7 @@ export default function ArticlePage() {
                   }
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
-                  Chat on WhatsApp
+                  Speak with our team
                 </a>
               </div>
             </div>
