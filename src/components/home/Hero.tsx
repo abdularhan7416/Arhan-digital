@@ -3,9 +3,9 @@ import { ArrowUpRight, ShieldCheck, Workflow, ChartNoAxesCombined, Layers3 } fro
 import { trackEvent } from "@/lib/analytics";
 
 const pillars = [
-  { icon: Layers3, title: "Digital experiences", detail: "Corporate platforms and customer journeys" },
-  { icon: Workflow, title: "Intelligent operations", detail: "CRM, data and connected workflows" },
-  { icon: ChartNoAxesCombined, title: "Growth & insight", detail: "Search, campaigns and performance visibility" },
+  { icon: Layers3, title: "Qualified demand", detail: "Corporate platforms and customer journeys" },
+  { icon: Workflow, title: "Connected customer operations", detail: "CRM, data and connected workflows" },
+  { icon: ChartNoAxesCombined, title: "Operational visibility", detail: "Search, campaigns and performance visibility" },
 ];
 
 export function Hero() {
