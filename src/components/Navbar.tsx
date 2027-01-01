@@ -215,17 +215,13 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <a
-              href={demoLink(location.pathname)}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/contact"
               className="btn-primary mt-3"
-              onClick={() =>
-                trackEvent("contact_visit", { location: "mobile_menu_strategy_call" })
-              }
+              onClick={() => trackEvent("contact_visit", { location: "mobile_menu_strategy_call" })}
             >
-              WhatsApp demo
-            </a>
+              Request a proposal
+            </Link>        </a>
           </div>
         </div>
       )}
