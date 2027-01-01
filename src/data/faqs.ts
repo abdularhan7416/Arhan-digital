@@ -4,82 +4,53 @@ export interface Faq {
 }
 
 export const FAQS: Faq[] = [
-  {question:"How many AI videos do I get for ₹2,999?",answer:"One vertical promotional video up to 30 seconds, including a short script, captions, music and one round of edits. Additional versions are quoted separately."},
-  {question:"Do I pay for automation every month?",answer:"Setup is a one-time fee from ₹4,999 each for WhatsApp or Instagram, and ₹3,999 for Gmail. Optional support costs ₹1,999 a month per channel. Your platform or messaging provider may still charge you separately."},
   {
-    question: 'What services does Arhan Digital provide?',
-    answer:
-      'We provide WhatsApp and Instagram automation, Gmail and email automation, website design and development, SEO and digital marketing, AI video creation, graphic design, business workflow automation, and our own QR feedback product, ReviewQR. You can purchase a single service or combine several into one project.',
+    question: "What does an Arhan Digital engagement include?",
+    answer: "We combine strategy and implementation across websites, CRM dashboards, AI and business automation, SEO, performance marketing, email and WhatsApp journeys, and creative production. The exact deliverables, owners and milestones are written into the project proposal.",
   },
   {
-    question: 'How does WhatsApp automation work?',
-    answer:
-      'When a customer messages your business number, an automated flow replies instantly — greeting them, sharing your menu or service information, and offering buttons like "View Menu" or "Book Now". Their enquiry is saved to a sheet or dashboard and you get notified. Complex conversations are handed over to you or your staff.',
+    question: "What is the starting investment?",
+    answer: "Fixed-scope implementation engagements start at ₹50,000. Growth Engine engagements start at ₹1,50,000 and Enterprise Transformation engagements start at ₹3,00,000. Larger or multi-division programmes are scoped separately.",
   },
   {
-    question: 'Can I get a free demonstration?',
-    answer:
-      'Yes. We offer a free 5-minute demo tailored to your business — on WhatsApp or a call. You will see a working example built around your industry before you decide anything.',
+    question: "Are the packages monthly retainers?",
+    answer: "No. The three public package prices are starting fees for fixed-scope implementation projects. Ongoing SEO, content publishing, campaign management and support can be proposed as separate retainers.",
   },
   {
-    question: 'Can you automate Instagram messages?',
-    answer:
-      'Yes. We set up automatic DM replies, comment-to-DM automation, keyword-based responses and story reply automation using tools like ManyChat, with human handover for serious enquiries.',
+    question: "Can you build a custom CRM and management dashboard?",
+    answer: "Yes. We can map your lead stages, team ownership, follow-ups, data fields and reporting requirements, then scope a private CRM or dashboard. Google Sheets or Excel can be connected where appropriate, with a clearly defined source of truth.",
   },
   {
-    question: 'Can automation work outside business hours?',
-    answer:
-      'Yes — that is one of the biggest benefits. Automated replies work 24/7, so customers get instant answers at night, on weekends and during holidays. Enquiries are collected and waiting for you when you are back.',
+    question: "Will our customer data be saved in Google Sheets?",
+    answer: "Where it fits the project, we can connect forms and workflows to Google Sheets and/or a database-backed CRM. Before launch, we agree which system stores each record, who can access it, how it is retained and how your team receives the data.",
   },
   {
-    question: 'Can you build a website for my business?',
-    answer:
-      'Yes. We build responsive, SEO-friendly websites for restaurants, hotels, gyms, salons, clinics, real estate, professionals and many other industries — from simple landing pages to full business websites with enquiry systems and dashboards.',
+    question: "Can you connect WhatsApp, Gmail and Instagram to our CRM?",
+    answer: "We can connect supported account and platform workflows where the required permissions, API access and provider capabilities are available. We verify these requirements before promising a specific integration.",
   },
   {
-    question: 'Can you improve my existing website?',
-    answer:
-      'Yes. We redesign and improve existing websites — better speed, modern design, mobile responsiveness, SEO fixes and new features like WhatsApp integration, contact forms or booking enquiries.',
+    question: "Do you provide on-page and off-page SEO?",
+    answer: "Yes. SEO scope can include technical fixes, keyword mapping, on-page optimisation, content planning, internal linking, structured data and ethical off-page outreach or digital PR. We do not guarantee ranking positions or fixed backlink counts.",
   },
   {
-    question: 'How much does a website cost?',
-    answer:
-      'Standalone websites start at ₹9,999. Digital Starter begins at ₹14,999 with basic SEO, WhatsApp and Google Maps integration. We confirm the final scope in writing.',
+    question: "Do you create AI videos and social media designs?",
+    answer: "Yes. We produce AI-assisted video concepts, scripts, voiceovers, subtitles and channel-ready edits, alongside Canva-based brand creatives, campaign graphics and agreed content calendars. Quantities and revisions are defined in the proposal.",
   },
   {
-    question: 'How long does development take?',
-    answer:
-      'Timelines depend on the scope of the project. A simple landing page takes days, a full business website typically takes a few weeks, and automation setups are often faster. You get a clear timeline in writing before work begins.',
+    question: "Is advertising spend included in the package price?",
+    answer: "No. Google and Meta media spend is paid directly by you to the relevant platform. Ad budgets, third-party tools, messaging fees, hosting and API subscriptions are separated from our professional fees.",
   },
   {
-    question: 'Do you provide international services?',
-    answer:
-      'Yes. While we are based in Hyderabad, India, we work with businesses in India, the UAE, the USA, the UK and worldwide. Communication happens over WhatsApp, email and calls — whatever suits you.',
+    question: "Who owns our website, CRM and data?",
+    answer: "Ownership, account access, permissions, hosting, data export and handover are documented in the proposal. We aim to build on client-owned accounts wherever practical and do not ask clients to share passwords in messages.",
   },
   {
-    question: 'Are third-party software charges included?',
-    answer:
-      'No. Automation platforms (like ManyChat, Pabbly or n8n hosting), WhatsApp Business API fees, domain, hosting and similar third-party subscriptions carry their own platform fees, which are separate from our service charges. We always tell you about these costs upfront — before you commit.',
+    question: "Can you work with our existing internal team?",
+    answer: "Yes. We can work with your marketing, sales, operations or IT contacts, define approval owners and provide documentation and walkthroughs so the delivered system fits your operating process.",
   },
   {
-    question: 'Can I manage my website after launch?',
-    answer:
-      'Yes. We can hand over a website you can edit yourself, or handle updates for you under a maintenance arrangement — your choice. Either way, you own your website and its content.',
-  },
-  {
-    question: 'Do you provide ongoing support?',
-    answer:
-      'Yes. Every project includes an agreed support period after launch, and ongoing support and improvement plans are available. We stay reachable on WhatsApp.',
-  },
-  {
-    question: 'Can I purchase only one service?',
-    answer:
-      'Absolutely. You do not need a package — you can hire us for just website development, just automation, just SEO, or any single service. Packages exist for businesses that want multiple services together.',
-  },
-  {
-    question: 'What is ReviewQR?',
-    answer:
-      'ReviewQR is our own QR-based customer feedback product. You get a unique QR code for your business, customers scan and rate their experience in under a minute, and you review ratings, comments and trends in a private dashboard. Try the live demo on our ReviewQR page.',
+    question: "Do you work outside Hyderabad?",
+    answer: "Yes. Arhan Digital is based in Hyderabad and can work remotely with organisations across India and other markets, subject to project requirements, platform access and agreed working hours.",
   },
 ];
 
