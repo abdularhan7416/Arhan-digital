@@ -152,6 +152,10 @@ export default function ContactPage() {
           {/* Contact info */}
           <Reveal delay={60}>
             <div className="space-y-3">
+              <div className="rounded-2xl border border-white/10 bg-navy/50 p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-300">A direct point of contact</p>
+                <p className="mt-2 text-sm leading-7 text-white/65">Arhan Digital is founder-led. Your initial brief is reviewed directly by the project lead, and any specialist delivery requirements are discussed before scope is confirmed.</p>
+              </div>
               <div className="rounded-2xl border border-white/10 bg-navy/50 p-4">
                 <p className="font-display text-base font-semibold text-white">{BUSINESS.founder}</p>
                 <p className="mt-0.5 text-xs text-brand-300">Founder, {BUSINESS.name}</p>
@@ -198,7 +202,7 @@ export default function ContactPage() {
               <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-navy/50 p-4">
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
                 <p className="text-sm leading-relaxed text-white/60">
-                  We use your details to reply. On WhatsApp, review your message before you tap Send.
+                  Your details are used to assess and respond to this enquiry. Avoid submitting credentials, sensitive personal data or confidential business information.
                 </p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-navy/50 p-5">
@@ -245,7 +249,7 @@ export default function ContactPage() {
             ) : (
               <form id="brief" aria-label="Organisation project brief" tabIndex={-1} onSubmit={handleSubmit} noValidate className="rounded-2xl border border-white/10 bg-navy/50 p-4 sm:p-8">
                 <h2 className="text-2xl font-bold">Project enquiry</h2>
-                <p className="mb-6 mt-2 text-sm text-white/75">Fields marked * are required. Please leave out passwords and payment details.</p>
+                <p className="mb-6 mt-2 text-sm text-white/65">Share enough context for us to understand the requirement. Please do not include passwords, confidential records or payment details in this form.</p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Name *" error={errors.fullName}>
                     <input
