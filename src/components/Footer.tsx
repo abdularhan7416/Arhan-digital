@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ClipboardList, MapPin, Phone } from 'lucide-react';
 import { LogoWithName } from '@/components/Logo';
 import { SERVICES } from '@/data/services';
-import { BUSINESS, SOCIAL_LINKS, mailLink, telLink, waLink } from '@/lib/business';
+import { BUSINESS, SOCIAL_LINKS, telLink, waLink } from '@/lib/business';
 
 const QUICK_LINKS = [
   { label: 'Capabilities', to: '/services' },
@@ -76,20 +76,24 @@ export function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-white/60">
             <li>
               <a
-                href={waLink()}
-                target="_blank"
-                rel="noreferrer"
+                href={telLink}
                 className="flex items-center gap-2.5 transition hover:text-white"
               >
                 <Phone className="h-4 w-4 shrink-0 text-brand-400" />
-                {BUSINESS.phoneDisplay}
+                Call {BUSINESS.phoneDisplay}
               </a>
             </li>
             <li>
-              <a href={mailLink} className="flex items-center gap-2.5 break-all transition hover:text-white">
-                <Mail className="h-4 w-4 shrink-0 text-brand-400" />
-                {BUSINESS.email}
+              <a href={waLink()} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 transition hover:text-white">
+                <Phone className="h-4 w-4 shrink-0 text-[#25D366]" />
+                WhatsApp business enquiry
               </a>
+            </li>
+            <li>
+              <Link to="/contact#brief" className="flex items-center gap-2.5 transition hover:text-white">
+                <ClipboardList className="h-4 w-4 shrink-0 text-brand-400" />
+                Submit a project brief
+              </Link>
             </li>
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
