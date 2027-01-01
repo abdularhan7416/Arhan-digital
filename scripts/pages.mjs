@@ -125,6 +125,14 @@ for (const [path, title, description, extra] of [
   ["terms", "Terms and Conditions | Arhan Digital", "Terms of service for using the Arhan Digital website and engaging our digital services."],
 ])
   page(path, title, description, "<h1>" + escape(title.split(/ [|—] /)[0]) + "</h1>" + p(description) + (extra || "") + (path==="terms"?p(terms):""));
+const hyderabad = JSON.parse(readFileSync("src/data/hyderabad.json", "utf8"));
+page("digital-marketing-agency-hyderabad", hyderabad.title, hyderabad.description,
+  "<h1>" + escape(hyderabad.heading) + "</h1>" + p(hyderabad.intro) +
+  "<h2>Digital growth capabilities</h2>" + hyderabad.services.map(([name, body, href]) => "<h3>" + escape(name) + "</h3>" + p(body) + '<a href="' + href + '">Explore service</a>').join("") +
+  "<h2>Industries</h2><ul>" + hyderabad.sectors.map(x => "<li>" + escape(x) + "</li>").join("") + "</ul>" +
+  "<h2>How we work</h2>" + hyderabad.process.map(([name, body]) => "<h3>" + escape(name) + "</h3>" + p(body)).join("") +
+  "<h2>Frequently asked questions</h2>" + hyderabad.faqs.map(([q, a]) => "<h3>" + escape(q) + "</h3>" + p(a)).join("") +
+  '<a href="/contact">Request a project discussion</a>');
 const india = JSON.parse(readFileSync("src/data/india.json", "utf8"));
 page(india.path.slice(1), india.title, india.description,
   "<h1>" + escape(india.heading) + "</h1>" + p(india.intro) +
