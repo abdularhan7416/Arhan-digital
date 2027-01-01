@@ -165,4 +165,45 @@ export const ARTICLES: Article[] = [
     ],
     related: ['enterprise-digital-experience-website-architecture', 'enterprise-ai-workflow-automation-roadmap']
   }
+
+  ,
+  {
+    slug: 'seo-roadmap-hyderabad-b2b-companies',
+    title: 'SEO Roadmap for Hyderabad B2B Companies: From Technical Fixes to Qualified Enquiries',
+    seoTitle: 'SEO Services in Hyderabad: A B2B Growth Roadmap | Arhan Digital',
+    metaDescription: 'A practical SEO roadmap for Hyderabad B2B companies covering technical SEO, service-page intent, local visibility, useful content, internal links and qualified lead measurement.',
+    category: 'Search & Growth',
+    date: '2027-01-01',
+    readingTime: '6 min read',
+    author: 'Arhan Digital',
+    excerpt: 'A practical way for Hyderabad B2B organisations to prioritise SEO work that supports real enquiries—not just impressions and rankings.',
+    sections: [
+      { id: 'start-with-intent', heading: 'Start with the searches that signal a business need', body: [
+        'A B2B organisation does not need to target every phrase containing its industry or city. Begin with the services it can genuinely deliver, the sectors it understands and the problems buyers are trying to solve. Separate high-intent searches—such as a service plus Hyderabad—from early research queries that need educational content.',
+        'Map one primary search intent to each important page. A local landing page can explain the Hyderabad service area and link to specialist service pages. Each service page should explain scope, deliverables, dependencies and the next step rather than repeating the same city phrase throughout the site.'
+      ]},
+      { id: 'technical-foundation', heading: 'Fix the technical foundation before scaling content', body: [
+        'Check whether important pages return successful responses, have unique titles and descriptions, use the preferred canonical URL and can be reached through crawlable internal links. Review robots.txt and the XML sitemap so that only useful, indexable URLs are submitted. Confirm that the sitemap reflects published pages and does not contain retired or duplicate URLs.',
+        'For React or other JavaScript-driven websites, verify what search engines receive in the initial HTML. Prerendering or server-side rendering can make important page content and metadata available before client-side JavaScript runs. Test representative URLs rather than assuming every route is indexed because the homepage works.'
+      ]},
+      { id: 'local-signals', heading: 'Build consistent local signals without inventing a local presence', body: [
+        'Use the same real business name, phone number and service-area information across the website and legitimate business profiles. If the organisation has an eligible Google Business Profile, complete it accurately and keep categories, services and contact details current. Do not create fake offices or location pages for places where the business has no genuine presence.',
+        'A Hyderabad landing page should explain how the team works with local organisations, which services are available and what happens after an enquiry. It should not be a template with only the city name swapped.'
+      ]},
+      { id: 'content-and-links', heading: 'Publish useful content and connect it with internal links', body: [
+        'Create articles that answer questions real buyers ask: how to assess an SEO proposal, how to plan a CRM integration, what to check before automating customer enquiries and how to measure campaign lead quality. Include original checklists, decision criteria, examples or diagrams that make the advice more useful than a generic summary.',
+        'Link each article to the most relevant service page and a clear next step. Link service pages back to related guides and industry pages where the relationship is genuinely useful. This helps visitors explore the topic and helps search engines discover the site structure.'
+      ]},
+      { id: 'authority', heading: 'Earn off-page authority through relevant work', body: [
+        'Prioritise genuine mentions from professional associations, partner ecosystems, relevant business publications, event organisers, customer or supplier websites and credible local business resources. Offer a useful contribution, expert commentary or a practical resource rather than asking for unrelated keyword-rich links.',
+        'Avoid bulk directory submissions, paid link packages, private blog networks and automated comments. A small number of relevant, editorially justified mentions is a stronger long-term objective than a large count of low-quality links.'
+      ]},
+      { id: 'measure', heading: 'Measure qualified demand, not rankings alone', body: [
+        'Use Google Search Console to review queries, impressions, clicks, indexing and page-level search performance. Use analytics and CRM records—where consent and configuration allow—to understand which landing pages generate meaningful enquiries and which enquiries become sales conversations.',
+        'Review progress monthly. Prioritise issues by their effect on important pages and buyer journeys, update content when the business or market changes, and avoid publishing pages solely to increase URL count. For a Hyderabad B2B company, the goal is not simply more organic traffic; it is more relevant conversations with organisations the business can genuinely serve.'
+      ]}
+    ],
+    related: ['enterprise-technical-seo-multi-location-brands', 'enterprise-ai-workflow-automation-roadmap']
+  }
+
 ];
