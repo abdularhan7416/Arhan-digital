@@ -33,20 +33,20 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <section className="bg-[#faf7f0] py-14 text-[#172135] sm:py-20">
+      <section className="bg-[#0d1527] py-16 text-white sm:py-24">
         <div className="container-shell">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">The connected growth model</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">From first touch to the boardroom dashboard.</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-slate-600">We connect the customer journey and the internal work behind it—so your marketing, sales and operations teams work from a clearer shared picture.</p>
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">An integrated digital partner</p>
+          <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">Digital experiences that connect every part of the business.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-white/60">From the first customer interaction to the systems your teams rely on, we bring digital platforms, automation and growth programmes into one coordinated approach.</p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
               { title: "Attract demand", body: "Conversion-focused websites, technical SEO, content strategy, Google and Meta campaigns, AI video and branded creative." },
               { title: "Convert & respond", body: "WhatsApp, Instagram and Gmail journeys that qualify enquiries, send approved information and route conversations to your people." },
               { title: "Run the operation", body: "Custom CRM pipelines, Google Sheets and database integrations, automated follow-ups, team dashboards and reporting." },
             ].map((item, index) => (
-              <div key={item.title} className="rounded-2xl border border-slate-900/10 bg-white p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#286653]">0{index + 1}</p>
-                <h3 className="mt-3 text-xl font-bold">{item.title}</h3>
+              <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
+                <p className="text-xs font-bold uppercase tracking-widest text-brand-300">0{index + 1}</p>
+                <h3 className="mt-3 text-xl font-semibold">{item.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{item.body}</p>
               </div>
             ))}
