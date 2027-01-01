@@ -7,7 +7,7 @@ const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR
 const labels = ["Campaign media spend (₹)", "Agency and other fees (₹)", "Qualified enquiries", "Sales opportunities"];
 
 function Calculator() {
-  const [values, setValues] = useState(["250000", "50000", "120", "24"]);
+  const [values, setValues] = useState(["500000", "150000", "120", "24"]);
   const [ads, fees, leads, opportunities] = values.map(Number);
   const valid = values.every((v, i) => v.trim() && Number.isFinite(+v) && +v >= 0 && (i < 2 || Number.isSafeInteger(+v))) && opportunities <= leads;
   return (
