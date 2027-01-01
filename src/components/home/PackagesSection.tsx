@@ -4,11 +4,11 @@ import { Reveal } from "@/components/Reveal";
 import { PACKAGES } from "@/data/content";
 
 const engagementIcons = [Layers3, Network, ShieldCheck];
-const labels = ["Digital Infrastructure", "Connected Growth Systems", "Enterprise Transformation"];
+const labels = ["Digital Foundation", "Connected Growth", "Enterprise Transformation"];
 const summaries = [
-  "Establish a high-quality digital foundation and connect the most important customer touchpoints.",
-  "Bring marketing, sales follow-up and management visibility into a coordinated operating model.",
-  "Design and implement connected digital capabilities across teams, locations or business units.",
+  "Align your corporate digital presence, customer journeys and measurement foundations.",
+  "Connect acquisition, sales operations, customer communication and management visibility.",
+  "Coordinate digital platforms, data, workflows and reporting across teams or business units.",
 ];
 
 export function PackagesSection() {
@@ -21,7 +21,7 @@ export function PackagesSection() {
             The right scope for the scale of your ambition.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-white/60">
-            We do not force complex organisations into off-the-shelf packages. These engagement models provide a starting point for a tailored scope, delivery plan and commercial proposal.
+            We do not sell fixed bundles or one-size-fits-all packages. These engagement models show the scale of work we can discuss; every proposal is built around your organisation, systems and priorities.
           </p>
         </Reveal>
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
