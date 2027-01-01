@@ -7,7 +7,7 @@ import { trackEvent } from '@/lib/analytics';
 
 export function FloatingWhatsApp() {
   const { pathname } = useLocation();
-  if (pathname === '/' || pathname === '/contact' || pathname.startsWith('/industries/')) return null;
+  if (pathname === '/' || pathname === '/contact' || pathname.startsWith('/industries/') || pathname === '/portfolio') return null;
   return (
     <a
       href={demoLink(pathname)}
