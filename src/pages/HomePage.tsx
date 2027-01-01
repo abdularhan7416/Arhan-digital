@@ -9,8 +9,8 @@ import { useSeo } from "@/lib/seo";
 
 export default function HomePage() {
   useSeo({
-    title: "Digital Growth & AI Automation Agency | Arhan Digital",
-    description: "Arhan Digital builds connected digital growth systems for ambitious businesses: websites, custom CRM dashboards, AI workflows, SEO, performance marketing, email and WhatsApp automation, and creative production.",
+    title: "Arhan Digital | Enterprise Digital Platforms & AI Automation",
+    description: "Arhan Digital partners with ambitious organisations on corporate digital platforms, custom CRM and dashboards, AI workflow automation, customer experience and measurable digital growth.",
     path: "/",
     jsonLd: {
       "@context": "https://schema.org",
@@ -47,11 +47,11 @@ export default function HomePage() {
               <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
                 <p className="text-xs font-bold uppercase tracking-widest text-brand-300">0{index + 1}</p>
                 <h3 className="mt-3 text-xl font-semibold">{item.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-600">{item.body}</p>
+                <p className="mt-3 text-sm leading-6 text-white/65">{item.body}</p>
               </div>
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-5 text-slate-500">Data destinations, access permissions, retention, integrations and handover are documented for each project. We do not promise a platform integration until its access and API requirements are verified.</p>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-5 text-white/45">Data destinations, access permissions, retention, integrations and handover are documented for each project. We do not promise a platform integration until its access and API requirements are verified.</p>
         </div>
       </section>
       <ServicesSection />
