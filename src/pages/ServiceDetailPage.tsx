@@ -22,8 +22,6 @@ export default function ServiceDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const service = SERVICES.find((s) => s.slug === slug);
   const targeted = serviceSeo[slug as keyof typeof serviceSeo];
-  const isWorkflow = slug === "workflow-automation";
-  const isWhatsApp = service?.slug === "whatsapp-automation";
   const [showFaqs, setShowFaqs] = useState(false);
 
   useEffect(() => {
@@ -32,13 +30,9 @@ export default function ServiceDetailPage() {
 
   useSeo({
     title: service
-      ? targeted?.title ?? (isWorkflow ? "Marketing Automation Agency in Hyderabad | Arhan Digital" : isWhatsApp
-        ? "WhatsApp Automation in Hyderabad | Arhan Digital"
-        : `${service.name} in Hyderabad | Arhan Digital`)
+      ? targeted?.title ?? (service.name + " | Arhan Digital")
       : "Service Not Found | Arhan Digital",
-    description: targeted?.description ?? (isWorkflow ? "Connect website enquiries, WhatsApp and Google Sheets. Arhan Digital helps Hyderabad businesses assign leads and track follow-ups." : isWhatsApp
-      ? "Set up WhatsApp replies and booking enquiries for Hyderabad cafés, restaurants and hotels. Try Arhan Digital’s interactive demo."
-      : service?.description ?? "Arhan Digital services"),
+    description: targeted?.description ?? service?.description ?? "Arhan Digital digital growth services",
     noIndex: !service,
     path: `/services/${slug ?? ""}`,
     jsonLd: service
@@ -58,7 +52,7 @@ export default function ServiceDetailPage() {
               name: "Arhan Digital",
               url: SITE_URL,
             },
-            areaServed: isWhatsApp || targeted || isWorkflow ? "Hyderabad, Telangana" : ["IN", "AE", "US", "GB"],
+            areaServed: ["IN", "AE", "US", "GB"],
           },
         ]
       : undefined,
@@ -81,13 +75,7 @@ export default function ServiceDetailPage() {
   }
 
   const whatsappHref = waLink(
-    service.whatsappNote
-      ? `Hi Syed, I visited Arhan Digital and I'm interested in ${service.whatsappNote} for my business. Could you share more details and pricing?`
-      : service.whatsappKind === "automation"
-        ? "Hi Syed, I'm interested in WhatsApp and Instagram automation for my business. Can you show me a free demo?"
-        : service.whatsappKind === "website"
-          ? "Hi Syed, I visited Arhan Digital and I'm interested in getting a professional website for my business. Could you share more details and pricing?"
-          : "Hi Syed, I visited Arhan Digital and I'm interested in your services. Can we schedule a free 5-minute demo for my business?",
+    "Hi Syed, I would like to discuss " + (service.whatsappNote || service.name) + " for our organisation and request a tailored proposal.",
   );
 
   const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
@@ -112,13 +100,14 @@ export default function ServiceDetailPage() {
             SERVICE {service.number}
           </p>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            {targeted?.heading ?? (isWorkflow ? "Marketing automation for Hyderabad businesses" : isWhatsApp ? "WhatsApp Automation in Hyderabad" : service.name)}
+            {targeted?.heading ?? service.name}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             {service.longDescription}
-            {isWorkflow && " For example, a hotel can send a room enquiry from its website to Google Sheets, alert reception and mark the request as confirmed only after staff check availability."}
+            
           </p>
           <Rate slug={service.slug} detail />
+          <p className="mt-4 max-w-2xl text-sm text-white/55">Implementation engagements start at ₹50,000. We confirm the deliverables, integrations, milestones and ongoing support in a tailored proposal.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={whatsappHref}
