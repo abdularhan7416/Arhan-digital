@@ -89,9 +89,13 @@ if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY) {
 ARTICLES.sort((a, b) => (Date.parse(b.date || "") || 0) - (Date.parse(a.date || "") || 0));
 // Prerender every other sitemap page so each has its own title, canonical and text.
 const { SERVICES } = await vite.ssrLoadModule("/src/data/services.ts");
+const { ARTICLES: STATIC_ARTICLES } = await vite.ssrLoadModule("/src/data/articles.ts");
 const { terms } = await vite.ssrLoadModule("/src/data/pricing.ts");
 
 await vite.close();
+for (const article of STATIC_ARTICLES) {
+  if (!ARTICLES.some((existing) => existing.slug === article.slug)) ARTICLES.push(article);
+}
 const p = (x) => "<p>" + escape(x) + "</p>";
 const list = (heading, items) =>
   items?.length ? "<h2>" + heading + "</h2><ul>" + items.map((x) => "<li>" + escape(x) + "</li>").join("") + "</ul>" : "";
