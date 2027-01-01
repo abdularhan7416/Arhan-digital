@@ -5,7 +5,6 @@ import { SERVICES } from '@/data/services';
 import { BUSINESS, SOCIAL_LINKS, mailLink, telLink, waLink } from '@/lib/business';
 
 const QUICK_LINKS = [
-  { label: 'Pay Invoice', to: '/pay-invoice' },
   { label: 'Capabilities', to: '/services' },
   { label: 'Home', to: '/' },
   { label: 'Selected Work', to: '/portfolio' },
