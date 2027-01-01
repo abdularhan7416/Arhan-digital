@@ -1,7 +1,7 @@
 import { isSupabaseConfigured } from '@/lib/supabaseClient';
 import { useState, type FormEvent } from 'react';
-import { Mail, MapPin, MessageCircle, Phone, Send, ShieldCheck } from 'lucide-react';
-import { BUSINESS, mailLink, telLink, waLink } from '@/lib/business';
+import { ClipboardList, MapPin, MessageCircle, Phone, Send, ShieldCheck } from 'lucide-react';
+import { BUSINESS, telLink, waLink } from '@/lib/business';
 import { Reveal } from '@/components/Reveal';
 import { useSeo, breadcrumbJsonLd } from '@/lib/seo';
 import { trackEvent } from '@/lib/analytics';
@@ -183,13 +183,9 @@ export default function ContactPage() {
                     </a>
                   </li>
                   <li>
-                    <a
-                      href={mailLink}
-                      className="flex min-h-11 items-center gap-3 break-all text-white/70 transition hover:text-white"
-                      onClick={() => trackEvent('email_click', { location: 'contact_page' })}
-                    >
-                      <Mail className="h-4 w-4 shrink-0 text-brand-400" />
-                      {BUSINESS.email}
+                    <a href="#brief" className="flex min-h-11 items-center gap-3 text-white/70 transition hover:text-white">
+                      <ClipboardList className="h-4 w-4 shrink-0 text-brand-400" />
+                      Submit a structured project brief
                     </a>
                   </li>
                   <li className="flex min-h-11 items-center gap-3 text-white/70">
@@ -381,7 +377,7 @@ export default function ContactPage() {
 
                 <p className="mt-4 text-xs leading-relaxed text-white/45">
                   {!isSupabaseConfigured || status === 'error' ? (
-                    <>WhatsApp opens with a short message. Add your request there and tap Send. Prefer email? <a href={mailLink} className="underline">{BUSINESS.email}</a></>
+                    <>WhatsApp opens with a prepared message. Add your project context there and tap Send. For a structured enquiry, use the project brief above.</>
                   ) : <a href={whatsappFallback()} target="_blank" rel="noreferrer" className="font-semibold text-[#25D366]">Start a separate WhatsApp chat</a>}
                 </p>
               </form>
