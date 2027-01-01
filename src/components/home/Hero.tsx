@@ -22,17 +22,17 @@ export function Hero() {
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-3 rounded-full border border-brand-300/20 bg-brand-300/[0.07] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-200 sm:text-[11px]">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,.8)]" />
-            Digital growth & AI automation partner
+            Digital platforms · Automation · Growth
           </p>
           <h1 className="mt-7 max-w-3xl font-display text-[clamp(2.75rem,5.8vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-white">
-            Build the digital systems behind your next stage of <span className="gradient-text">growth.</span>
+            Connect your digital presence, customer journeys and business operations.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
-            We partner with established organisations to strengthen digital experiences, connect customer and sales operations, and automate critical workflows—with a clear plan from discovery through delivery.
+            Arhan Digital works with business leaders to plan and deliver corporate websites, connected customer systems and practical automation. Every engagement starts with your goals, existing tools and a clearly defined scope.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/30 transition hover:-translate-y-0.5 hover:bg-brand-400" onClick={() => trackEvent("contact_visit", { location: "hero_strategy_call" })}>
-              Discuss a strategic requirement <ArrowUpRight size={17} />
+              Discuss a project <ArrowUpRight size={17} />
             </Link>
             <Link to="/services" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.035] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.07]">
               Explore our capabilities
@@ -61,11 +61,11 @@ export function Hero() {
           <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-[#101b31]/95 p-5 shadow-[0_32px_90px_-38px_rgba(0,0,0,.9)] sm:p-7">
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-300">The Arhan Digital approach</p>
-                <h2 className="mt-2 font-display text-xl font-semibold text-white sm:text-2xl">One connected operating model</h2>
-                <p className="mt-2 max-w-sm text-xs leading-5 text-white/50">A considered digital ecosystem, shaped around your organisation—not a one-size-fits-all package.</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-300">How we work</p>
+                <h2 className="mt-2 font-display text-xl font-semibold text-white sm:text-2xl">A connected digital operating model</h2>
+                <p className="mt-2 max-w-sm text-xs leading-5 text-white/50">A coordinated approach to platforms, workflows and growth—planned around your organisation.</p>
               </div>
-              <span className="rounded-lg border border-emerald-300/20 bg-emerald-300/[0.08] px-2.5 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-200">Outcome-led</span>
+              <span className="rounded-lg border border-emerald-300/20 bg-emerald-300/[0.08] px-2.5 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-200">Discovery-led</span>
             </div>
 
             <div className="mt-5 space-y-3">
@@ -103,7 +103,7 @@ export function Hero() {
 
       <div className="relative border-t border-white/10 bg-white/[0.025]">
         <div className="container-shell flex flex-col gap-3 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-medium tracking-wide text-white/55">Digital capability for organisations with ambitious plans.</p>
+          <p className="font-medium tracking-wide text-white/55">A practical digital partner for business-critical work.</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-white/70">
             <Link to="/services" className="hover:text-white">Capabilities ↗</Link>
             <Link to="/portfolio" className="hover:text-white">Selected work ↗</Link>
