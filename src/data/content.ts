@@ -28,7 +28,7 @@ export const PACKAGES: Package[] = [
     ideal: "For growing organisations connecting customer acquisition, sales operations and management visibility.",
     featured: true,
     features: [
-      "Everything in Growth Foundation, expanded to agreed scope",
+      "Everything in Digital Infrastructure, expanded to agreed scope",
       "Up to 12 responsive website pages or equivalent digital experience",
       "Custom CRM pipeline with a private owner dashboard",
       "Google Sheets and database integration plan",
