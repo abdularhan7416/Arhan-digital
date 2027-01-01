@@ -5,6 +5,7 @@ import { PackagesSection } from "@/components/home/PackagesSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { FaqSection, FinalCta } from "@/components/home/FaqAndCta";
+import { TrustSection } from "@/components/home/TrustSection";
 import { useSeo } from "@/lib/seo";
 
 export default function HomePage() {
@@ -77,6 +78,7 @@ export default function HomePage() {
       <section className="container-shell pb-10 text-sm text-white/55">
         <p>Explore a few of our build examples in <Link to="/portfolio" className="text-brand-300 underline underline-offset-4">selected work</Link>, or read practical notes in our <Link to="/blog" className="text-brand-300 underline underline-offset-4">insights library</Link>.</p>
       </section>
+      <TrustSection />
       <FaqSection />
       <FinalCta />
     </>
