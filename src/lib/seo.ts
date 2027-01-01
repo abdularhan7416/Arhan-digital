@@ -58,7 +58,6 @@ export function useSeo({ title, description, path, type = 'website', jsonLd, noI
       name: BUSINESS.name,
       slogan: BUSINESS.tagline,
       url: SITE_URL,
-      email: BUSINESS.email,
       telephone: BUSINESS.phoneRaw,
       founder: { '@type': 'Person', name: BUSINESS.founder },
       address: {
