@@ -18,10 +18,10 @@ export function PackagesSection() {
         <Reveal>
           <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">How we engage</p>
           <h2 className="mx-auto mt-4 max-w-3xl text-center font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-            The right scope for the scale of your ambition.
+            Engagement models for defined business outcomes.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-white/60">
-            We do not sell fixed bundles or one-size-fits-all packages. These engagement models show the scale of work we can discuss; every proposal is built around your organisation, systems and priorities.
+            These are planning frameworks, not fixed packages or claims of previous enterprise engagements. We define the scope, delivery model, dependencies, team responsibilities and acceptance criteria around your organisation’s requirements.
           </p>
         </Reveal>
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
@@ -43,7 +43,7 @@ export function PackagesSection() {
                     ))}
                   </ul>
                   <Link to="/contact" className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-brand-300/60 hover:bg-brand-400/10">
-                    Discuss this engagement <ArrowRight size={16} />
+                    Request a scoped discussion <ArrowRight size={16} />
                   </Link>
                 </article>
               </Reveal>
@@ -51,7 +51,7 @@ export function PackagesSection() {
           })}
         </div>
         <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-6 text-white/45">
-          Final deliverables, integrations, responsibilities, timelines, support and fees are confirmed in a written proposal. Advertising spend, hosting, API usage and third-party subscriptions are separate unless explicitly included.
+          Every engagement is subject to discovery, capability and resource validation. Deliverables, contributors, integrations, timelines, support, fees and third-party costs are stated in a written proposal before work is authorised.
         </p>
       </div>
     </section>
