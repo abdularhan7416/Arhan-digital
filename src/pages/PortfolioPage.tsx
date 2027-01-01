@@ -18,9 +18,9 @@ export default function PortfolioPage() {
   );
 
   useSeo({
-    title: 'Our Work — Websites, Automation & SaaS Projects | Arhan Digital',
+    title: 'Selected Digital Builds & Product Work | Arhan Digital',
     description:
-      'Explore real websites and products built by Arhan Digital: restaurant, hotel, gym, salon and legal websites plus ReviewQR, our own customer feedback SaaS.',
+      'Explore selected website builds, workflow examples and our own product. These examples demonstrate implementation capabilities and are not presented as enterprise client case studies.',
     path: '/portfolio',
     jsonLd: breadcrumbJsonLd([
       { name: 'Home', path: '/' },
@@ -34,10 +34,10 @@ export default function PortfolioPage() {
         <Reveal>
           <p className="eyebrow">Portfolio</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Try the work yourself
+            Selected builds & capability demonstrations
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
-            Explore our demo websites and our own products. Try finding a room rate, a menu or a trial session as a customer would.
+            Review selected builds and product flows. We use working demonstrations to show how websites, enquiry capture, automation and dashboards can be designed before a larger programme is scoped.
           </p>
         </Reveal>
 
@@ -84,7 +84,7 @@ export default function PortfolioPage() {
                 )}
                 <div className="flex flex-1 flex-col p-6">
                   {(project.image || project.slug === 'hotel-temple-tree') && <h2 className="mb-2 text-xl font-bold">{project.name}</h2>}
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-200">{project.slug === 'reviewqr' ? 'Our product' : 'Demo project'}</p>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-200">{project.slug === 'reviewqr' ? 'Our product' : 'Capability demo'}</p>
                   <p className="text-sm leading-relaxed text-white/75">{project.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.features.map((feature) => (
