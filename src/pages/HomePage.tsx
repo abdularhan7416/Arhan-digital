@@ -79,6 +79,29 @@ export default function HomePage() {
         <p>Explore a few of our build examples in <Link to="/portfolio" className="text-brand-300 underline underline-offset-4">selected work</Link>, or read practical notes in our <Link to="/blog" className="text-brand-300 underline underline-offset-4">insights library</Link>.</p>
       </section>
       <TrustSection />
+      <section className="container-shell py-16 sm:py-20" aria-label="Delivery governance">
+        <div className="grid gap-8 rounded-3xl border border-white/10 bg-white/[0.035] p-7 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="eyebrow">Delivery you can evaluate</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Clear ownership. Documented scope. Practical handover.</h2>
+            <p className="mt-4 text-sm leading-7 text-white/65">We make the delivery plan visible before implementation begins. You know what is included, what depends on third parties, who is responsible and how completion will be reviewed.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              ["Defined scope", "Deliverables, exclusions, assumptions and acceptance criteria are written down."],
+              ["Access and data", "Account ownership, permissions, data handling and dependencies are reviewed."],
+              ["Milestone reviews", "Progress, decisions, risks and changes are discussed against agreed milestones."],
+              ["Operational handover", "Documentation, knowledge transfer and support responsibilities are agreed."],
+            ].map(([title, body], i) => (
+              <div key={title} className="rounded-xl border border-white/10 bg-[#0c1729] p-5">
+                <p className="text-xs font-semibold text-brand-300">CONTROL 0{i + 1}</p>
+                <h3 className="mt-2 text-base font-semibold text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/55">{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <FaqSection />
       <FinalCta />
     </>
