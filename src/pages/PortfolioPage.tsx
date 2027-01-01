@@ -28,9 +28,9 @@ export default function PortfolioPage() {
       <div className="container-shell">
         <Reveal>
           <p className="eyebrow">Selected work</p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">Digital experiences, designed around the customer journey.</h1>
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">Selected capability demonstrations—not borrowed client claims.</h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/65">
-            A small selection of website builds that demonstrate our approach to digital presentation, responsive design and enquiry journeys. These are capability examples—not claims of enterprise-scale client engagements or measured business results.
+            Explore selected website and digital-experience demonstrations. Each example shows aspects of our design and implementation approach. We distinguish demonstration work from commissioned client engagements and do not imply enterprise-scale results that have not been independently established.
           </p>
         </Reveal>
 
@@ -90,7 +90,7 @@ export default function PortfolioPage() {
         </div>
 
         <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.035] p-6 sm:p-8">
-          <p className="eyebrow">Your organisation is different</p>
+          <p className="eyebrow">Your organisation deserves a solution designed around its requirements</p>
           <h2 className="mt-3 max-w-2xl text-2xl font-semibold text-white sm:text-3xl">The right solution starts with your operating reality.</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/60">We do not assume a demonstration is a ready-made answer. We map your requirements, existing platforms, data permissions and delivery priorities before recommending an approach.</p>
           <Link to="/contact" className="btn-primary mt-6">Discuss your project <ArrowRight className="h-4 w-4" /></Link>
