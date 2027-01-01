@@ -4,33 +4,33 @@ import data from "@/data/india.json";
 import { useSeo, breadcrumbJsonLd } from "@/lib/seo";
 
 const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 });
-const labels = ["Ad spend (₹)", "Fees and other costs (₹)", "Genuine enquiries", "Confirmed bookings"];
+const labels = ["Campaign media spend (₹)", "Agency and other fees (₹)", "Qualified enquiries", "Sales opportunities"];
 
 function Calculator() {
-  const [values, setValues] = useState(["12000", "3000", "60", "10"]);
-  const [ads, fees, leads, bookings] = values.map(Number);
-  const valid = values.every((v, i) => v.trim() && Number.isFinite(+v) && +v >= 0 && (i < 2 || Number.isSafeInteger(+v))) && bookings <= leads;
+  const [values, setValues] = useState(["250000", "50000", "120", "24"]);
+  const [ads, fees, leads, opportunities] = values.map(Number);
+  const valid = values.every((v, i) => v.trim() && Number.isFinite(+v) && +v >= 0 && (i < 2 || Number.isSafeInteger(+v))) && opportunities <= leads;
   return (
-    <section className="my-14 rounded-3xl bg-[#FAF7F0] p-6 text-slate-900 sm:p-10">
-      <h2 className="text-2xl font-bold">Cost per enquiry and booking calculator</h2>
+    <section className="my-14 rounded-3xl border border-white/10 bg-[#101b31] p-6 text-white sm:p-10">
+      <h2 className="text-2xl font-bold">Campaign efficiency calculator</h2>
       <p className="mt-4 leading-7">{data.example}</p>
       <div className="my-6 grid gap-4 sm:grid-cols-2">
         {labels.map((label, i) => (
-          <label key={label} className="text-sm font-semibold">{label}
+          <label key={label} className="text-sm font-semibold text-white/75">{label}
             <input type="number" min="0" step={i < 2 ? "0.01" : "1"} value={values[i]}
               onChange={event => setValues(values.map((v, j) => i === j ? event.target.value : v))}
-              className="mt-2 block w-full rounded-lg border border-slate-400 bg-white p-3 text-base text-slate-900" />
+              className="mt-2 block w-full rounded-lg border border-white/15 bg-white/5 p-3 text-base text-white" />
           </label>
         ))}
       </div>
-      <div aria-live="polite" className="font-semibold text-blue-900">
+      <div aria-live="polite" className="font-semibold text-brand-200">
         {valid ? <div className="grid gap-4 sm:grid-cols-2">
-          {[leads, bookings].map((count, i) => <div key={i}>{i ? "Cost per booking" : "Cost per enquiry"}
-            <div className="mt-1 break-words text-2xl">{count ? money.format((ads + fees) / count) : "No " + (i ? "bookings" : "enquiries")}</div>
+          {[leads, opportunities].map((count, i) => <div key={i}>{i ? "Cost per sales opportunity" : "Cost per qualified enquiry"}
+            <div className="mt-1 break-words text-2xl">{count ? money.format((ads + fees) / count) : "No " + (i ? "opportunities" : "enquiries")}</div>
           </div>)}
         </div> : "Use non-negative costs and whole counts. Count one booking per converted enquiry at most."}
       </div>
-      <p className="mt-5 text-sm leading-6">Divide total spend by the number of enquiries or confirmed bookings. Compare the booking cost with what you earn per stay after direct costs. Exclude duplicate messages and cancelled stays.</p>
+      <p className="mt-5 text-sm leading-6">Illustrative inputs only. Replace them with your actual campaign spend, fees, qualified enquiries and sales opportunities. Use the results to compare channels and review lead quality with your sales team.</p>
     </section>
   );
 }
