@@ -17,8 +17,8 @@ export default function PortfolioPage() {
   );
 
   useSeo({
-    title: 'Selected Digital Demonstrations | Arhan Digital',
-    description: 'Explore selected website and digital workflow demonstrations by Arhan Digital. Examples illustrate our approach and are not represented as enterprise client case studies.',
+    title: 'Selected Digital Experience Examples | Arhan Digital',
+    description: 'Review selected hospitality digital experience demonstrations by Arhan Digital. Examples show design and development capabilities and are not presented as enterprise case studies.',
     path: '/portfolio',
     jsonLd: breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Selected Work', path: '/portfolio' }]),
   });
@@ -28,9 +28,9 @@ export default function PortfolioPage() {
       <div className="container-shell">
         <Reveal>
           <p className="eyebrow">Selected work</p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">Demonstrating the thinking behind the build.</h1>
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">Digital experiences, designed around the customer journey.</h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/65">
-            A selection of digital experiences created to demonstrate our design, development and customer-journey capabilities. Each example is presented transparently; demonstration work is not described as a commissioned enterprise engagement.
+            A small selection of website builds that demonstrate our approach to digital presentation, responsive design and enquiry journeys. These are capability examples—not claims of enterprise-scale client engagements or measured business results.
           </p>
         </Reveal>
 
@@ -63,8 +63,9 @@ export default function PortfolioPage() {
           {filtered.map((project, i) => (
             <Reveal key={project.slug} delay={(i % 2) * 60}>
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy/50 transition hover:border-brand-400/40">
-                <div className={`relative h-48 bg-gradient-to-br ${project.accent ?? 'from-brand-500 to-violet-500'}`}>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101b31]/70 to-transparent" />
+                <div className={`group relative h-56 overflow-hidden bg-gradient-to-br ${project.accent ?? 'from-brand-500 to-violet-500'}`}>
+                  {project.image ? <img src={project.image} alt={`${project.name} website preview`} loading="lazy" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" /> : <div className="absolute inset-0 opacity-70" />}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101b31]/90 via-[#101b31]/15 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">{project.industry}</p>
                     <h2 className="mt-2 font-display text-2xl font-semibold text-white">{project.name}</h2>
