@@ -6,12 +6,10 @@ import { useServices } from "@/lib/useServices";
 import { trackEvent } from "@/lib/analytics";
 
 const NAV_LINKS = [
-  { label: "Home", to: "/" },
   { label: "Industries", to: "/#industries" },
   { label: "Selected Work", to: "/portfolio" },
   { label: "Our Approach", to: "/about" },
-  { label: "Blog", to: "/blog" },
-  { label: "Contact", to: "/contact" },
+  { label: "Insights", to: "/blog" },
 ];
 
 export function Navbar() {
@@ -128,8 +126,8 @@ export function Navbar() {
             )}
           </div>
 
-          <Link to="/#engagements" className="px-3 py-2 text-sm font-medium text-white/80 hover:text-white">Engagements</Link>
-          {NAV_LINKS.slice(1).map((link) => (
+          <Link to="/#engagements" className="px-3 py-2 text-sm font-medium text-white/80 hover:text-white">Engagement models</Link>
+          {NAV_LINKS.map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label}
             </NavLink>
