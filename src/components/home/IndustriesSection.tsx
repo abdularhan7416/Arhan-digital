@@ -5,7 +5,7 @@ import guides from "@/data/industries.json";
 export function IndustriesSection() {
   const priorityIndustries = guides;
   return (
-    <section className="container-shell py-16 sm:py-24" aria-label="Industries we support">
+    <section id="industries" className="container-shell py-16 sm:py-24" aria-label="Industries we support">
       <div className="max-w-3xl">
         <p className="eyebrow">Industries and operating environments</p>
         <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Built for organisations with moving parts.</h2>
