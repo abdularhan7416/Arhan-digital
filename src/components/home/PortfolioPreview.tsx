@@ -46,7 +46,7 @@ export function PortfolioPreview() {
                     className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-300 transition group-hover:gap-2.5"
                     onClick={() => trackEvent('portfolio_visit', { project: project.slug })}
                   >
-                    View Live Website
+                    View Demonstration
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
