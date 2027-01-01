@@ -68,7 +68,9 @@ if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY) {
     url.searchParams.set("order", "published_at.desc");
     const response = await fetch(url, {headers: {apikey: env.VITE_SUPABASE_PUBLISHABLE_KEY}, signal: AbortSignal.timeout(5000)});
     if (!response.ok) throw Error();
-    const legacyEditorialSlugs = new Set(["hyderabad-restaurant-local-seo-whatsapp-bookings", "google-business-profile-optimization-hyderabad", "qr-feedback-systems", "whatsapp-automation-restaurants", "local-business-website", "instagram-dm-automation-leads", "ai-videos-promote-business"]);\n    for (const post of await response.json()) {\n      if (legacyEditorialSlugs.has(post.slug)) continue;
+    const legacyEditorialSlugs = new Set(["hyderabad-restaurant-local-seo-whatsapp-bookings", "google-business-profile-optimization-hyderabad", "qr-feedback-systems", "whatsapp-automation-restaurants", "local-business-website", "instagram-dm-automation-leads", "ai-videos-promote-business"]);
+    for (const post of await response.json()) {
+      if (legacyEditorialSlugs.has(post.slug)) continue;
       if (!post.title || !post.slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug) ||
           (post.published_at && !(Date.parse(post.published_at) <= Date.now())) ||
           ARTICLES.some(a => a.slug === post.slug) || !Array.isArray(post.content) ||
