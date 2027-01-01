@@ -9,12 +9,12 @@ export const FAQS: Faq[] = [
     answer: "We combine strategy and implementation across websites, CRM dashboards, AI and business automation, SEO, performance marketing, email and WhatsApp journeys, and creative production. The exact deliverables, owners and milestones are written into the project proposal.",
   },
   {
-    question: "What is the starting investment?",
-    answer: "Fixed-scope implementation engagements start at ₹50,000. Growth Engine engagements start at ₹1,50,000 and Enterprise Transformation engagements start at ₹3,00,000. Larger or multi-division programmes are scoped separately.",
+    question: "How is project investment determined?",
+    answer: "Investment is based on business objectives, delivery scope, systems and integrations, stakeholder requirements, timeline and support. After discovery, we provide a written proposal with deliverables, milestones, assumptions and fees.",
   },
   {
-    question: "Are the packages monthly retainers?",
-    answer: "No. The three public package prices are starting fees for fixed-scope implementation projects. Ongoing SEO, content publishing, campaign management and support can be proposed as separate retainers.",
+    question: "Do you offer ongoing support and optimisation?",
+    answer: "Yes. Ongoing support, SEO, content operations, campaign management and optimisation can be scoped as a separate service agreement with defined responsibilities and reporting."
   },
   {
     question: "Can you build a custom CRM and management dashboard?",
