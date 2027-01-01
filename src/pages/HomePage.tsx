@@ -10,8 +10,8 @@ import { useSeo } from "@/lib/seo";
 
 export default function HomePage() {
   useSeo({
-    title: "Arhan Digital | Enterprise Digital Platforms & AI Automation",
-    description: "Arhan Digital partners with established organisations on corporate digital platforms, custom CRM and dashboards, AI workflow automation, customer experience and measurable digital growth.",
+    title: "Digital Marketing & Technology Agency in Hyderabad | Arhan Digital",
+    description: "Hyderabad-based digital marketing and technology partner for SEO, corporate websites, Google Ads, custom CRM dashboards and AI workflow automation for growing organisations.",
     path: "/",
     jsonLd: {
       "@context": "https://schema.org",
@@ -38,7 +38,8 @@ export default function HomePage() {
           <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">A connected digital partner</p>
           <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">Digital experiences that connect every part of your organisation.</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-white/60">From customer acquisition to internal operations, we align digital platforms, automation and growth programmes around your organisation’s priorities.</p>
-          <p className="mx-auto mt-4 max-w-3xl text-center text-xs font-medium leading-6 tracking-wide text-brand-200/80">Designed for established organisations managing multiple teams, locations, brands, customer journeys or business systems.</p>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-xs font-medium leading-6 tracking-wide text-brand-200/80">Based in Hyderabad, working with established organisations across India. Designed for teams managing multiple locations, customer journeys and business systems.</p>
+          <p className="mx-auto mt-3 max-w-3xl text-center text-xs leading-6 text-white/45">Explore our <Link to="/digital-marketing-agency-hyderabad" className="text-brand-200 underline underline-offset-4">digital marketing and technology services in Hyderabad</Link>.</p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
               { title: "Attract qualified demand", body: "Corporate digital experiences, technical SEO, content strategy, paid campaigns and brand creative aligned to defined business objectives." },
