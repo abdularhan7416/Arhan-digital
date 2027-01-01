@@ -147,25 +147,6 @@ export default function ServiceDetailPage() {
         </section>
       )}
 
-      {isWhatsApp && (
-        <section className="container-shell mt-16" aria-labelledby="hospitality-title">
-          <div className="rounded-2xl border border-white/10 bg-navy/50 p-7">
-            <h2 id="hospitality-title" className="font-display text-2xl font-bold text-white">
-              WhatsApp booking enquiries for cafés, restaurants and hotels
-            </h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-white/70">
-              For a café or restaurant, WhatsApp can share your menu and opening hours,
-              then ask for the party size and preferred time. For a hotel, it can collect
-              check-in and check-out dates and the number of guests. Your team confirms
-              availability and pricing before any booking is made.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-4">
-              <Link to="/blog/whatsapp-automation-restaurants" className="btn-secondary">Read the restaurant WhatsApp automation guide</Link>
-              <Link to="/blog/hyderabad-restaurant-local-seo-whatsapp-bookings" className="text-brand-300 underline underline-offset-4">Read the restaurant local SEO and WhatsApp guide</Link>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Benefits */}
       <div className="container-shell mt-20">
