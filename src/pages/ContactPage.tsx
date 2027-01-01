@@ -57,10 +57,10 @@ const SERVICE_QUERY_MAP: Record<string, string> = {
 
 const BUDGET_OPTIONS = [
   "Not sure yet",
-  "₹40,000 – ₹75,000",
-  "₹75,000 – ₹1,25,000",
-  "₹1,25,000 – ₹2,00,000",
-  "₹2,00,000+",
+  "₹40,000 - Business Starter",
+  "₹1,00,000 - Business Growth",
+  "₹2,00,000 - Complete Business Growth",
+  "Above ₹2,00,000 - Custom scope",
 ];
 
 interface FormState {
@@ -91,8 +91,21 @@ type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function ContactPage() {
   const [form, setForm] = useState<FormState>(() => {
-    const requestedService = new URLSearchParams(window.location.search).get("service") ?? "";
-    return { ...INITIAL, service: SERVICE_QUERY_MAP[requestedService] ?? "" };
+    const params = new URLSearchParams(window.location.search);
+    const requestedService = params.get("service") ?? "";
+    const requestedPackage = params.get("package") ?? "";
+    const packageDetails: Record<string, { budget: string; description: string }> = {
+      "growth-foundation": { budget: BUDGET_OPTIONS[1], description: "I am interested in the ₹40,000 Business Starter package. Please share the next steps and confirm the scope for my business." },
+      "growth-engine": { budget: BUDGET_OPTIONS[2], description: "I am interested in the ₹1,00,000 Business Growth package. Please share the next steps and confirm the scope for my business." },
+      "integrated-growth": { budget: BUDGET_OPTIONS[3], description: "I am interested in the ₹2,00,000 Complete Business Growth package. Please share the next steps and confirm the scope for my business." },
+    };
+    const selectedPackage = packageDetails[requestedPackage];
+    return {
+      ...INITIAL,
+      service: SERVICE_QUERY_MAP[requestedService] ?? (selectedPackage ? "Multiple Services" : ""),
+      budget: selectedPackage?.budget ?? INITIAL.budget,
+      description: selectedPackage?.description ?? INITIAL.description,
+    };
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<Status>('idle');
