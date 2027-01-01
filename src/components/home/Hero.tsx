@@ -30,10 +30,10 @@ export function Hero() {
             Arhan Digital helps ambitious organisations connect customer acquisition, sales operations and business workflows through considered digital experiences and practical automation.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link to="/contact" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/30 transition hover:bg-brand-400" onClick={() => trackEvent("contact_visit", { location: "hero_strategy_call" })}>
+            <Link to="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/30 transition hover:bg-brand-400" onClick={() => trackEvent("contact_visit", { location: "hero_strategy_call" })}>
               Discuss a business challenge <ArrowUpRight size={17} />
             </Link>
-            <a href={waLink("Hello Arhan Digital, our organisation would like to discuss a digital growth and business automation project.")} target="_blank" rel="noreferrer" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.035] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.07]" onClick={() => trackEvent("whatsapp_click", { location: "hero_strategy_call" })}>
+            <a href={waLink("Hello Arhan Digital, our organisation would like to discuss a digital growth and business automation project.")} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.035] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.07]" onClick={() => trackEvent("whatsapp_click", { location: "hero_strategy_call" })}>
               <MessageCircle size={17} /> Speak with our team
             </a>
           </div>
