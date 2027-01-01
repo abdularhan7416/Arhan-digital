@@ -14,12 +14,12 @@ export function PortfolioPreview() {
     <section className="py-14 sm:py-20" aria-label="Our portfolio">
       <div className="container-shell">
         <Reveal>
-          <p className="eyebrow text-center">Our Portfolio</p>
+          <p className="eyebrow text-center">Capability demonstrations</p>
           <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Try our work
+            See how we approach digital experiences.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-white/60">
-            Explore these demo projects and try the guest experience for yourself.
+            Explore selected demonstrations of responsive design, digital presentation and customer journeys. These examples illustrate our capabilities; they are not presented as enterprise client case studies.
           </p>
         </Reveal>
 
