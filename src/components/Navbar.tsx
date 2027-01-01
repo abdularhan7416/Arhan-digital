@@ -190,7 +190,7 @@ export function Navbar() {
                   to="/services"
                   className="px-3 py-3 text-sm text-brand-300"
                 >
-                  All services and prices
+                  All capabilities
                 </Link>
                 {SERVICES.map((service) => (
                   <Link
@@ -203,7 +203,7 @@ export function Navbar() {
                 ))}
               </div>
             )}
-            <Link to="/#pricing" className="rounded-xl px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/5">Pricing</Link>
+            <Link to="/#engagements" className="rounded-xl px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/5">Engagements</Link>
             {NAV_LINKS.slice(1).map((link) => (
               <Link
                 key={link.to}
