@@ -22,13 +22,13 @@ export function Hero() {
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-3 rounded-full border border-brand-300/20 bg-brand-300/[0.07] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-200 sm:text-[11px]">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,.8)]" />
-            Digital platforms · Automation · Growth
+            Digital platforms · AI automation · B2B growth
           </p>
           <h1 className="mt-7 max-w-3xl font-display text-[clamp(2.75rem,5.8vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-white">
             Make your digital platforms, customer journeys and operations work as one.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
-            Arhan Digital helps established organisations plan and deliver corporate digital experiences, connected business systems and practical automation. We align the work to your operating environment, stakeholders and measurable priorities—with scope and responsibilities agreed before delivery.
+            Arhan Digital helps established organisations plan and deliver corporate digital experiences, connected business systems and practical automation. We focus on organisations managing multiple teams, locations, customer journeys or business systems, with scope and responsibilities agreed before delivery.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/30 transition hover:-translate-y-0.5 hover:bg-brand-400" onClick={() => trackEvent("contact_visit", { location: "hero_strategy_call" })}>
