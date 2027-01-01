@@ -1,4 +1,3 @@
-import { Rate } from "@/components/Rate";
 import serviceSeo from "@/data/serviceSeo.json";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
@@ -106,7 +105,6 @@ export default function ServiceDetailPage() {
             {service.longDescription}
             
           </p>
-          <Rate slug={service.slug} detail />
           <p className="mt-4 max-w-2xl text-sm text-white/55">Scope, integrations, delivery milestones and ongoing support are agreed in a tailored proposal after we understand your requirements.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
