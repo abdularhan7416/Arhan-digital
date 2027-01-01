@@ -1,74 +1,241 @@
 {
-  "seo-digital-marketing": {
-    "title": "Local SEO Services in Hyderabad | Arhan Digital",
-    "description": "Help nearby customers discover your Hyderabad business with local SEO, Google Business Profile optimization, website improvements and monthly reporting.",
-    "heading": "Local SEO services in Hyderabad",
-    "localHeading": "What local SEO means for your Hyderabad business",
-    "paragraphs": [
-      "If someone searches for a café in Jubilee Hills, a hotel near HITEC City or a salon in Gachibowli, they should be able to identify the correct branch, see opening hours and contact you without hunting for details.",
-      "We start with the pages and business information customers already use, check visibility in Google Search Console, fix indexing and on-page problems, and plan useful service and location content. For eligible businesses, we also review Google Business Profile information and genuine local partnership opportunities.",
-      "Our monthly reporting separates search visibility and website clicks from enquiries and confirmed bookings when you can provide those figures. Search positions and new enquiries are not guaranteed."
-    ],
-    "links": [
-      [
-        "/blog/hyderabad-restaurant-local-seo-whatsapp-bookings",
-        "Read the Hyderabad restaurant local SEO guide"
-      ],
-      [
-        "/industries/restaurants",
-        "Explore restaurant marketing"
-      ],
-      [
-        "/industries/hotels",
-        "Explore hotel marketing"
-      ]
-    ]
-  },
   "website-development": {
-    "title": "Website Design in Hyderabad | Arhan Digital",
-    "description": "Mobile-friendly website design for Hyderabad businesses, with clear enquiries, WhatsApp integration and SEO foundations. Explore working examples.",
-    "heading": "Website design and development in Hyderabad",
-    "localHeading": "Make it easy for local visitors to enquire",
+    "title": "Enterprise Website Design & Development | Arhan Digital",
+    "description": "Corporate websites, customer portals and conversion-focused digital experiences connected to CRM, analytics and business workflows.",
+    "heading": "Websites built around the way your business sells and operates",
+    "localHeading": "From digital presence to an operational customer journey",
     "paragraphs": [
-      "A useful website helps someone find the right location, understand your offer and take the next step. Restaurant visitors need menus and directions; hotel guests need room information and a way to request dates.",
-      "We agree on the pages, enquiry workflow, content responsibilities and hosting before building. Explore working portfolio examples and ask to see how customers will move from a phone search to an enquiry."
+      "A corporate website should do more than describe a company. It should help the right customer understand the offer, take a next step and get routed to the team responsible for the enquiry.",
+      "We plan the site structure, conversion paths, data destinations and integrations before development. Scope may include multi-service pages, portals, content management and analytics."
     ],
     "links": [
       [
-        "/portfolio",
-        "Explore working website examples"
-      ],
-      [
-        "/industries/hotels",
-        "See a hotel enquiry example"
+        "/services/crm-dashboard-development",
+        "Explore CRM and dashboard development"
       ],
       [
         "/services/seo-digital-marketing",
-        "Explore local SEO services"
+        "Explore technical and on-page SEO"
+      ],
+      [
+        "/portfolio",
+        "Review selected build examples"
+      ]
+    ]
+  },
+  "crm-dashboard-development": {
+    "title": "Custom CRM & Business Dashboards | Arhan Digital",
+    "description": "Custom CRM pipelines, secure management dashboards, Google Sheets integrations and reporting designed around your sales and operations workflows.",
+    "heading": "A CRM dashboard designed around your business process",
+    "localHeading": "Give teams one agreed view of leads and operations",
+    "paragraphs": [
+      "Spreadsheets are useful, but growing teams often need clearer ownership, permissions, follow-up history and management reporting. We design a CRM structure around your data and operational rules.",
+      "The project defines the source of truth, field structure, access roles, integrations and dashboard views. Google Sheets or Excel can remain part of the workflow where appropriate."
+    ],
+    "links": [
+      [
+        "/services/workflow-automation",
+        "Connect CRM workflows"
+      ],
+      [
+        "/services/website-development",
+        "Build a connected digital experience"
+      ],
+      [
+        "/contact",
+        "Discuss your CRM scope"
+      ]
+    ]
+  },
+  "workflow-automation": {
+    "title": "AI & Business Workflow Automation | Arhan Digital",
+    "description": "Connect CRM, Google Sheets, Gmail, WhatsApp and business tools with AI-assisted workflows, routing, reminders and reporting.",
+    "heading": "Automate the hand-offs slowing your teams down",
+    "localHeading": "Move information between systems with clear controls",
+    "paragraphs": [
+      "Workflow automation connects the systems your team already uses. We map triggers, actions, approvals, exceptions and data ownership so each automation has a clear business purpose.",
+      "AI assistance can classify or summarise information, while sensitive or high-impact actions can stay behind human review and permission checks."
+    ],
+    "links": [
+      [
+        "/services/crm-dashboard-development",
+        "Connect your CRM and dashboard"
+      ],
+      [
+        "/services/whatsapp-automation",
+        "Automate customer messaging"
+      ],
+      [
+        "/services/email-automation",
+        "Improve email operations"
+      ]
+    ]
+  },
+  "whatsapp-automation": {
+    "title": "WhatsApp Business Automation for Sales & Support | Arhan Digital",
+    "description": "Structure WhatsApp enquiries, qualification, routing and CRM handover for sales, support and multi-location business teams.",
+    "heading": "Turn WhatsApp into a structured customer channel",
+    "localHeading": "Automated responses with a clear human handover",
+    "paragraphs": [
+      "Customers expect quick answers, but every conversation does not need to be handled manually from the first message. Guided WhatsApp journeys can answer approved questions, collect useful context and route requests to the right team.",
+      "We verify the required WhatsApp account, API access, message templates and provider fees before confirming what can be automated."
+    ],
+    "links": [
+      [
+        "/services/crm-dashboard-development",
+        "Connect enquiries to a CRM"
+      ],
+      [
+        "/services/workflow-automation",
+        "Automate routing and follow-up"
+      ],
+      [
+        "/contact",
+        "Scope a WhatsApp project"
+      ]
+    ]
+  },
+  "email-automation": {
+    "title": "Gmail Automation & Email Marketing | Arhan Digital",
+    "description": "Gmail routing, approved automated responses, permission-based email campaigns, customer segmentation and lifecycle workflows.",
+    "heading": "Make email a reliable part of your customer lifecycle",
+    "localHeading": "Connect the inbox, CRM and campaign journey",
+    "paragraphs": [
+      "Email can support enquiry acknowledgement, internal routing, customer updates and opt-in marketing campaigns. We structure the workflow around consent, approved messaging and clear ownership.",
+      "We define the audience, triggers, templates, routing and reporting before enabling automatic sending."
+    ],
+    "links": [
+      [
+        "/services/workflow-automation",
+        "Connect email to business workflows"
+      ],
+      [
+        "/services/crm-dashboard-development",
+        "Centralise customer records"
+      ],
+      [
+        "/contact",
+        "Discuss email automation"
+      ]
+    ]
+  },
+  "seo-digital-marketing": {
+    "title": "Technical, On-Page & Off-Page SEO Services | Arhan Digital",
+    "description": "Technical SEO, keyword strategy, on-page optimisation, content planning and ethical off-page authority development for growth-focused businesses.",
+    "heading": "Build search visibility that supports business growth",
+    "localHeading": "Technical foundations, relevant content and ethical authority",
+    "paragraphs": [
+      "We begin with a technical and search-intent review, then prioritise improvements to site structure, content, internal links and page experience. The roadmap is connected to the services and markets the business wants to grow.",
+      "Off-page activity focuses on relevant outreach and digital PR opportunities. We do not promise rankings or fixed backlink counts; we report completed work and observable search performance."
+    ],
+    "links": [
+      [
+        "/services/website-development",
+        "Improve the website experience"
+      ],
+      [
+        "/services/paid-advertising",
+        "Coordinate organic and paid acquisition"
+      ],
+      [
+        "/contact",
+        "Request an SEO proposal"
+      ]
+    ]
+  },
+  "paid-advertising": {
+    "title": "Google & Meta Performance Marketing | Arhan Digital",
+    "description": "Campaign strategy, landing pages, conversion tracking and lead-quality reporting for Google and Meta advertising.",
+    "heading": "Performance campaigns connected to real business outcomes",
+    "localHeading": "Track more than clicks",
+    "paragraphs": [
+      "Media campaigns work best when the offer, landing page, tracking and sales follow-up are aligned. We plan campaigns around agreed audiences and conversion events, then review the quality of enquiries with your team.",
+      "Advertising spend is paid directly by the client to the platform and is separate from agency fees."
+    ],
+    "links": [
+      [
+        "/services/website-development",
+        "Build a conversion-focused landing page"
+      ],
+      [
+        "/services/crm-dashboard-development",
+        "Route campaign leads into a CRM"
+      ],
+      [
+        "/contact",
+        "Plan a performance campaign"
+      ]
+    ]
+  },
+  "ai-video-creation": {
+    "title": "AI Video & Creative Production for Brands | Arhan Digital",
+    "description": "AI-assisted promotional video, explainers, voiceovers, Canva design systems and channel-ready campaign creative.",
+    "heading": "A repeatable creative engine for your brand",
+    "localHeading": "Campaign assets with a clear brief and approval workflow",
+    "paragraphs": [
+      "We help turn product knowledge, business priorities and approved brand assets into creative formats your marketing team can use across channels.",
+      "Every project defines the formats, asset counts, language versions, review rounds and publishing responsibilities before production."
+    ],
+    "links": [
+      [
+        "/services/business-automation",
+        "Coordinate social content and design"
+      ],
+      [
+        "/services/paid-advertising",
+        "Use creative in performance campaigns"
+      ],
+      [
+        "/contact",
+        "Discuss a creative programme"
       ]
     ]
   },
   "business-automation": {
-    "title": "Social Media Marketing in Hyderabad | Arhan Digital",
-    "description": "Plan social media content, design branded creatives and build enquiry landing pages for Hyderabad businesses. Ask Arhan Digital for a content plan.",
-    "heading": "Social media marketing and creative design in Hyderabad",
-    "localHeading": "Plan content around the questions your customers ask",
+    "title": "Digital Marketing, Social Media & Brand Design | Arhan Digital",
+    "description": "Digital campaign planning, Canva design, content calendars, social publishing support and performance reporting for business teams.",
+    "heading": "Coordinate brand, content and campaigns",
+    "localHeading": "A structured content operation for your marketing team",
     "paragraphs": [
-      "A café might publish a menu update before the lunch rush, a salon could explain the time required for popular services, and a hotel could show what guests need to know before check-in. Each piece should link to a useful next step such as a menu, enquiry form or booking request.",
-      "We agree on a content calendar and the channels you want to use. Creative assets, captions and landing-page updates should be approved against your business details before publishing. Track enquiries and qualified conversations alongside reach, rather than assuming every like is a customer."
+      "We coordinate campaign calendars, brand design, copy and publishing support around your marketing priorities. The agreed scope defines channels, asset volumes, approvals and reporting.",
+      "Content operations can be connected to SEO, paid campaigns and CRM activity so the team can review more than reach and engagement alone."
     ],
     "links": [
       [
-        "/industries/cafes",
-        "See a café enquiry example"
-      ],
-      [
-        "/services/instagram-automation",
-        "Explore Instagram automation"
-      ],
-      [
         "/services/ai-video-creation",
-        "Explore promotional video creation"
+        "Explore AI video production"
+      ],
+      [
+        "/services/paid-advertising",
+        "Explore performance marketing"
+      ],
+      [
+        "/contact",
+        "Request a marketing proposal"
+      ]
+    ]
+  },
+  "instagram-automation": {
+    "title": "Instagram DM Automation for Sales Teams | Arhan Digital",
+    "description": "Supported Instagram comment and DM workflows that qualify enquiries, share approved information and route leads into CRM.",
+    "heading": "Make social enquiries easier to qualify and follow up",
+    "localHeading": "Connect social engagement to the sales process",
+    "paragraphs": [
+      "We design supported DM journeys for professional Instagram accounts, with approved response content and a clear handover to staff.",
+      "Account eligibility and Meta permissions are checked before scope is confirmed. Lead records can be routed to an agreed CRM or Google Sheets workflow."
+    ],
+    "links": [
+      [
+        "/services/crm-dashboard-development",
+        "Track social leads in a CRM"
+      ],
+      [
+        "/services/workflow-automation",
+        "Automate follow-up"
+      ],
+      [
+        "/contact",
+        "Discuss social automation"
       ]
     ]
   }
