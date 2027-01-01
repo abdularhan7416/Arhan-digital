@@ -1,52 +1,72 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Compass, Workflow, BarChart3 } from "lucide-react";
 import { useServices } from "@/lib/useServices";
 import { Reveal } from "@/components/Reveal";
 import { useSeo, breadcrumbJsonLd } from "@/lib/seo";
+
+const pillars = [
+  { icon: Compass, title: "Digital platforms", body: "Corporate websites, customer portals and digital experiences designed around the way your organisation serves customers." },
+  { icon: Workflow, title: "Connected operations", body: "CRM, business dashboards, workflow automation and integrations that help teams work from consistent information." },
+  { icon: BarChart3, title: "Growth & intelligence", body: "Search strategy, performance campaigns, customer communication and reporting tied to agreed business objectives." },
+];
 
 export default function ServicesPage() {
   const SERVICES = useServices();
   useSeo({
     title: "Enterprise Digital Platforms, Automation & Growth | Arhan Digital",
-    description: "Explore enterprise digital platforms, custom CRM and dashboards, AI workflow automation, customer experience systems, SEO and performance marketing.",
+    description: "Enterprise digital platforms, custom CRM and dashboards, AI workflow automation, customer experience systems, SEO and performance marketing by Arhan Digital.",
     path: "/services",
-    jsonLd: breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]),
+    jsonLd: breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Capabilities", path: "/services" }]),
   });
 
   return (
-    <div className="pt-28 pb-20 sm:pt-36">
+    <div className="pt-28 pb-24 sm:pt-36">
       <div className="container-shell">
         <Reveal>
-          <p className="eyebrow">Our capabilities</p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <p className="eyebrow">Capabilities</p>
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold tracking-tight text-white sm:text-6xl">
             Digital capability, coordinated around your business.
           </h1>
-          <p className="mt-4 max-w-2xl leading-7 text-white/70">
+          <p className="mt-5 max-w-2xl text-base leading-8 text-white/65">
             We bring digital experience, business systems and growth execution together—planned around your operating model, internal teams and measurable priorities.
           </p>
-          <div className="mt-6 rounded-2xl border border-white/10 bg-navy/50 p-5">
-            <p className="font-semibold text-white">Project engagements start at ₹50,000.</p>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-white/65">{terms}</p>
-            <Link to="/#pricing" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-emerald-200 underline underline-offset-4">Compare growth engagements <ArrowRight className="h-4 w-4" /></Link>
-          </div>
         </Reveal>
-
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
-          {SERVICES.filter((service) => service.slug !== "reviewqr").map((service, i) => (
-            <Reveal key={service.slug} delay={(i % 3) * 60}>
-              <Link to={"/services/" + service.slug}
-                className="group flex h-full flex-col rounded-2xl border border-white/10 bg-navy/50 p-6 transition duration-300 hover:border-brand-400/50 hover:bg-navy">
-                <span className="text-xs font-bold text-brand-400">CAPABILITY {service.number}</span>
-                <h2 className="mt-3 font-display text-lg font-semibold text-white">{service.shortName}</h2>
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-white/60">{service.description}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 transition group-hover:gap-2.5">
-                  Explore scope <ArrowRight className="h-4 w-4" />
-                </span>
-              </Link>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {pillars.map(({icon: Icon,title,body},i) => (
+            <Reveal key={title} delay={i*60}>
+              <div className="h-full rounded-2xl border border-white/10 bg-white/[0.035] p-6">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-300/20 bg-brand-400/10 text-brand-200"><Icon size={21}/></div>
+                <h2 className="mt-5 text-lg font-semibold text-white">{title}</h2>
+                <p className="mt-2 text-sm leading-7 text-white/60">{body}</p>
+              </div>
             </Reveal>
           ))}
         </div>
-        <p className="mt-8 text-sm text-white/50"></p>
+        <div className="mt-16">
+          <div className="max-w-3xl">
+            <p className="eyebrow">Service capabilities</p>
+            <h2 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">Specialist capabilities. One joined-up delivery plan.</h2>
+            <p className="mt-3 text-sm leading-7 text-white/60">Select a capability to understand the approach, potential deliverables and the questions we resolve before implementation.</p>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
+            {SERVICES.filter(service => service.slug !== "reviewqr").map((service,i) => (
+              <Reveal key={service.slug} delay={(i%2)*60}>
+                <Link to={"/services/"+service.slug} className="group flex h-full flex-col rounded-2xl border border-white/10 bg-navy/50 p-6 transition hover:border-brand-400/50 hover:bg-navy">
+                  <span className="text-xs font-bold tracking-widest text-brand-300">CAPABILITY {service.number}</span>
+                  <h3 className="mt-3 font-display text-xl font-semibold text-white">{service.shortName}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-7 text-white/60">{service.description}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-200">Explore capability <ArrowRight size={16}/></span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+        <div className="mt-14 rounded-2xl border border-brand-300/20 bg-brand-400/[0.06] p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-200">Start with the business challenge</p>
+          <h2 className="mt-3 max-w-2xl text-2xl font-semibold text-white">A tailored proposal begins with understanding your operating environment.</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/60">We review your current platforms, stakeholders, data permissions, integration requirements and intended outcomes before confirming scope, milestones and investment.</p>
+          <Link to="/contact" className="btn-primary mt-6">Discuss an organisation-wide requirement <ArrowRight size={16}/></Link>
+        </div>
       </div>
     </div>
   );
